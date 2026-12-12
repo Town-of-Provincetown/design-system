@@ -10,7 +10,7 @@ These are exploratory designs. All readings, map stops, permit requirements, and
 
 ## Try the workshop
 
-Open `index.html` in a modern browser or serve this directory locally with `python3 -m http.server 4173 --bind 127.0.0.1` and visit [localhost](http://127.0.0.1:4173/). No build step is required.
+[Open the public workshop](https://town-of-provincetown.github.io/design-system/) or serve this directory locally with `python3 -m http.server 4173 --bind 127.0.0.1` and visit [localhost](http://127.0.0.1:4173/). No build step is required.
 
 | View | What to try |
 | --- | --- |
@@ -31,11 +31,13 @@ Each app gets a distinct silhouette. Use one dark action color on white. Keep th
 | Pier map | Dune grass · sea green to lime | Move the selection under a fixed row of labels. | 280 ms |
 | Parking permit | Beach rose · pink to amber | Draw a check to confirm a selection. | 360 ms |
 
+[Compare the water level icons](https://town-of-provincetown.github.io/design-system/#water). Select **Replay both** to see a swell travel across the water with and without a cloud. The cloud stays still. All three contours share the same crest position and the motion diminishes with depth. Choose a version to update the main preview and SVG download. The choice lasts until the page reloads.
+
 The 1.2-second icon sequence plays on request. The workshop respects the system reduced-motion preference and offers a manual switch. The timeline still works for frame-by-frame inspection. Before deployment, check the designs in sunlight, at high zoom, and with people who use assistive technology. The two contrast ratios in the mixer cover only the displayed foreground and background pairs.
 
 ## Reuse and development
 
-- [icons](icons/) contains the nine original SVGs. [tokens.css](tokens.css) provides the service colors, timing, easing, and reduced-motion overrides.
+- [icons](icons/) contains the twelve SVGs, including the waves-only variant. [tokens.css](tokens.css) provides the service colors, timing, easing, and reduced-motion overrides.
 - Edit [identity.js](identity.js) to change the marks and their palettes. Run `node export.cjs` to regenerate the icons and CSS with Node.js. No npm packages are required.
 - [motion.js](motion.js) drives playback and interaction studies. [workshop.js](workshop.js) contains the comparison views, mixer, notes, and exports. [styles.css](styles.css) defines the shared layout.
 - Run `python3 bundle.py` for a single shareable HTML file in `dist/Provincetown.html`. The script embeds the local artwork, fonts, and font licenses. It uses the Python standard library.

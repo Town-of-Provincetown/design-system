@@ -32,6 +32,47 @@ with sync_playwright() as pw:
     assert len(requests) == 1, requests
     p.screenshot(path="dist/Color-motion.png", full_page=True)
     assert p.locator(".lockup svg").count() == 3
+    # Compare the same phase with and without a cloud. The three bands must
+    # keep their order and return to exactly the exported still after a cycle.
+    p.goto(p.url + "#water")
+    p.wait_for_selector("[data-cloud]")
+    assert p.locator("[data-cloud]").count() == 2
+    click('[data-motion="compare"]')
+    p.wait_for_function("comparisonFrame > 0")
+    p.wait_for_function("comparisonFrame === 0")
+    for cloud in [False, True]:
+        click(f'[data-cloud="{str(cloud).lower()}"]')
+        with p.expect_download() as d:
+            click("[data-svg]")
+        data = d.value.path().read_text()
+        assert ("ppcwatercloud" in data) == cloud
+        assert "<circle" not in data
+        assert p.evaluate(
+            """cloud => {
+            const water = document.querySelector('.marks .glyph');
+            const initial = water.innerHTML;
+            const top = water.querySelector('path[data-part="water0"]');
+            const sky = cloud ? water.querySelector('svg > path') : null;
+            const limits = [Infinity,Infinity,Infinity];
+            const peaks = [-Infinity,-Infinity,-Infinity];
+            for(let ms=0;ms<=duration;ms+=10){
+                drawFrame(ms);
+                if(sky && sky.getBoundingClientRect().bottom >= top.getBoundingClientRect().top) return false;
+                // At x=112 all three paths have a segment boundary.
+                const heights = [...water.querySelectorAll('[data-part]')].map(p=>Number(p.getAttribute('d').match(/ 112 ([.0-9]+)/)[1]));
+                if(!(heights[0]<heights[1] && heights[1]<heights[2]))return false;
+                heights.forEach((h,i)=>{
+                    peaks[i]=Math.max(h,peaks[i]);
+                    limits[i]=Math.min(h,limits[i]);
+                })
+            }
+            const range=peaks.map((v,i)=>v-limits[i]);
+            return water.innerHTML===initial && range[0]>range[1] && range[1]>range[2] && range[2]>0;
+        }""",
+            cloud,
+        )
+    p.keyboard.press("Escape")
+    p.wait_for_function("location.hash==='#motion'")
     # The pin enters from above. It must fit its SVG even at the start of the drop.
     for ms in range(320, 980, 20):
         assert p.evaluate(
@@ -68,6 +109,9 @@ with sync_playwright() as pw:
     assert p.locator(".confirm").get_attribute("aria-pressed") == "true"
     p.emulate_media(reduced_motion="reduce")
     p.wait_for_function('document.querySelector("#play").disabled')
+    click('[data-open="0"]')
+    assert p.locator('[data-motion="compare"]').is_disabled()
+    p.keyboard.press("Escape")
     click('[data-test="0"]')
     assert p.evaluate('document.querySelector("#lastDigit").getAnimations().length===0')
     p.emulate_media(reduced_motion="no-preference")
@@ -134,6 +178,9 @@ with sync_playwright() as pw:
             check()
             if page == "motion":
                 click('[data-mode="0"]')
+                click('[data-open="0"]')
+                assert p.evaluate("modal.scrollWidth<=modal.clientWidth")
+                p.keyboard.press("Escape")
                 check()
             elif page == "directions":
                 click('[data-detail="2"]')

@@ -8,7 +8,7 @@ const families = [
     core: '#1955FF',
     light: '#50ECFF',
     spark: '#7664FF',
-    note: 'A crest rolls over the sun. Cobalt lifts into cyan, with violet in the deepest fold.',
+    note: 'One swell travels across the surface. Its movement fades with depth, from cyan to cobalt.',
   },
   {
     id: 'pier',
@@ -40,7 +40,67 @@ function colorVars(i, m) {
     mono = m === 2;
   return `--action:${mono ? '#202220' : c.action};--core:${mono ? '#202220' : c.core};--light:${mono ? '#bbb' : m === 1 ? c.core : c.light};--spark:${mono ? '#202220' : m === 1 ? c.action : c.spark};`;
 }
-function mark(i, m = 0, prefix = 'ppc') {
+// Sample one travelling wave at three depths. All contours share the same
+// phase. Deeper water moves less, so the base of the mark stays grounded.
+function waterContours(progress, cloud) {
+  const cycle = progress === 1 ? 0 : progress;
+  // Start and end at rest. Keep the crest speed constant through the middle.
+  const ramp = 0.15;
+  const t = Math.min(cycle, 1 - cycle);
+  const distance =
+    (t < ramp ? (t * t) / (2 * ramp) : t - ramp / 2) / (1 - ramp);
+  const phase = 2 * Math.PI * (cycle <= 0.5 ? distance : 1 - distance);
+  const k = (2 * Math.PI) / 182;
+  const bands = cloud
+    ? [
+        [107, 16],
+        [136, 11],
+        [164, 6],
+      ]
+    : [
+        [69, 21],
+        [114, 14],
+        [155, 8],
+      ];
+  return bands.map(([level, height], index) => {
+    function sample(x) {
+      const angle = k * (x - 64) - phase;
+      const y = level - height * (Math.cos(angle) + 0.16 * Math.cos(2 * angle));
+      const slope = height * k * (Math.sin(angle) + 0.32 * Math.sin(2 * angle));
+      return [y, slope];
+    }
+    // Cubic Hermite segments preserve the tangent through every join.
+    const n = (v) => +v.toFixed(2);
+    const rounded = index === 0;
+    const left = rounded ? 25 : 7;
+    const right = 224 - left;
+    const step = (right - left) / 10;
+    let [y, slope] = sample(left);
+    let path = rounded
+      ? 'M16 ' + n(y + 10) + 'Q16 ' + n(y - 9 * slope) + ' 25 ' + n(y)
+      : 'M7 ' + n(y);
+    for (let j = 1; j <= 10; j++) {
+      const x = left + step * j;
+      const [next, tangent] = sample(x);
+      path +=
+        'C' +
+        [
+          n(x - (step * 2) / 3),
+          n(y + (step * slope) / 3),
+          n(x - step / 3),
+          n(next - (step * tangent) / 3),
+          n(x),
+          n(next),
+        ].join(' ');
+      y = next;
+      slope = tangent;
+    }
+    if (rounded) path += 'Q208 ' + n(y + 9 * slope) + ' 208 ' + n(y + 10);
+    return path + 'V215H' + (rounded ? 16 : 7) + 'Z';
+  });
+}
+
+function mark(i, m = 0, prefix = 'ppc', cloud = true) {
   const t = families[i],
     one = m === 2,
     ink = '#202220';
@@ -71,12 +131,22 @@ function mark(i, m = 0, prefix = 'ppc') {
   const across = 'x1="0" y1="0" x2="1" y2=".4"';
   let art;
   if (i === 0) {
-    art = `<circle data-part="sun" cx="142" cy="76" r="48" fill="${paint('sun', ['#7052F9', '#298AFF', t.light], 2)}"/>
-  <g data-part="crest"><path d="M20 124C20 80 55 40 103 40C145 40 163 74 155 102C151 117 138 126 126 124C140 108 130 90 109 91C79 92 74 143 106 159L58 174C35 164 20 146 20 124Z" fill="${paint('crest', ['#3431DC', t.core, '#00C5FF', t.light], 1)}" ${edge}/>
-  <path d="M20 124C21 86 52 62 85 63C111 63 130 74 133 104C124 86 100 88 90 104C79 121 87 145 110 151L71 179C44 177 20 156 20 124Z" fill="${paint('curl', ['#1B38D3', '#134DFA', '#1CACFF'], 0)}"/></g>
-  <g data-part="foam"><path d="M20 118C56 93 87 139 126 134C157 130 169 106 197 107C203 107 205 112 204 120C200 168 160 203 112 203C62 203 22 165 20 118Z" fill="${paint('foam', ['#3A39F3', '#0075FF', '#00DBFF', '#66F6FF'], 2, across)}" ${edge}/>
-  <path d="M20 118C48 87 78 122 105 131C142 144 176 131 204 115C201 166 162 203 112 203C63 203 23 166 20 118Z" fill="${paint('swell', [t.spark, '#1B4CFC', '#039BFF', '#1BE8FF'], 1)}"/>
-  <path d="M24 139C62 110 107 183 189 162C172 187 144 203 112 203C72 203 38 176 24 139Z" fill="${paint('deep', ['#4732DE', '#123DFA', '#008BFF'], 0, across)}" ${edge}/></g>`;
+    const sky = cloud
+      ? `<path d="M106 76a18 18 0 0 1 0-36h1a29 29 0 0 1 56-4a20 20 0 0 1 1 40Z" fill="${paint('cloud', ['#6FA7FA', '#BCEFFF', '#78CFFF'], 0)}"/>`
+      : '';
+    defs += `<clipPath id="${id}basin"><path d="M16 15H208V113C208 165 166 204 112 204S16 165 16 113Z"/></clipPath>`;
+    const fills = [
+      paint('surface', ['#0084FA', '#00BEFF', t.light, '#00AAFF'], 1, across),
+      paint('middle', ['#303BFF', t.core, '#008BFF', '#04DAFC'], 1, across),
+      paint('deep', ['#5038E9', '#172DDB', '#145CFF'], 0, across),
+    ];
+    const bands = waterContours(1, cloud)
+      .map(
+        (d, j) =>
+          `<path data-part="water${j}" d="${d}" fill="${fills[j]}" ${j === 0 ? '' : edge}/>`,
+      )
+      .join('');
+    art = `${sky}<g clip-path="url(#${id}basin)">${bands}</g>`;
   } else if (i === 1) {
     art = `<g data-part="fold"><path d="M81 52L144 78V203L81 177Z" fill="${paint('middle', ['#008974', '#01C582', '#79F763'], 1)}"/>
   <path d="M81 52L31 72Q17 77 17 94V187Q17 204 34 197L81 177Z" fill="${paint('left', ['#00775A', t.core, '#22F19A'], 0)}" ${edge}/>

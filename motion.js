@@ -5,6 +5,57 @@ let mode = 0,
   frame = 0,
   still = reduced.matches,
   events = [false, 0, false];
+let withCloud = true,
+  comparisonFrame = 0;
+
+function drawWater(svg, progress, cloud) {
+  const contours = waterContours(progress, cloud);
+  svg.querySelectorAll('[data-part^="water"]').forEach((layer, i) => {
+    layer.setAttribute('d', contours[i]);
+  });
+}
+
+function waterChoices() {
+  return `<div class="water-choices" role="group" aria-label="Water level icon">
+    ${[true, false]
+      .map(
+        (
+          cloud,
+        ) => `<button data-cloud="${cloud}" aria-pressed="${cloud === withCloud}">
+    ${mark(0, mode, cloud ? 'sky' : 'sea', cloud)}
+    ${cloud ? 'Waves + cloud' : 'Waves only'}</button>`,
+      )
+      .join('')}
+    <button data-motion="compare" class="btn" ${still ? 'disabled' : ''}>${icon('wave')}Replay both</button>
+  </div>`;
+}
+
+function stopComparison() {
+  cancelAnimationFrame(comparisonFrame);
+  comparisonFrame = 0;
+}
+
+function compareWater() {
+  if (still || comparisonFrame) return;
+  const start = performance.now();
+  const choices = modal.querySelectorAll('[data-cloud]');
+  const button = modal.querySelector('[data-motion="compare"]');
+  button.disabled = true;
+  function tick(now) {
+    const progress = Math.min(1, (Math.max(0, now - start) * rate) / duration);
+    choices.forEach((el) =>
+      drawWater(el, progress, el.dataset.cloud === 'true'),
+    );
+    if (progress < 1) comparisonFrame = requestAnimationFrame(tick);
+    else {
+      stopComparison();
+      button.disabled = false;
+    }
+  }
+  comparisonFrame = requestAnimationFrame(tick);
+}
+document.querySelector('#modal').addEventListener('close', stopComparison);
+
 function drawFrame(ms) {
   time = ms;
   const root = document.querySelector('.motion-stage');
@@ -22,9 +73,7 @@ function drawFrame(ms) {
     );
     g.setAttribute('opacity', Math.min(1, u * 1.7));
   }
-  move('sun', enter(0, 675), -16, 87, -15, 0.68);
-  move('crest', enter(110, 640), -38, 42, -49);
-  move('foam', enter(225, 610), 52, 28, 22);
+  drawWater(root, ms / duration, withCloud);
   const fold = enter(125, 650);
   part('fold').setAttribute(
     'transform',
@@ -87,13 +136,13 @@ function swatches(t) {
 function lockup(i) {
   const t = families[i];
   return `<button class="lockup" data-open="${i}" style="${colorVars(i, mode)}" aria-label="Explore ${t.name} colors and icon">
- <span class="glyph">${mark(i, mode)}</span><strong>${t.name}</strong>${swatches(t)}</button>`;
+ <span class="glyph">${mark(i, mode, 'ppc', withCloud)}</span><strong>${t.name}</strong>${swatches(t)}</button>`;
 }
 function markDetails(i) {
   const t = families[i];
   dialog(
     t.name,
-    `<div class="pad stack"><div class="spec-icon" style="${colorVars(i, mode)}">${mark(i, mode, 'detail')}</div>
+    `<div class="pad stack">${i === 0 ? waterChoices() : `<div class="spec-icon" style="${colorVars(i, mode)}">${mark(i, mode, 'detail')}</div>`}
  <h3>${t.palette}</h3><p>${t.note}</p>
  <div class="legend">${['action', 'core', 'spark', 'light'].map((k) => `<div><i style="background:${t[k]}"></i>${k} ${t[k]}</div>`).join('')}</div>
  <p>Use the darkest color for text on white. Keep the brighter hues in the artwork.</p>
@@ -181,6 +230,14 @@ function initPlayer() {
 function setReduced(next) {
   still = reduced.matches || next;
   main.classList.toggle('still', still);
+  const compare = modal.querySelector('[data-motion="compare"]');
+  if (compare) {
+    stopComparison();
+    compare.disabled = still;
+    modal
+      .querySelectorAll('[data-cloud]')
+      .forEach((b) => drawWater(b, 1, b.dataset.cloud === 'true'));
+  }
   if (!$('#seek')) return;
   stopPlayer();
   drawFrame(duration);
@@ -218,19 +275,33 @@ document.addEventListener('click', (e) => {
   if ('open' in d) {
     stopPlayer();
     updateControls();
+    if (d.open === '0' && location.protocol !== 'file:')
+      history.replaceState(null, '', '#water');
     markDetails(+d.open);
+  }
+  if ('cloud' in d) {
+    withCloud = d.cloud === 'true';
+    modal
+      .querySelectorAll('[data-cloud]')
+      .forEach((choice) => choice.setAttribute('aria-pressed', choice === b));
+    $('.marks .glyph').innerHTML = mark(0, mode, 'ppc', withCloud);
+    drawFrame(time);
   }
   if ('svg' in d)
     download(
       families[d.svg].id +
+        (d.svg === '0' && !withCloud ? '-waves' : '') +
         '-' +
         modes[mode].toLowerCase().replace(' ', '-') +
         '.svg',
-      mark(+d.svg, mode),
+      mark(+d.svg, mode, 'ppc', withCloud),
     );
   if ('test' in d) act(+d.test);
   if ('stop' in d) act(1, +d.stop);
   switch (d.motion) {
+    case 'compare':
+      compareWater();
+      break;
     case 'play':
       playback();
       break;

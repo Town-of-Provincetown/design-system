@@ -392,6 +392,7 @@ function render() {
     mix: mixer,
   }[page]();
   if (page === 'motion') initPlayer();
+  if (route === 'water') markDetails(0);
   updateSaved();
 }
 let timer;
@@ -435,16 +436,18 @@ function refresh(el) {
           next: '.fact',
         }[el.dataset.act] ?? (key === 'place' ? '.fact' : null));
   if (targets)
-    main
-      .querySelectorAll(targets)
-      .forEach((n) =>
-        n.animate([{ opacity: 0.25 }, { opacity: 1 }], {
-          duration: 180,
-          easing: ease,
-        }),
-      );
+    main.querySelectorAll(targets).forEach((n) =>
+      n.animate([{ opacity: 0.25 }, { opacity: 1 }], {
+        duration: 180,
+        easing: ease,
+      }),
+    );
 }
 $('#saved').onclick = savedList;
+modal.addEventListener('close', () => {
+  if (location.hash === '#water' && !modal.open)
+    history.replaceState(null, '', '#motion');
+});
 modal.addEventListener('click', (e) => {
   if (e.target === modal) {
     const b = modal.getBoundingClientRect();

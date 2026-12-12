@@ -5,9 +5,13 @@ process.chdir(__dirname);
 mkdirSync('icons', { recursive: true });
 families.forEach((f, i) =>
   modes.forEach((name, m) => {
-    const path =
-      'icons/' + f.id + '-' + name.toLowerCase().replace(' ', '-') + '.svg';
-    writeFileSync(path, mark(i, m).replace(/ data-part="[^"]+"/g, '') + '\n');
+    for (const cloud of i === 0 ? [true, false] : [true]) {
+      const kind = cloud ? f.id : 'water-waves';
+      const path =
+        'icons/' + kind + '-' + name.toLowerCase().replace(' ', '-') + '.svg';
+      const svg = mark(i, m, 'ppc', cloud).replace(/ data-part="[^"]+"/g, '');
+      writeFileSync(path, svg + '\n');
+    }
   }),
 );
 writeFileSync('tokens.css', motionTokens());
