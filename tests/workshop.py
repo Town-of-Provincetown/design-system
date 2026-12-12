@@ -32,6 +32,17 @@ with sync_playwright() as pw:
     assert len(requests) == 1, requests
     p.screenshot(path="dist/Color-motion.png", full_page=True)
     assert p.locator(".lockup svg").count() == 3
+    # The pin enters from above. It must fit its SVG even at the start of the drop.
+    for ms in range(320, 980, 20):
+        assert p.evaluate(
+            """ms=>{
+            drawFrame(ms)
+            const pin=document.querySelector('[data-part="pin"]')
+            return pin.getBoundingClientRect().top >= pin.ownerSVGElement.getBoundingClientRect().top
+        }""",
+            ms,
+        )
+    p.evaluate("drawFrame(duration)")
     click("#speed")
     click("#play")
     p.wait_for_function("time>40 && time<1200")

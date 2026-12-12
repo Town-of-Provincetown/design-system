@@ -32,7 +32,7 @@ function drawFrame(ms) {
   );
   const land = enter(320, 650),
     bounce = 8 * Math.sin(Math.PI * pct(530, 380));
-  move('pin', land, 0, -74 + bounce, 0, 0.24);
+  move('pin', land, 0, -37, 0, 0.24);
   part('pin').setAttribute(
     'transform',
     `translate(0 ${bounce}) ` + part('pin').getAttribute('transform'),

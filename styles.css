@@ -1613,3 +1613,6 @@ td:last-child {
   box-shadow: 0 1px 3px #0002;
   z-index: -1;
 }
+.glyph svg {
+  overflow: visible;
+}

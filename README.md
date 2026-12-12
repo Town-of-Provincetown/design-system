@@ -4,6 +4,8 @@ A public workshop for the Town of Provincetown’s civic apps. Compare visual di
 
 ![Water level, pier map, and parking permit icons above three example interactions](preview.png)
 
+[Watch the 8-second motion study](preview.mp4) to compare the three icon treatments and interactions.
+
 These are exploratory designs. All readings, map stops, permit requirements, and chart contours are examples. The workshop makes no service calls and collects no resident information.
 
 ## Try the workshop
@@ -38,6 +40,7 @@ The 1.2-second icon sequence plays on request. The workshop respects the system 
 - [motion.js](motion.js) drives playback and interaction studies. [workshop.js](workshop.js) contains the comparison views, mixer, notes, and exports. [styles.css](styles.css) defines the shared layout.
 - Run `python3 bundle.py` for a single shareable HTML file in `dist/Provincetown.html`. The script embeds the local artwork, fonts, and font licenses. It uses the Python standard library.
 - After bundling, run `python3 tests/workshop.py` with Python Playwright and Chromium installed. It checks downloads, interactions, storage, reduced motion, and layouts from 320 to 1920 pixels wide.
+- Run `python3 preview.py` after bundling to regenerate the poster and video with Python Playwright, Chromium, and FFmpeg with libx264.
 - The first charrette’s artwork is in [assets](assets/). To regenerate it, run `python3 artwork.py` from the project root with NumPy, SciPy, Pillow, and contourpy installed.
 
 ## References and licensing
