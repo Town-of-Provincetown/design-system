@@ -31,7 +31,7 @@ Each app gets a distinct silhouette. Use one dark action color on white. Keep th
 | Pier map | Dune grass · sea green to lime | Move the selection under a fixed row of labels. | 280 ms |
 | Parking permit | Beach rose · pink to amber | Draw a check to confirm a selection. | 360 ms |
 
-[Compare the water level icons](https://town-of-provincetown.github.io/design-system/#water). Select **Replay both** to see a swell travel across the water with and without a cloud. The cloud stays still. All three contours share the same crest position and the motion diminishes with depth. Choose a version to update the main preview and SVG download. The choice lasts until the page reloads.
+[Compare the water level icons](https://town-of-provincetown.github.io/design-system/#water) or [watch both at normal and half speed](water-level.mp4). In the workshop, select **Replay both** to see a swell travel across the water with and without a cloud. The cloud stays still. All three contours share the same crest position and the motion diminishes with depth. Choose a version to update the main preview and SVG download. The choice lasts until the page reloads.
 
 The 1.2-second icon sequence plays on request. The workshop respects the system reduced-motion preference and offers a manual switch. The timeline still works for frame-by-frame inspection. Before deployment, check the designs in sunlight, at high zoom, and with people who use assistive technology. The two contrast ratios in the mixer cover only the displayed foreground and background pairs.
 
