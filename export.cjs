@@ -6,7 +6,7 @@ mkdirSync('icons', { recursive: true });
 families.forEach((f, i) =>
   modes.forEach((name, m) => {
     for (const cloud of i === 0 ? [true, false] : [true]) {
-      const kind = cloud ? f.id : 'water-waves';
+      const kind = cloud ? f.icon : 'water-waves';
       const path =
         'icons/' + kind + '-' + name.toLowerCase().replace(' ', '-') + '.svg';
       const svg = mark(i, m, 'ppc', cloud).replace(/ data-part="[^"]+"/g, '');

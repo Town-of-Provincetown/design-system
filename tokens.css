@@ -3,19 +3,31 @@
   --ppc-water-core: #1955FF;
   --ppc-water-light: #50ECFF;
   --ppc-water-spark: #7664FF;
-  --ppc-pier-action: #007351;
-  --ppc-pier-core: #00AB78;
-  --ppc-pier-light: #C8F952;
-  --ppc-pier-spark: #00DBCD;
-  --ppc-parking-action: #B2174B;
-  --ppc-parking-core: #F02665;
-  --ppc-parking-light: #FFBC39;
-  --ppc-parking-spark: #FF6346;
+  --ppc-land-action: #007351;
+  --ppc-land-core: #00AB78;
+  --ppc-land-light: #C8F952;
+  --ppc-land-spark: #00DBCD;
+  --ppc-services-action: #B2174B;
+  --ppc-services-core: #F02665;
+  --ppc-services-light: #FFBC39;
+  --ppc-services-spark: #FF6346;
   --ppc-change: 180ms;
   --ppc-slide: 280ms;
   --ppc-check: 360ms;
+  --ppc-water-duration: var(--ppc-change);
+  --ppc-land-duration: var(--ppc-slide);
+  --ppc-services-duration: var(--ppc-check);
   --ppc-ident: 1200ms;
   --ppc-ease: cubic-bezier(.2,.72,.16,1);
+  /* Legacy app names */
+  --ppc-pier-action: var(--ppc-land-action);
+  --ppc-pier-core: var(--ppc-land-core);
+  --ppc-pier-light: var(--ppc-land-light);
+  --ppc-pier-spark: var(--ppc-land-spark);
+  --ppc-parking-action: var(--ppc-services-action);
+  --ppc-parking-core: var(--ppc-services-core);
+  --ppc-parking-light: var(--ppc-services-light);
+  --ppc-parking-spark: var(--ppc-services-spark);
 }
 @media (prefers-reduced-motion: reduce) {
   :root {

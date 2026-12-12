@@ -135,7 +135,7 @@ function swatches(t) {
 }
 function lockup(i) {
   const t = families[i];
-  return `<button class="lockup" data-open="${i}" style="${colorVars(i, mode)}" aria-label="Explore ${t.name} colors and icon">
+  return `<button class="lockup" data-open="${i}" style="${colorVars(i, mode)}" aria-label="Explore ${t.name} colors and motion">
  <span class="glyph">${mark(i, mode, 'ppc', withCloud)}</span><strong>${t.name}</strong>${swatches(t)}</button>`;
 }
 function markDetails(i) {
@@ -143,14 +143,13 @@ function markDetails(i) {
   dialog(
     t.name,
     `<div class="pad stack">${i === 0 ? waterChoices() : `<div class="spec-icon" style="${colorVars(i, mode)}">${mark(i, mode, 'detail')}</div>`}
- <h3>${t.palette}</h3><p>${t.note}</p>
+ <h3>${t.example}</h3><p>${t.note}</p>
  <div class="legend">${['action', 'core', 'spark', 'light'].map((k) => `<div><i style="background:${t[k]}"></i>${k} ${t[k]}</div>`).join('')}</div>
  <p>Use the darkest color for text on white. Keep the brighter hues in the artwork.</p>
  <div class="actions"><button class="btn dark" data-svg="${i}">${icon('download')}${modes[mode]} SVG</button>
  <button class="btn" data-motion="css">Color &amp; motion CSS</button></div></div>`,
   );
 }
-const effects = ['Reading update', 'Pier selection', 'Checklist confirmation'];
 function sample(i) {
   const t = families[i];
   const demo = [
@@ -158,7 +157,7 @@ function sample(i) {
     `<div class="stopbar" role="group" aria-label="Pier stop"><div class="slide" style="transform:translateX(${events[1] * 100}%)"></div>${['Landing', 'Office', 'Ferry'].map((n, k) => `<button data-stop="${k}" aria-pressed="${events[1] === k}">${n}</button>`).join('')}</div>`,
     `<button class="confirm" aria-pressed="${events[2]}" data-test="2"><span>${icon('check')}</span>Proof of residency</button>`,
   ][i];
-  return `<article class="effect" style="${colorVars(i, mode)}"><div class="spread"><h3>${effects[i]}</h3><small>${[180, 280, 360][i]} ms</small></div>
+  return `<article class="effect" style="${colorVars(i, mode)}"><div class="spread"><h3>${t.example}</h3><small>${t.ms} ms</small></div>
  <div class="sample" aria-live="polite">${demo}</div>
  <div class="spread"><span>${['Digit crossfade', 'Sliding tab', 'Stroke reveal'][i]}</span><button class="explore" data-test="${i}">${['Update', 'Next stop', 'Toggle'][i]}${icon('arrow')}</button></div></article>`;
 }
@@ -179,9 +178,9 @@ function act(i, which) {
       n.parentElement.querySelector('.old')?.remove();
       old.style.left = n.offsetLeft + 'px';
       n.parentElement.append(old);
-      old.animate([{ opacity: 1 }, { opacity: 0 }], 180).onfinish = () =>
-        old.remove();
-      n.animate([{ opacity: 0 }, { opacity: 1 }], 180);
+      old.animate([{ opacity: 1 }, { opacity: 0 }], families[i].ms).onfinish =
+        () => old.remove();
+      n.animate([{ opacity: 0 }, { opacity: 1 }], families[i].ms);
     }
   } else if (i === 1) {
     events[1] = which ?? (events[1] + 1) % 3;
@@ -199,10 +198,10 @@ function motionBoard() {
   return (
     intro(
       'Color & motion',
-      'Three Provincetown apps, each with its own color and gesture.',
+      'Three color and motion families for Provincetown’s civic apps.',
       `<div class="seg" role="group" aria-label="Color treatment">${modes.map((m, i) => `<button data-mode="${i}" aria-pressed="${mode === i}">${m}</button>`).join('')}</div>`,
     ) +
-    `<section class="motion-stage" aria-label="App icon animation">
+    `<section class="motion-stage" aria-label="Color and motion families">
  <div class="marks">${families.map((_, i) => lockup(i)).join('')}</div>
  <div class="player">
  <button id="play" data-motion="play">Replay</button>
@@ -250,7 +249,8 @@ function motionNotes() {
   dialog(
     'Design notes',
     `<div class="pad stack">
- <section><h3>One hue per service</h3><p>In <a href="https://design.google/library/google-ai-era-visual-identity" target="_blank" rel="noopener">Google in the AI Era</a>, neighboring hues brighten the edges of overlapping shapes. Here, water shifts toward cyan, the map toward lime, and parking toward amber.</p></section>
+ <section><h3>Choose a family by task</h3><p>Use Water for harbor conditions, Land for places and maps, and Services for applications and payments. In Mix &amp; match, try any palette on any task.</p></section>
+ <section><h3>How the hues shift</h3><p>Inspired by <a href="https://design.google/library/google-ai-era-visual-identity" target="_blank" rel="noopener">Google in the AI Era</a>, Water shifts from cobalt to cyan, Land from sea green to lime, and Services from rose to amber.</p></section>
  <section><h3>One change at a time</h3><p>The <a href="https://transitions.dev/" target="_blank" rel="noopener">Transitions.dev library</a> inspired the digit crossfade, sliding tabs, and drawn check. Keep labels still. Reserve the longer icon sequence for introductions.</p></section>
  <section><h3>Five-minute critique</h3><p>Start in One ink. Can you identify the services at phone size? Compare Flat and Luminous. Which colors help you find a service? Try each control with reduced motion and check that the outcome is still clear.</p></section>
  <div class="actions"><button class="btn dark" data-act="guide">Workshop notes</button><a href="#studies" class="btn">Compare app studies</a></div>
@@ -275,8 +275,8 @@ document.addEventListener('click', (e) => {
   if ('open' in d) {
     stopPlayer();
     updateControls();
-    if (d.open === '0' && location.protocol !== 'file:')
-      history.replaceState(null, '', '#water');
+    if (location.protocol !== 'file:')
+      history.replaceState(null, '', '#' + families[d.open].id);
     markDetails(+d.open);
   }
   if ('cloud' in d) {
@@ -289,7 +289,7 @@ document.addEventListener('click', (e) => {
   }
   if ('svg' in d)
     download(
-      families[d.svg].id +
+      families[d.svg].icon +
         (d.svg === '0' && !withCloud ? '-waves' : '') +
         '-' +
         modes[mode].toLowerCase().replace(' ', '-') +

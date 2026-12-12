@@ -2,8 +2,11 @@
 const families = [
   {
     id: 'water',
-    name: 'Water level',
-    palette: 'Atlantic blue',
+    name: 'Water',
+    icon: 'water',
+    example: 'Water level',
+    motion: 'change',
+    ms: 180,
     action: '#1647CB',
     core: '#1955FF',
     light: '#50ECFF',
@@ -11,9 +14,12 @@ const families = [
     note: 'One swell travels across the surface. Its movement fades with depth, from cyan to cobalt.',
   },
   {
-    id: 'pier',
-    name: 'Pier map',
-    palette: 'Dune grass',
+    id: 'land',
+    name: 'Land',
+    icon: 'pier',
+    example: 'Pier map',
+    motion: 'slide',
+    ms: 280,
     action: '#007351',
     core: '#00AB78',
     light: '#C8F952',
@@ -21,9 +27,12 @@ const families = [
     note: 'Two folds open around the pier. The pin lands where sea green meets chartreuse.',
   },
   {
-    id: 'parking',
-    name: 'Parking permit',
-    palette: 'Beach rose',
+    id: 'services',
+    name: 'Services',
+    icon: 'parking',
+    example: 'Parking permit',
+    motion: 'check',
+    ms: 360,
     action: '#B2174B',
     core: '#F02665',
     light: '#FFBC39',
@@ -104,7 +113,7 @@ function mark(i, m = 0, prefix = 'ppc', cloud = true) {
   const t = families[i],
     one = m === 2,
     ink = '#202220';
-  const id = prefix + t.id;
+  const id = prefix + t.icon;
   let defs = '';
   function paint(key, colors, flat = 0, dir = 'x1="0" y1="1" x2=".8" y2="0"') {
     if (one) return ink;
@@ -166,22 +175,42 @@ function mark(i, m = 0, prefix = 'ppc', cloud = true) {
   <path d="M71 151H157" stroke="white" stroke-width="6" stroke-linecap="round" stroke-dasharray="6 13" opacity=".9"/>
   <path data-part="letter" d="M92 123V62H118C149 62 149 104 118 104H93" stroke="white" stroke-linecap="round" stroke-linejoin="round" stroke-width="17" fill="none" pathLength="1"/></g></g>`;
   }
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 224 224" role="img" aria-label="${t.name}"><defs>${defs}</defs>${art}</svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 224 224" role="img" aria-label="${t.example}"><defs>${defs}</defs>${art}</svg>`;
 }
 function motionTokens() {
-  return (
-    ':root {\n' +
-    families
-      .map((t) =>
-        ['action', 'core', 'light', 'spark']
-          .map((k) => '  --ppc-' + t.id + '-' + k + ': ' + t[k] + ';')
-          .join('\n'),
-      )
-      .join('\n') +
-    '\n  --ppc-change: 180ms;\n  --ppc-slide: 280ms;\n  --ppc-check: 360ms;\n  --ppc-ident: 1200ms;\n  --ppc-ease: ' +
-    ease +
-    ';\n}\n@media (prefers-reduced-motion: reduce) {\n  :root {\n    --ppc-change: 0ms;\n    --ppc-slide: 0ms;\n    --ppc-check: 0ms;\n    --ppc-ident: 0ms;\n  }\n}\n'
+  const roles = ['action', 'core', 'light', 'spark'];
+  const colors = families.flatMap((t) =>
+    roles.map((k) => `  --ppc-${t.id}-${k}: ${t[k]};`),
   );
+  // Preserve the original app-specific properties for existing consumers.
+  const aliases = families
+    .filter((t) => t.icon !== t.id)
+    .flatMap((t) =>
+      roles.map((k) => `  --ppc-${t.icon}-${k}: var(--ppc-${t.id}-${k});`),
+    );
+  const times = families.map((t) => `  --ppc-${t.motion}: ${t.ms}ms;`);
+  const timing = families.map(
+    (t) => `  --ppc-${t.id}-duration: var(--ppc-${t.motion});`,
+  );
+  const reducedTimes = families.map((t) => `    --ppc-${t.motion}: 0ms;`);
+  return [
+    ':root {',
+    ...colors,
+    ...times,
+    ...timing,
+    `  --ppc-ident: ${duration}ms;`,
+    `  --ppc-ease: ${ease};`,
+    '  /* Legacy app names */',
+    ...aliases,
+    '}',
+    '@media (prefers-reduced-motion: reduce) {',
+    '  :root {',
+    ...reducedTimes,
+    '    --ppc-ident: 0ms;',
+    '  }',
+    '}',
+    '',
+  ].join('\n');
 }
 
 if (typeof module !== 'undefined')

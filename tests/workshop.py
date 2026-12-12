@@ -32,9 +32,34 @@ with sync_playwright() as pw:
     assert len(requests) == 1, requests
     p.screenshot(path="dist/Color-motion.png", full_page=True)
     assert p.locator(".lockup svg").count() == 3
+    names = ["Water", "Land", "Services"]
+    assert p.locator(".lockup strong").all_inner_texts() == names
+    assert p.locator(".effect h3").all_inner_texts() == [
+        "Water level",
+        "Pier map",
+        "Parking permit",
+    ]
+    with p.expect_download() as css:
+        click('[data-motion="css"]')
+    assert css.value.path().read_text() == Path("tokens.css").read_text()
+    p.add_style_tag(content=Path("tokens.css").read_text())
+    for name, ms in zip(names, [180, 280, 360]):
+        key = name.lower()
+        assert (
+            p.evaluate(
+                "key => getComputedStyle(document.documentElement).getPropertyValue('--ppc-'+key+'-duration').trim()",
+                key,
+            )
+            == f"{ms}ms"
+        )
+        p.goto(p.url.split("#")[0] + "#" + key)
+        p.wait_for_selector("dialog[open]")
+        assert p.locator("#modal-title").inner_text() == name
+        p.keyboard.press("Escape")
+        p.wait_for_function("location.hash==='#motion'")
     # Compare the same phase with and without a cloud. The three bands must
     # keep their order and return to exactly the exported still after a cycle.
-    p.goto(p.url + "#water")
+    p.goto(p.url.split("#")[0] + "#water")
     p.wait_for_selector("[data-cloud]")
     assert p.locator("[data-cloud]").count() == 2
     click('[data-motion="compare"]')
@@ -170,6 +195,24 @@ with sync_playwright() as pw:
     for i, color in enumerate(["#1647CB", "#007351", "#B2174B"]):
         click(f'[data-study="{i}"]')
         assert p.evaluate("tokens(...mix).accent") == color
+        assert (
+            p.locator('[data-mix="0"] option:checked').inner_text()
+            == "Auto · " + names[i]
+        )
+    for name, color in zip(names, ["#1647CB", "#007351", "#B2174B"]):
+        p.select_option('[data-mix="0"]', label=name)
+        for i in range(3):
+            click(f'[data-study="{i}"]')
+            assert p.evaluate("tokens(...mix).accent") == color
+            assert p.evaluate("tokens(...mix).paper") == "#FFFFFF"
+            assert float(p.evaluate("contrast(true)").split(":")[0]) >= 4.5
+        with p.expect_download() as css:
+            click('[data-act="css"]')
+        assert f"--ppc-accent: {color};" in css.value.path().read_text()
+    p.reload()
+    assert p.locator('[data-mix="0"] option:checked').inner_text() == "Services"
+    click('[data-act="reset"]')
+    assert p.locator('[data-mix="0"] option:checked').inner_text() == "Auto · Water"
     for w in [320, 390, 600, 768, 970, 1024, 1366, 1920]:
         p.set_viewport_size({"width": w, "height": 800})
         for page in ["motion", "directions", "studies", "mix"]:

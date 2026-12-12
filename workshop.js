@@ -92,27 +92,30 @@ function store(key, val) {
 }
 let saved = read('saved', []),
   notes = read('notes', ''),
-  mix = read('mix', [1, 1, 1]),
+  mix = read('mix', [themes.length, 1, 1]),
   study = 0,
   metric = false,
   table = false,
   place = 0,
   step = 0;
-const views = ['Water level', 'Pier map', 'Parking permit'];
+const views = families.map((t) => t.example);
 const art = (t) =>
   `<div class="art"><img src="assets/${t.art}.svg" alt="${t.alt}"></div>`;
 function paletteFor(i) {
-  if (i !== 3) return themes[i];
-  const t = families[study];
+  if (i < themes.length) return themes[i];
+  // Saved mixes use index 3 for the palette that follows the selected app.
+  const auto = i === themes.length;
+  const t = families[auto ? study : i - themes.length - 1];
   return {
-    name: 'By service · ' + t.palette,
-    colors: ['#152135', t.action, t.core, t.light, '#FFFFFF'],
+    name: auto ? 'Auto · ' + t.name : t.name,
+    colors: ['#152135', t.action, t.core, t.spark, t.light, '#FFFFFF'],
     ink: 0,
     accent: 1,
     dot: 2,
-    paper: 4,
-    watch:
-      'Switch services to compare the accents. Check that the words and icons still identify each service without color.',
+    paper: 5,
+    watch: auto
+      ? 'Switch apps to see the suggested palette for each one. Choose Water, Land, or Services to keep that palette across apps.'
+      : 'Switch apps to try the same palette on a different task. Select Auto to follow each app’s suggested palette.',
   };
 }
 function tokens(p, f = p, s = p) {
@@ -325,14 +328,16 @@ function disclaimer() {
   return `<p class="quiet disclaimer">Design study only. ${['Readings and times are illustrative.', 'The pier diagram and stops are fictional.', 'Requirements are examples. This form collects no information.'][study]} Changes appear in all previews.</p>`;
 }
 function mixer() {
+  const auto = themes.length;
+  const palettes = [...themes, paletteFor(auto), ...families];
   return (
     intro(
       'Mix & match',
-      'Combine parts of the three directions and try a task.',
+      'Try any palette, typeface, and control shape on each app.',
       seg(),
     ) +
     `<div class="mixgrid"><section class="panel stack"><h2>Build a direction</h2>
- ${['Color palette', 'Typography', 'Control shape'].map((k, j) => `<label style="display:block">${k}<select data-mix="${j}">${(j === 0 ? [...themes, paletteFor(3)] : themes).map((t, i) => `<option value="${i}" ${i === mix[j] ? 'selected' : ''}>${t.name}${j === 1 ? ' · ' + t.head : j === 2 ? ' · ' + t.radius + ' px' : ''}</option>`).join('')}</select></label>`).join('')}
+ ${['Color palette', 'Typography', 'Control shape'].map((k, j) => `<label style="display:block">${k}<select data-mix="${j}">${(j === 0 ? palettes : themes).map((t, i) => `<option value="${i}" ${i === mix[j] ? 'selected' : ''}>${t.name}${j === 1 ? ' · ' + t.head : j === 2 ? ' · ' + t.radius + ' px' : ''}</option>`).join('')}</select></label>`).join('')}
  <div class="actions"><button class="btn dark" data-act="css">${icon('download')}Export CSS</button><button class="btn" data-act="reset">Reset</button></div></section>
  <div class="study">${app(mix)}</div>
  <div class="panel stack"><h2>Design notes</h2>
@@ -392,7 +397,8 @@ function render() {
     mix: mixer,
   }[page]();
   if (page === 'motion') initPlayer();
-  if (route === 'water') markDetails(0);
+  const family = families.findIndex((t) => t.id === route);
+  if (family !== -1) markDetails(family);
   updateSaved();
 }
 let timer;
@@ -445,7 +451,7 @@ function refresh(el) {
 }
 $('#saved').onclick = savedList;
 modal.addEventListener('close', () => {
-  if (location.hash === '#water' && !modal.open)
+  if (families.some((t) => location.hash === '#' + t.id) && !modal.open)
     history.replaceState(null, '', '#motion');
 });
 modal.addEventListener('click', (e) => {
@@ -524,7 +530,7 @@ document.addEventListener('click', (e) => {
         step = 1 - step;
         break;
       case 'reset':
-        mix = [1, 1, 1];
+        mix = [themes.length, 1, 1];
         store('mix', mix);
         break;
       default:

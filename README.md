@@ -2,7 +2,7 @@
 
 A public workshop for the Town of Provincetown’s civic apps. Compare visual directions, try a task, and take a mix of colors, type, and controls into a design review.
 
-![Water level, pier map, and parking permit icons above three example interactions](preview.png)
+![Water, Land, and Services above their example interactions](preview.png)
 
 [Watch the 8-second motion study](preview.mp4) to compare the three icon treatments and interactions.
 
@@ -17,19 +17,19 @@ These are exploratory designs. All readings, map stops, permit requirements, and
 | Color & motion | Replay the icon sequence, scrub the timeline, and compare Luminous, Flat, and One ink. Select an icon to inspect its palette or save an SVG. |
 | Directions | Compare Town Press, Signal, and Soundings. Save a direction with the heart. |
 | App studies | Try the same task in three designs side by side. Switch units, choose a pier stop, or inspect the example permit requirements. |
-| Mix & match | Choose **By service** for color, then switch apps. Change the type or control shape independently. Export CSS for the selected combination. |
+| Mix & match | Choose **Auto** to follow the app, or keep **Water**, **Land**, or **Services** selected across apps. Change the type or control shape independently. Export CSS for the selected combination. |
 
 Use **Saved → Workshop notes** to export a record of the discussion. Notes, picks, and the mix stay in the current browser when local storage is available. Export before closing a private window.
 
 ## Color and motion
 
-Each app gets a distinct silhouette. Use one dark action color on white. Keep the lighter colors in artwork. The marks should stay recognizable when printed in one ink.
+Choose a family for the task at hand. The same app can use Land on a map and Services when someone applies for a permit. Each example has a distinct silhouette. Use one dark action color on white. Keep the lighter colors in artwork. The marks should stay recognizable when printed in one ink.
 
-| Service | Palette | Example interaction | Time |
+| Family | Palette | Example interaction | Time |
 | --- | --- | --- | --- |
-| Water level | Atlantic blue · cobalt to cyan | Crossfade only the digit that changed. Keep the unit in place. | 180 ms |
-| Pier map | Dune grass · sea green to lime | Move the selection under a fixed row of labels. | 280 ms |
-| Parking permit | Beach rose · pink to amber | Draw a check to confirm a selection. | 360 ms |
+| [Water](https://town-of-provincetown.github.io/design-system/#water) | Cobalt to cyan | Crossfade the changed digit in a water level reading. Keep the unit in place. | 180 ms |
+| [Land](https://town-of-provincetown.github.io/design-system/#land) | Sea green to lime | Slide the selection between stops on a pier map. | 280 ms |
+| [Services](https://town-of-provincetown.github.io/design-system/#services) | Rose to amber | Draw a check on a parking permit checklist. | 360 ms |
 
 [Compare the water level icons](https://town-of-provincetown.github.io/design-system/#water) or [watch both at normal and half speed](water-level.mp4). In the workshop, select **Replay both** to see a swell travel across the water with and without a cloud. The cloud stays still. All three contours share the same crest position and the motion diminishes with depth. Choose a version to update the main preview and SVG download. The choice lasts until the page reloads.
 
@@ -37,7 +37,7 @@ The 1.2-second icon sequence plays on request. The workshop respects the system 
 
 ## Reuse and development
 
-- [icons](icons/) contains the twelve SVGs, including the waves-only variant. [tokens.css](tokens.css) provides the service colors, timing, easing, and reduced-motion overrides.
+- [icons](icons/) contains the twelve SVGs, including the waves-only variant. [tokens.css](tokens.css) defines colors and interaction durations under `--ppc-water-*`, `--ppc-land-*`, and `--ppc-services-*`. It also provides easing and reduced-motion overrides. The original `--ppc-pier-*` and `--ppc-parking-*` colors remain available as aliases.
 - Edit [identity.js](identity.js) to change the marks and their palettes. Run `node export.cjs` to regenerate the icons and CSS with Node.js. No npm packages are required.
 - [motion.js](motion.js) drives playback and interaction studies. [workshop.js](workshop.js) contains the comparison views, mixer, notes, and exports. [styles.css](styles.css) defines the shared layout.
 - Run `python3 bundle.py` for a single shareable HTML file in `dist/Provincetown.html`. The script embeds the local artwork, fonts, and font licenses. It uses the Python standard library.
