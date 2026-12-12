@@ -1,0 +1,27 @@
+:root {
+  --ppc-water-action: #1647CB;
+  --ppc-water-core: #1955FF;
+  --ppc-water-light: #50ECFF;
+  --ppc-water-spark: #7664FF;
+  --ppc-pier-action: #007351;
+  --ppc-pier-core: #00AB78;
+  --ppc-pier-light: #C8F952;
+  --ppc-pier-spark: #00DBCD;
+  --ppc-parking-action: #B2174B;
+  --ppc-parking-core: #F02665;
+  --ppc-parking-light: #FFBC39;
+  --ppc-parking-spark: #FF6346;
+  --ppc-change: 180ms;
+  --ppc-slide: 280ms;
+  --ppc-check: 360ms;
+  --ppc-ident: 1200ms;
+  --ppc-ease: cubic-bezier(.2,.72,.16,1);
+}
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --ppc-change: 0ms;
+    --ppc-slide: 0ms;
+    --ppc-check: 0ms;
+    --ppc-ident: 0ms;
+  }
+}

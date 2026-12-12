@@ -1,2 +1,49 @@
-# design-system
-Assets, architectures, and components for the Provincetown Public Code Design System 
+# Provincetown Design System
+
+A public workshop for the Town of Provincetown’s civic apps. Compare visual directions, try a task, and take a mix of colors, type, and controls into a design review.
+
+![Water level, pier map, and parking permit icons above three example interactions](preview.png)
+
+These are exploratory designs. All readings, map stops, permit requirements, and chart contours are examples. The workshop makes no service calls and collects no resident information.
+
+## Try the workshop
+
+Open `index.html` in a modern browser or serve this directory locally with `python3 -m http.server 4173 --bind 127.0.0.1` and visit [localhost](http://127.0.0.1:4173/). No build step is required.
+
+| View | What to try |
+| --- | --- |
+| Color & motion | Replay the icon sequence, scrub the timeline, and compare Luminous, Flat, and One ink. Select an icon to inspect its palette or save an SVG. |
+| Directions | Compare Town Press, Signal, and Soundings. Save a direction with the heart. |
+| App studies | Try the same task in three designs side by side. Switch units, choose a pier stop, or inspect the example permit requirements. |
+| Mix & match | Choose **By service** for color, then switch apps. Change the type or control shape independently. Export CSS for the selected combination. |
+
+Use **Saved → Workshop notes** to export a record of the discussion. Notes, picks, and the mix stay in the current browser when local storage is available. Export before closing a private window.
+
+## Color and motion
+
+Each app gets a distinct silhouette. Use one dark action color on white. Keep the lighter colors in artwork. The marks should stay recognizable when printed in one ink.
+
+| Service | Palette | Example interaction | Time |
+| --- | --- | --- | --- |
+| Water level | Atlantic blue · cobalt to cyan | Crossfade only the digit that changed. Keep the unit in place. | 180 ms |
+| Pier map | Dune grass · sea green to lime | Move the selection under a fixed row of labels. | 280 ms |
+| Parking permit | Beach rose · pink to amber | Draw a check to confirm a selection. | 360 ms |
+
+The 1.2-second icon sequence plays on request. The workshop respects the system reduced-motion preference and offers a manual switch. The timeline still works for frame-by-frame inspection. Before deployment, check the designs in sunlight, at high zoom, and with people who use assistive technology. The two contrast ratios in the mixer cover only the displayed foreground and background pairs.
+
+## Reuse and development
+
+- [icons](icons/) contains the nine original SVGs. [tokens.css](tokens.css) provides the service colors, timing, easing, and reduced-motion overrides.
+- Edit [identity.js](identity.js) to change the marks and their palettes. Run `node export.cjs` to regenerate the icons and CSS with Node.js. No npm packages are required.
+- [motion.js](motion.js) drives playback and interaction studies. [workshop.js](workshop.js) contains the comparison views, mixer, notes, and exports. [styles.css](styles.css) defines the shared layout.
+- Run `python3 bundle.py` for a single shareable HTML file in `dist/Provincetown.html`. The script embeds the local artwork, fonts, and font licenses. It uses the Python standard library.
+- After bundling, run `python3 tests/workshop.py` with Python Playwright and Chromium installed. It checks downloads, interactions, storage, reduced motion, and layouts from 320 to 1920 pixels wide.
+- The first charrette’s artwork is in [assets](assets/). To regenerate it, run `python3 artwork.py` from the project root with NumPy, SciPy, Pillow, and contourpy installed.
+
+## References and licensing
+
+[Google in the AI Era](https://design.google/library/google-ai-era-visual-identity) inspired the hue shifts, luminous intersections, and silhouette studies. [Transitions.dev](https://transitions.dev/) informed the number, tab, and checkbox interactions. The SVGs and motion code were developed for this workshop.
+
+The [Harbormaster tools](https://github.com/Town-of-Provincetown/tools) and [MacMillan Pier model](https://github.com/Town-of-Provincetown/macmillan) informed the first two tasks. Parking tests how the system works away from the harbor.
+
+Project code and original artwork are covered by the [MIT license](LICENSE). The bundled fonts came from Fontsource. Their separate Open Font Licenses are included alongside each WOFF2 file.
