@@ -256,21 +256,64 @@ function exportNotes() {
 }
 const seg = () =>
   `<div class="seg" role="group" aria-label="App study">${views.map((t, i) => `<button data-study="${i}" aria-pressed="${study === i}">${t}</button>`).join('')}</div>`;
+const catalogMeta =
+  typeof catalogPin !== 'undefined'
+    ? {
+        release_version: catalogPin.release_version,
+        canonical_edition: catalogPin.canonical_edition,
+        record_id: 'demo.workshop',
+        synthetic: true,
+      }
+    : {
+        release_version: 'v1.0.0',
+        canonical_edition: '2026-12-14.1',
+        record_id: 'demo.workshop',
+        synthetic: true,
+      };
+const defaultExamples = [
+  { study_domain: 'Water', label: '6 AM', value_ft: 0.86, series_kind: 'Observed', synthetic: true, is_official_requirement: false },
+  { study_domain: 'Water', label: '8 AM', value_ft: 3.21, series_kind: 'Observed', synthetic: true, is_official_requirement: false },
+  { study_domain: 'Water', label: '10 AM', value_ft: 8.42, series_kind: 'Observed', synthetic: true, is_official_requirement: false },
+  { study_domain: 'Water', label: 'Noon', value_ft: 10.26, series_kind: 'Forecast', synthetic: true, is_official_requirement: false },
+  { study_domain: 'Water', label: '2 PM', value_ft: 8.04, series_kind: 'Forecast', synthetic: true, is_official_requirement: false },
+  { study_domain: 'Water', label: '4 PM', value_ft: 3.61, series_kind: 'Forecast', synthetic: true, is_official_requirement: false },
+  { study_domain: 'Water', label: '6 PM', value_ft: 1.16, series_kind: 'Forecast', synthetic: true, is_official_requirement: false },
+  { study_domain: 'Land', label: 'Town landing', description: 'At the shore end of the pier.', pos_top_pct: 20, pos_left_pct: 38, synthetic: true, is_official_requirement: false },
+  { study_domain: 'Land', label: 'Harbor office', description: 'Halfway along the east side.', pos_top_pct: 44, pos_left_pct: 56, synthetic: true, is_official_requirement: false },
+  { study_domain: 'Land', label: 'Ferry dock', description: 'At the outer end of the pier.', pos_top_pct: 84, pos_left_pct: 69, synthetic: true, is_official_requirement: false },
+  { study_domain: 'Services', record_kind: 'permit_step', label: 'Check what you need', synthetic: true, is_official_requirement: false },
+  { study_domain: 'Services', record_kind: 'permit_step', label: 'Add your vehicle', synthetic: true, is_official_requirement: false },
+  { study_domain: 'Services', record_kind: 'permit_step', label: 'Review your request', synthetic: true, is_official_requirement: false },
+  { study_domain: 'Services', record_kind: 'permit_requirement', label: 'Vehicle registration', synthetic: true, is_official_requirement: false },
+  { study_domain: 'Services', record_kind: 'permit_requirement', label: 'Proof of residency', synthetic: true, is_official_requirement: false },
+];
+const activeExamples =
+  typeof catalogExamples !== 'undefined' ? catalogExamples : defaultExamples;
+const waterRows = activeExamples.filter((r) => r.study_domain === 'Water');
+const landRows = activeExamples.filter((r) => r.study_domain === 'Land');
+const serviceSteps = activeExamples
+  .filter((r) => r.study_domain === 'Services' && r.record_kind === 'permit_step')
+  .map((r) => r.label);
+const serviceReqs = activeExamples
+  .filter((r) => r.study_domain === 'Services' && r.record_kind === 'permit_requirement')
+  .map((r) => r.label);
 function readings() {
   const unit = metric ? 'm' : 'ft',
     val = (n) => (n * (metric ? 0.3048 : 1)).toFixed(2);
-  const times = ['6 AM', '8 AM', '10 AM', 'Noon', '2 PM', '4 PM', '6 PM'];
-  const data = [0.86, 3.21, 8.42, 10.26, 8.04, 3.61, 1.16];
+  const times = waterRows.map((r) => r.label);
+  const data = waterRows.map((r) => r.value_ft);
+  const current = waterRows[2].value_ft;
+  const peak = waterRows[3].value_ft;
   return `<div class="spread"><div class="tag">Provincetown Harbor</div><button class="units" data-act="unit" aria-label="Switch to ${metric ? 'feet' : 'meters'}">${unit} ⇄</button></div>
  <h3 class="themed">Water level</h3>
- <div class="reading"><strong>${val(8.42)} <small>${unit}</small></strong><span>${icon('up')}Rising</span></div>
- <div class="caption">10 AM ET · Above mean lower low water</div>
+ <div class="reading"><strong>${val(current)} <small>${unit}</small></strong><span>${icon('up')}Rising</span></div>
+ <div class="caption">${waterRows[2].label} ET · Above mean lower low water</div>
  ${
    table
-     ? `<table><thead><tr><th>Time (ET)</th><th>Level (${unit})</th><th>Series</th></tr></thead><tbody>${times.map((t, i) => `<tr><td>${t}</td><td>${val(data[i])}</td><td>${i > 2 ? 'Forecast' : 'Observed'}</td></tr>`).join('')}</tbody></table>`
+     ? `<table><thead><tr><th>Time (ET)</th><th>Level (${unit})</th><th>Series</th></tr></thead><tbody>${times.map((t, i) => `<tr><td>${t}</td><td>${val(data[i])}</td><td>${waterRows[i].series_kind}</td></tr>`).join('')}</tbody></table>`
      : `
  <div class="plot">
- <svg viewBox="0 0 330 135" role="img" aria-label="Observed level rises to ${val(8.42)} ${unit} at 10 AM. Forecast peak at noon.">
+ <svg viewBox="0 0 330 135" role="img" aria-label="Observed level rises to ${val(current)} ${unit} at 10 AM. Forecast peak at noon.">
  <path d="M6 15H324M6 62H324M6 109H324M112 5V109" stroke="var(--hair)" fill="none"/>
  <path d="M6 102C46 102 69 62 112 37V109H6Z" fill="var(--accent)" opacity=".11"/>
  <g fill="none" stroke="var(--accent)" stroke-width="3"><path d="M6 102C46 102 69 62 112 37"/><path d="M112 37C131 25 146 21 165 21C234 21 252 99 324 99" stroke-dasharray="6 4"/></g>
@@ -278,14 +321,15 @@ function readings() {
  <g font-size="13" fill="currentColor"><text x="6" y="130">6 AM</text><text x="165" text-anchor="middle" y="130">Noon</text><text x="324" text-anchor="end" y="130">6 PM</text></g></svg>
  <div class="key"><span>Observed</span><span>Forecast</span></div></div>`
  }
- <div class="fact spread"><span>Next high tide</span><b>Noon · ${val(10.26)} ${unit}</b></div>
+ <div class="fact spread"><span>Next high tide</span><b>Noon · ${val(peak)} ${unit}</b></div>
  <button class="primary" data-act="table">${table ? 'View chart' : 'View readings'} ${icon('arrow')}</button>`;
 }
-const stops = [
-  ['Town landing', 'At the shore end of the pier.'],
-  ['Harbor office', 'Halfway along the east side.'],
-  ['Ferry dock', 'At the outer end of the pier.'],
-];
+const stops = landRows.map((r) => [
+  r.label,
+  r.description.startsWith('Fictional pier stop ')
+    ? r.description.replace(/^Fictional pier stop /, '').replace(/ \(workshop\.js stops\[\d+\]\)\.$/, '.').replace(/^./, (c) => c.toUpperCase())
+    : r.description,
+]);
 function pier() {
   return `<div class="tag">Provincetown Harbor</div><h3 class="themed">MacMillan Pier</h3>
  <div class="caption">Choose a stop on the diagram.</div>
@@ -296,14 +340,12 @@ function pier() {
  <path d="M128 42L185 212L255 193M154 117L196 103M168 159L127 172" stroke="var(--ink)" fill="none" stroke-width="15"/>
  <path d="M128 42L185 212L255 193M154 117L196 103M168 159L127 172" stroke="var(--paper)" fill="none" stroke-width="2" stroke-dasharray="5 5"/>
  <text x="16" y="215" font-size="13" fill="currentColor">Harbor</text></svg>
- ${stops.map(([n], i) => `<button data-place="${i}" style="top:${[20, 44, 84][i]}%;left:${[38, 56, 69][i]}%" aria-label="${n}" aria-pressed="${place === i}">${i + 1}</button>`).join('')}</div>
+ ${stops.map(([n], i) => `<button data-place="${i}" style="top:${landRows[i].pos_top_pct}%;left:${landRows[i].pos_left_pct}%" aria-label="${n}" aria-pressed="${place === i}">${i + 1}</button>`).join('')}</div>
  <section class="fact"><b>${place + 1}. ${stops[place][0]}</b><p>${stops[place][1]}</p></section>
  <button class="primary" data-act="next">Next stop ${icon('arrow')}</button>`;
 }
 function permit() {
-  const list = step
-    ? ['Vehicle registration', 'Proof of residency']
-    : ['Check what you need', 'Add your vehicle', 'Review your request'];
+  const list = step ? serviceReqs : serviceSteps;
   return `<div class="tag">Resident services</div><h3 class="themed">Parking permit</h3>
  <div class="caption">${step ? 'Step 1 of 3' : 'Resident vehicle · Annual permit'}</div>
  <div class="formbody"><h4>${step ? 'What you’ll need' : 'How to apply'}</h4><p>${step ? 'Have these documents ready before you add your vehicle.' : 'You can apply for a permit in three steps.'}</p>

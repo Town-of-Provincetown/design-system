@@ -2,11 +2,33 @@
 
 from pathlib import Path
 from base64 import b64encode
+import hashlib
 import json
 import re
 
 folder = Path(__file__).resolve().parent
 assets = folder / "assets"
+fixtures = folder / "fixtures"
+
+
+def load_pinned_examples():
+    pin_path = fixtures / "catalog-pin.json"
+    pin = json.loads(pin_path.read_text(encoding="utf-8"))
+    if pin.get("release_version") != "v1.0.0" or pin.get("canonical_edition") != "2026-12-14.1":
+        raise ValueError(f"Unexpected catalog pin release/edition in {pin_path}")
+    out = next(o for o in pin["outputs"] if o["id"] == "demo.workshop")
+    ex_path = folder / out["path"]
+    raw_bytes = ex_path.read_bytes()
+    actual_sha = hashlib.sha256(raw_bytes).hexdigest()
+    if actual_sha != out["sha256"]:
+        raise ValueError(f"{ex_path}: sha256 {actual_sha} != pinned {out['sha256']}")
+    rows = json.loads(raw_bytes.decode("utf-8"))
+    if not rows or any(not r.get("synthetic") or r.get("is_official_requirement") for r in rows):
+        raise ValueError(f"{ex_path}: all rows must set synthetic=true and is_official_requirement=false")
+    return pin, rows
+
+
+catalog_pin, catalog_examples = load_pinned_examples()
 
 
 def data(path, mime):
@@ -29,6 +51,10 @@ def inline(match):
         code = (
             "const embeddedArt="
             + json.dumps(art)
+            + ";\nconst catalogPin="
+            + json.dumps(catalog_pin)
+            + ";\nconst catalogExamples="
+            + json.dumps(catalog_examples)
             + ";\n"
             + code.replace("assets/${t.art}.svg", "${embeddedArt[t.art]}").replace(
                 "assets/${themes[i].art}.svg", "${embeddedArt[themes[i].art]}"

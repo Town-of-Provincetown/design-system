@@ -1,4 +1,6 @@
 from playwright.sync_api import sync_playwright
+import hashlib
+import json
 import os
 import shutil
 from pathlib import Path
@@ -6,11 +8,31 @@ from threading import Thread
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 
 os.chdir(Path(__file__).resolve().parents[1])
+
+pin = json.loads(Path("fixtures/catalog-pin.json").read_text(encoding="utf-8"))
+assert pin["release_version"] == "v1.0.0"
+assert pin["canonical_edition"] == "2026-12-14.1"
+demo_out = next(o for o in pin["outputs"] if o["id"] == "demo.workshop")
+ex_bytes = Path(demo_out["path"]).read_bytes()
+assert hashlib.sha256(ex_bytes).hexdigest() == demo_out["sha256"]
+ex_rows = json.loads(ex_bytes.decode("utf-8"))
+assert all(r["synthetic"] is True and r["is_official_requirement"] is False for r in ex_rows)
+
 server = ThreadingHTTPServer(("127.0.0.1", 0), SimpleHTTPRequestHandler)
 Thread(target=server.serve_forever, daemon=True).start()
 
+chromium_path = (
+    os.environ.get("CHROMIUM_EXECUTABLE")
+    or shutil.which("chromium")
+    or (
+        "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+        if Path("/Applications/Google Chrome.app/Contents/MacOS/Google Chrome").exists()
+        else None
+    )
+)
+
 with sync_playwright() as pw:
-    b = pw.chromium.launch(executable_path=shutil.which("chromium"))
+    b = pw.chromium.launch(executable_path=chromium_path)
     p = b.new_page(viewport={"width": 1440, "height": 940}, accept_downloads=True)
     errors = []
     p.on("pageerror", lambda error: errors.append(str(error)))
@@ -30,6 +52,12 @@ with sync_playwright() as pw:
 
     check()
     assert len(requests) == 1, requests
+    assert p.evaluate("catalogMeta") == {
+        "release_version": "v1.0.0",
+        "canonical_edition": "2026-12-14.1",
+        "record_id": "demo.workshop",
+        "synthetic": True,
+    }
     p.screenshot(path="dist/Color-motion.png", full_page=True)
     assert p.locator(".lockup svg").count() == 3
     names = ["Water", "Land", "Services"]
@@ -149,6 +177,12 @@ with sync_playwright() as pw:
     p.evaluate("document.fonts.ready")
     check()
     assert len(requests) == 1, requests
+    assert p.evaluate("catalogMeta") == {
+        "release_version": "v1.0.0",
+        "canonical_edition": "2026-12-14.1",
+        "record_id": "demo.workshop",
+        "synthetic": True,
+    }
     p.screenshot(path="dist/Directions.png", full_page=True)
     click('[href="#studies"]')
     p.wait_for_selector(".study")
