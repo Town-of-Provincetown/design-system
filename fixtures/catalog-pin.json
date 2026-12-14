@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "consumer": "design",
+  "release_version": "v1.0.0",
+  "canonical_edition": "2026-12-14.1",
+  "catalog_commit": "65961c843694383d19be2aac4217e8196acc9cbb",
+  "reads": [],
+  "outputs": [
+    {
+      "id": "demo.workshop",
+      "edition": "2026-12-14.1",
+      "path": "fixtures/workshop-examples.json",
+      "sha256": "7ed027de579fd71e281c6f2e7d20b1a4ead5b88a6bde27bf1fc361ae20544916",
+      "bytes": 7416,
+      "synthetic": true,
+      "synthetic_labeled": true,
+      "is_official_requirement": false
+    }
+  ],
+  "exclusions": [
+    "Presentational branding, color palettes, typography, WOFF2 fonts, and Open Font License notices are outside shared data products.",
+    "SVG icon marks, wave/pin/ticket animations, and synthetic chart artwork are presentational assets.",
+    "Browser localStorage preferences and workshop notes (ppc-saved, ppc-notes, ppc-mix) and user-exported files are local-only.",
+    "No live service calls, resident data, or official Town permit/tide/pier requirements are included."
+  ],
+  "previous_binding": {
+    "release_version": "pre-catalog-inline",
+    "edition": "a4dd5acb827db218912da8bbe1a15337b9a5d136",
+    "source": "workshop.js inline illustrative constants"
+  }
+}
