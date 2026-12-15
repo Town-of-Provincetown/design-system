@@ -5,6 +5,7 @@ import os
 import re
 import subprocess
 import sys
+import time
 import urllib.request
 
 ORG = "Town-of-Provincetown"
@@ -37,6 +38,18 @@ def api(path, method="GET", body=None, app=False):
 
 def tip(branch):
     return api("git/ref/heads/" + branch)["object"]["sha"]
+
+
+def confirm_update(stage, base, revision):
+    # A read may reach a replica showing the previous tip. Never repeat
+    # the write or accept a third revision.
+    for attempt in range(12):
+        observed = tip(stage)
+        if observed == revision:
+            return
+        require(observed == base, "Another update advanced the branch")
+        time.sleep(2)
+    raise SystemExit("GitHub did not confirm the updated branch")
 
 
 def site(url):
@@ -166,7 +179,8 @@ def main():
                 "details_url": run["html_url"]})
         require(tip(stage) == base, "Target changed before promotion")
         result = api("git/refs/heads/" + stage, "PATCH", {"sha": revision, "force": False}, app=True)
-        require(result["object"]["sha"] == revision and tip(stage) == revision, "Update not observed")
+        require(result["object"]["sha"] == revision, "Unexpected ref update response")
+        confirm_update(stage, base, revision)
         print(f"Verified {stage} {revision} for {parent}")
 
 
