@@ -15,8 +15,8 @@ These are exploratory designs. All readings, map stops, permit requirements, and
 | View | What to try |
 | --- | --- |
 | Color & motion | Replay the icon sequence, scrub the timeline, and compare Luminous, Flat, and One ink. Select an icon to inspect its palette or save an SVG. |
-| Directions | Compare Town Press, Signal, and Soundings. Save a direction with the heart. |
-| App studies | Try the same task in three designs side by side. Switch units, choose a pier stop, or inspect the example permit requirements. |
+| Directions | Compare Town Press, Signal, Soundings, and Town Tools. Save a direction with the heart. |
+| App studies | Try the same task in four designs side by side. Switch units, choose a pier stop, or inspect the example permit requirements. |
 | Mix & match | Choose **Auto** to follow the app, or keep **Water**, **Land**, or **Services** selected across apps. Change the type or control shape independently. Export CSS for the selected combination. |
 
 Use **Saved → Workshop notes** to export a record of the discussion. Notes, picks, and the mix stay in the current browser when local storage is available. Export before closing a private window.
@@ -51,7 +51,7 @@ The 1.2-second icon sequence plays on request. The workshop respects the system 
 
 The [Harbormaster tools](https://github.com/Town-of-Provincetown/tools) and [MacMillan Pier model](https://github.com/Town-of-Provincetown/macmillan) informed the first two tasks. Parking tests how the system works away from the harbor.
 
-Project code and original artwork are covered by the [MIT license](LICENSE). The bundled fonts came from Fontsource. Their separate Open Font Licenses are included alongside each WOFF2 file.
+Project code and original artwork are covered by the [MIT license](LICENSE). Town Tools adapts the harbor illustration, Inter font, colors, and controls from [Lex](https://github.com/Town-of-Provincetown/lex/tree/main/prototype/src). The other bundled fonts came from Fontsource. Their separate Open Font Licenses are included alongside each WOFF2 file.
 
 ## Release policy
 

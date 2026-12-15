@@ -56,6 +56,30 @@ const themes = [
     watch:
       'Test the dark background in full sun. Provide a light option before using this direction on the dock.',
   },
+  {
+    name: 'Town Tools',
+    art: 'town-tools',
+    alt: 'The Pilgrim Monument and Provincetown waterfront in blue linework from Lex.',
+    desc: 'Compact Inter type, white panels, and blue actions drawn from Lex.',
+    colors: ['#14181F', '#1D3FB8', '#DFE4EC', '#F6F7F9', '#FFFFFF'],
+    ink: 0,
+    paper: 4,
+    accent: 1,
+    dot: 1,
+    extras: {
+      bg: '#F6F7F9', surface: '#FFFFFF', 'surface-subtle': '#F1F3F7',
+      mute: '#5B6472', border: '#DFE4EC', 'border-strong': '#C6CEDB',
+      'primary-hover': '#163296', 'primary-tint': '#EEF2FC',
+    },
+    head: 'Inter',
+    body: 'Inter',
+    weight: 650,
+    tracking: '-.035em',
+    radius: 6,
+    idea: 'Lex keeps the index, search, and reading pane close together. Fine borders separate records and blue marks the next action.',
+    keep: 'Use for code libraries, bid lists, and permit reviews where staff scan many records and open one for detail.',
+    watch: 'Check long titles and wrapped rows on a phone. Keep the selected record in view when returning from a detail page.',
+  },
 ];
 const icons = {
   heart:
@@ -90,9 +114,18 @@ function store(key, val) {
     memory = false;
   }
 }
+function readMix() {
+  const current = read('mix-v2', null);
+  if (current) return current;
+  // Before Town Tools, palette slots 3–6 held Auto, Water, Land and Services.
+  const legacy = read('mix', null);
+  if (!legacy) return [themes.length, 1, 1];
+  if (legacy[0] >= 3) legacy[0] += 1;
+  return legacy;
+}
 let saved = read('saved', []),
   notes = read('notes', ''),
-  mix = read('mix', [themes.length, 1, 1]),
+  mix = readMix(),
   study = 0,
   metric = false,
   table = false,
@@ -103,7 +136,6 @@ const art = (t) =>
   `<div class="art"><img src="assets/${t.art}.svg" alt="${t.alt}"></div>`;
 function paletteFor(i) {
   if (i < themes.length) return themes[i];
-  // Saved mixes use index 3 for the palette that follows the selected app.
   const auto = i === themes.length;
   const t = families[auto ? study : i - themes.length - 1];
   return {
@@ -121,6 +153,7 @@ function paletteFor(i) {
 function tokens(p, f = p, s = p) {
   const t = paletteFor(p),
     h = themes[f],
+    body = '"' + (h.body || 'DM Sans') + '", sans-serif',
     c = t.colors;
   return {
     ink: c[t.ink],
@@ -132,8 +165,9 @@ function tokens(p, f = p, s = p) {
     weight: h.weight,
     tracking: h.tracking,
     radius: themes[s].radius + 'px',
-    body: '"DM Sans", sans-serif',
-    label: f === 2 ? '"IBM Plex Mono", monospace' : '"DM Sans", sans-serif',
+    body,
+    label: f === 2 ? '"IBM Plex Mono", monospace' : body,
+    ...t.extras,
     ...Object.fromEntries(c.map((v, i) => ['color-' + (i + 1), v])),
   };
 }
@@ -143,7 +177,7 @@ function vars(arr) {
     .join('');
 }
 const theme = (p, f = p, s = p) =>
-  `data-type="${f}" data-shape="${s}" style='${vars([p, f, s])}'`;
+  `data-palette="${p}" data-type="${f}" data-shape="${s}" style='${vars([p, f, s])}'`;
 const colors = (t) =>
   `<div class="palette" aria-label="Color palette">${t.colors.map((c) => `<span class="sw" title="${c}" style="background:${c}"></span>`).join('')}</div>`;
 const fav = (i) =>
@@ -165,7 +199,7 @@ function board() {
   return (
     intro(
       'Visual directions',
-      'Three starting points for Provincetown’s civic apps.',
+      'Four starting points for Provincetown’s civic apps.',
       `<button class="guide" data-act="guide">${icon('book')}Charrette guide</button>`,
     ) +
     `<div class="grid">${themes
@@ -194,7 +228,7 @@ function detail(i) {
  <div class="spread"><h3 class="title">${t.name}</h3>${fav(i)}</div><p class="desc">${t.idea}</p>
  <div class="actions"><a class="primary" href="#studies">See app studies ${icon('arrow')}</a><button class="secondary" data-use="${i}">Remix</button></div></div></div>
  <div class="specs stack">
- <div><h4 class="cap">Type</h4><div class="themed sampletype" ${theme(i)}>${t.head}</div><p>DM Sans for text${i === 2 ? ' · IBM Plex Mono for labels' : ''}</p></div>
+ <div><h4 class="cap">Type</h4><div class="themed sampletype" ${theme(i)}>${t.head}</div><p>${t.body || 'DM Sans'} for text${i === 2 ? ' · IBM Plex Mono for labels' : ''}</p></div>
  <div><h4 class="cap">Palette</h4><div class="legend">${t.colors.map((c) => `<div><i style="background:${c}"></i>${c}</div>`).join('')}</div></div>
  <div><h4 class="cap">Where it works</h4><p>${t.keep}</p></div><div><h4 class="cap">Watch for</h4><p>${t.watch}</p></div>
  </div></div>`,
@@ -359,7 +393,7 @@ function studies() {
   return (
     intro(
       'App studies',
-      'Try the same task across all three directions.',
+      'Try the same task across all four directions.',
       seg(),
     ) +
     `<div class="grid">${themes.map((t, i) => `<section class="study theme" ${theme(i)}><div class="spread strip"><h2>${t.name}</h2>${fav(i)}</div>${app([i])}</section>`).join('')}</div>` +
@@ -517,7 +551,7 @@ document.addEventListener('change', (e) => {
   const el = e.target;
   if (el.dataset.mix !== undefined) {
     mix[+el.dataset.mix] = +el.value;
-    store('mix', mix);
+    store('mix-v2', mix);
     refresh(el);
   }
 });
@@ -532,7 +566,7 @@ document.addEventListener('click', (e) => {
   if ('detail' in d) return detail(+d.detail);
   if ('use' in d) {
     mix = Array(3).fill(+d.use);
-    store('mix', mix);
+    store('mix-v2', mix);
     modal.close();
     location.hash = 'mix';
     return;
@@ -573,7 +607,7 @@ document.addEventListener('click', (e) => {
         break;
       case 'reset':
         mix = [themes.length, 1, 1];
-        store('mix', mix);
+        store('mix-v2', mix);
         break;
       default:
         return;

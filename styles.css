@@ -1,4 +1,9 @@
 @font-face {
+  font-family: Inter;
+  src: url(assets/inter.woff2);
+  font-weight: 100 900;
+}
+@font-face {
   font-family: DM Sans;
   src: url(assets/dm-sans.woff2);
   font-weight: 100 900;
@@ -243,7 +248,7 @@ h1 {
 }
 .grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: clamp(16px, 1.7vw, 30px);
 }
 main {
@@ -806,6 +811,43 @@ td:last-child {
 .panel .sw {
   height: 30px;
 }
+[data-palette='3'] {
+  --hair: var(--border);
+  --sub: var(--mute);
+}
+.card[data-palette='3'],
+.study[data-palette='3'] .strip {
+  background: var(--bg);
+}
+[data-palette='3'] .primary:hover {
+  background: var(--primary-hover);
+  box-shadow: none;
+}
+[data-palette='3'] .item span {
+  background: var(--primary-tint);
+  color: var(--accent);
+}
+[data-type='3'] {
+  font-family: var(--body);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.demo[data-type='3'] .themed {
+  font-size: 30px;
+  line-height: 1.22;
+}
+[data-type='3'] .primary,
+[data-type='3'] .secondary {
+  font-size: 13px;
+  font-weight: 600;
+  min-height: 44px;
+  padding: 9px 14px;
+}
+@media (max-width: 1279px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
 @media (max-width: 1150px) {
   .wrap {
     width: 92%;
@@ -1110,7 +1152,7 @@ td:last-child {
     font-size: 36px;
   }
   .grid {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, 1fr);
     gap: 15px;
   }
   .body,

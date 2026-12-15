@@ -189,17 +189,17 @@ with sync_playwright() as pw:
     p.evaluate("document.fonts.ready")
     p.screenshot(path="dist/App-studies.png", full_page=True)
     click('[data-act="unit"]')
-    assert p.locator(".reading strong").all_inner_texts() == ["2.57 m"] * 3
+    assert p.locator(".reading strong").all_inner_texts() == ["2.57 m"] * 4
     click('[data-act="table"]')
-    assert p.locator("table").count() == 3
+    assert p.locator("table").count() == 4
     click('[data-study="1"]')
     click('[data-place="1"]')
-    assert p.get_by_text("2. Harbor office").count() == 3
+    assert p.get_by_text("2. Harbor office").count() == 4
     click('[data-act="next"]')
-    assert p.get_by_text("3. Ferry dock").count() == 3
+    assert p.get_by_text("3. Ferry dock").count() == 4
     click('[data-study="2"]')
     click('[data-act="step"]')
-    assert p.get_by_text("Vehicle registration").count() == 3
+    assert p.get_by_text("Vehicle registration").count() == 4
     click('[data-fav="1"]')
     p.reload()
     click("#saved")
@@ -225,7 +225,20 @@ with sync_playwright() as pw:
         click('[data-act="notes"]')
     assert "Test choices." in d.value.path().read_text()
     p.keyboard.press("Escape")
-    p.select_option('[data-mix="0"]', "3")
+    click('nav [href="#directions"]')
+    click('[data-detail="3"]')
+    click('[data-use="3"]')
+    p.wait_for_selector('[data-mix="0"]')
+    p.reload()
+    assert p.evaluate("mix") == [3, 3, 3]
+    with p.expect_download() as css:
+        click('[data-act="css"]')
+    content = css.value.path().read_text()
+    for token in ['accent: #1D3FB8', 'radius: 6px', 'body: "Inter"', 'label: "Inter"', 'bg: #F6F7F9']:
+        assert '--ppc-' + token in content
+    p.evaluate("localStorage.removeItem('ppc-mix-v2'); localStorage.setItem('ppc-mix', '[3,1,2]')")
+    p.reload()
+    assert p.evaluate("mix") == [4, 1, 2]
     for i, color in enumerate(["#1647CB", "#007351", "#B2174B"]):
         click(f'[data-study="{i}"]')
         assert p.evaluate("tokens(...mix).accent") == color
