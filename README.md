@@ -52,3 +52,7 @@ The 1.2-second icon sequence plays on request. The workshop respects the system 
 The [Harbormaster tools](https://github.com/Town-of-Provincetown/tools) and [MacMillan Pier model](https://github.com/Town-of-Provincetown/macmillan) informed the first two tasks. Parking tests how the system works away from the harbor.
 
 Project code and original artwork are covered by the [MIT license](LICENSE). The bundled fonts came from Fontsource. Their separate Open Font Licenses are included alongside each WOFF2 file.
+
+## Release policy
+
+Alpha reflects the experimental workshop and synthetic examples. Push to development. Workshop Alpha verifies the package at /development/ and /staging/ before the root. Check revision.txt at each URL and inspect the Actions result. On production failure, the publisher may restore the verified staging archive containing the prior root. Review production-hold before resuming. Only a person changes the classification.

@@ -1,0 +1,69 @@
+name: Workshop Alpha
+on:
+  push:
+    branches: [development]
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: workshop-pages
+  cancel-in-progress: false
+jobs:
+  release:
+    if: github.ref == 'refs/heads/development'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    environment: github-pages
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: |
+          python3 -m pip install playwright
+          python3 -m playwright install chromium
+          python3 bundle.py
+          CHROMIUM_EXECUTABLE="$(which google-chrome)" python3 tests/workshop.py
+          bash scripts/pages.sh test
+          bash scripts/pages.sh build
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          name: workshop-development
+          path: development
+      - id: guard_development
+        run: bash scripts/pages.sh guard development
+      - uses: actions/deploy-pages@v4
+        with:
+          artifact_name: workshop-development
+      - run: bash scripts/pages.sh check development
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          name: workshop-staging
+          path: staging
+      - id: guard_staging
+        run: bash scripts/pages.sh guard staging
+      - uses: actions/deploy-pages@v4
+        with:
+          artifact_name: workshop-staging
+      - run: bash scripts/pages.sh check staging
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          name: workshop-production
+          path: production
+      - id: guard_production
+        run: bash scripts/pages.sh guard production
+      - uses: actions/deploy-pages@v4
+        with:
+          artifact_name: workshop-production
+      - run: bash scripts/pages.sh check production
+      - id: recovery
+        if: failure() && steps.guard_production.outcome == 'success'
+        run: bash scripts/pages.sh failed
+      - id: restore
+        if: failure() && steps.recovery.outputs.restore == 'true'
+        uses: actions/deploy-pages@v4
+        with:
+          artifact_name: workshop-staging
+      - if: failure() && steps.restore.outcome == 'success'
+        run: bash scripts/pages.sh restored
