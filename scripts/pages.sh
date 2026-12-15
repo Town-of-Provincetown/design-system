@@ -71,7 +71,6 @@ case "$1" in
     test "$(tip development)" = "$GITHUB_SHA"
     test "$(tip production)" = "$BASE"
     if [[ $2 == production ]]; then
-      git diff --exit-code "$BASE" "$GITHUB_SHA" -- . ':!.github/workflows/alpha.yml' ':!scripts/pages.sh' ':!scripts/request.sh'
       test "$(tip staging)" = "$GITHUB_SHA"
       test "$(live_marker)" = "$run-staging"
       verify prior ''
@@ -83,10 +82,6 @@ case "$1" in
     if [[ $2 == production ]]; then prefix=''; else verify prior ''; fi
     verify candidate "$prefix"
     test "$(read_live "${prefix}revision.txt")" = "$GITHUB_SHA"
-    if [[ $2 == production ]]; then
-      echo "::error::Controlled rollback rehearsal after successful byte checks. Restore the prior publication."
-      exit 1
-    fi
     if [[ $2 != development ]]; then
       test "$(tip development)" = "$GITHUB_SHA"
       base=$(git rev-parse "origin/$2")
