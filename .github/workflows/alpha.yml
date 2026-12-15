@@ -27,6 +27,7 @@ jobs:
           python3 bundle.py
           CHROMIUM_EXECUTABLE="$(which google-chrome)" python3 tests/workshop.py
           bash scripts/pages.sh test
+          bash scripts/request_test.sh
           bash scripts/pages.sh build
       - uses: actions/upload-pages-artifact@v3
         with:
