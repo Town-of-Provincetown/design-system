@@ -28,4 +28,11 @@ for attempt in {1..75}; do
   esac
 done
 test "$state" = success
-test "$(git ls-remote --exit-code origin "refs/heads/$branch" | cut -f1)" = "$revision"
+for attempt in {1..10}; do
+  observed=$(git ls-remote --exit-code origin "refs/heads/$branch" | cut -f1)
+  if [[ "$observed" == "$revision" ]]; then exit 0; fi
+  test "$observed" = "$base"
+  sleep 2
+done
+echo "Git did not confirm $revision on $branch" >&2
+exit 1
