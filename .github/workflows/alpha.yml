@@ -1,69 +1,41 @@
-name: Workshop Alpha
+name: Town release controller
+run-name: Verify ${{ inputs.target }} for run ${{ inputs.parent }}
 on:
-  push:
-    branches: [development]
   workflow_dispatch:
+    inputs:
+      target: {required: true, type: string}
+      parent: {required: true, type: string}
+      candidate: {required: true, type: string}
+      revision: {required: true, type: string}
+      base: {required: true, type: string}
 permissions:
-  contents: write
-  pages: write
-  id-token: write
-concurrency:
-  group: workshop-pages
-  cancel-in-progress: false
+  actions: read
+  checks: write
+  contents: read
+  deployments: read
 jobs:
-  release:
-    if: github.ref == 'refs/heads/development'
+  advance:
+    if: github.ref == 'refs/heads/town-promotion'
+    environment: town-promotion
     runs-on: ubuntu-latest
-    timeout-minutes: 25
-    environment: github-pages
+    timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          fetch-depth: 0
-      - run: |
-          python3 -m pip install playwright
-          python3 -m playwright install chromium
-          python3 bundle.py
-          CHROMIUM_EXECUTABLE="$(which google-chrome)" python3 tests/workshop.py
-          bash scripts/pages.sh test
-          bash scripts/pages.sh build
-      - uses: actions/upload-pages-artifact@v3
+          persist-credentials: false
+      - name: Check the request before issuing a token
+        run: python3 controller.py validate
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - uses: actions/create-github-app-token@fee1f7d63c2ff003460e3d139729b119787bc349
+        id: app
         with:
-          name: workshop-development
-          path: development
-      - id: guard_development
-        run: bash scripts/pages.sh guard development
-      - uses: actions/deploy-pages@v4
-        with:
-          artifact_name: workshop-development
-      - run: bash scripts/pages.sh check development
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          name: workshop-staging
-          path: staging
-      - id: guard_staging
-        run: bash scripts/pages.sh guard staging
-      - uses: actions/deploy-pages@v4
-        with:
-          artifact_name: workshop-staging
-      - run: bash scripts/pages.sh check staging
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          name: workshop-production
-          path: production
-      - id: guard_production
-        run: bash scripts/pages.sh guard production
-      - uses: actions/deploy-pages@v4
-        with:
-          artifact_name: workshop-production
-      - run: bash scripts/pages.sh check production
-      - id: recovery
-        if: failure() && steps.guard_production.outcome == 'success'
-        run: bash scripts/pages.sh failed
-      - id: restore
-        if: failure() && steps.recovery.outputs.restore == 'true'
-        uses: actions/deploy-pages@v4
-        with:
-          artifact_name: workshop-staging
-      - if: failure() && steps.restore.outcome == 'success'
-        run: bash scripts/pages.sh restored
+          app-id: 6239623
+          private-key: ${{ secrets.TOWN_PROMOTION_KEY }}
+          repositories: ${{ github.event.repository.name }}
+          permission-contents: write
+      - name: Verify and advance the checked revision
+        env:
+          GH_TOKEN: ${{ github.token }}
+          APP_TOKEN: ${{ steps.app.outputs.token }}
+        run: python3 controller.py advance
