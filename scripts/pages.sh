@@ -58,10 +58,20 @@ case "$1" in
       echo "$run-$stage" > "$stage/publication.txt"
     done ;;
   guard)
+    # Pages may not see a newly finalized artifact immediately.
+    for attempt in {1..10}; do
+      if gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts" |
+          jq -e --arg name "workshop-$2" '[.artifacts[]|select(.name==$name and .expired==false)]|length==1' > /dev/null; then
+        break
+      fi
+      if [[ $attempt == 10 ]]; then exit 1; fi
+      sleep 3
+    done
     test -z "$(remote_hold)"
     test "$(tip development)" = "$GITHUB_SHA"
     test "$(tip production)" = "$BASE"
     if [[ $2 == production ]]; then
+      git diff --exit-code "$BASE" "$GITHUB_SHA" -- . ':!.github/workflows/alpha.yml' ':!scripts/pages.sh' ':!scripts/request.sh'
       test "$(tip staging)" = "$GITHUB_SHA"
       test "$(live_marker)" = "$run-staging"
       verify prior ''
@@ -73,9 +83,15 @@ case "$1" in
     if [[ $2 == production ]]; then prefix=''; else verify prior ''; fi
     verify candidate "$prefix"
     test "$(read_live "${prefix}revision.txt")" = "$GITHUB_SHA"
+    if [[ $2 == production ]]; then
+      echo "::error::Controlled rollback rehearsal after successful byte checks. Restore the prior publication."
+      exit 1
+    fi
     if [[ $2 != development ]]; then
       test "$(tip development)" = "$GITHUB_SHA"
-      git push origin "$GITHUB_SHA:refs/heads/$2"
+      base=$(git rev-parse "origin/$2")
+      test "$(tip "$2")" = "$base"
+      bash scripts/request.sh "$2" "$GITHUB_SHA" "$GITHUB_SHA" "$base"
     fi
     if [[ $2 == production ]]; then git push --force-with-lease="refs/tags/production-hold:$GITHUB_SHA" origin :refs/tags/production-hold; fi ;;
   failed)
@@ -88,6 +104,7 @@ case "$1" in
   restored)
     wait_for "$run-staging"
     verify prior ''
-    test "$(read_live revision.txt)" = "$BASE" ;;
+    test "$(read_live revision.txt)" = "$BASE"
+    echo "Verified restored production $BASE and retained the production hold." ;;
   *) exit 2 ;;
 esac

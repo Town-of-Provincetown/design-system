@@ -4,6 +4,7 @@ on:
     branches: [development]
   workflow_dispatch:
 permissions:
+  actions: write
   contents: write
   pages: write
   id-token: write
@@ -32,6 +33,8 @@ jobs:
           name: workshop-development
           path: development
       - id: guard_development
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: bash scripts/pages.sh guard development
       - uses: actions/deploy-pages@v4
         with:
@@ -42,21 +45,29 @@ jobs:
           name: workshop-staging
           path: staging
       - id: guard_staging
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: bash scripts/pages.sh guard staging
       - uses: actions/deploy-pages@v4
         with:
           artifact_name: workshop-staging
       - run: bash scripts/pages.sh check staging
+        env:
+          GH_TOKEN: ${{ github.token }}
       - uses: actions/upload-pages-artifact@v3
         with:
           name: workshop-production
           path: production
       - id: guard_production
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: bash scripts/pages.sh guard production
       - uses: actions/deploy-pages@v4
         with:
           artifact_name: workshop-production
       - run: bash scripts/pages.sh check production
+        env:
+          GH_TOKEN: ${{ github.token }}
       - id: recovery
         if: failure() && steps.guard_production.outcome == 'success'
         run: bash scripts/pages.sh failed
