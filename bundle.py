@@ -43,6 +43,7 @@ licenses = "\n".join(
     f.stem + "\n" + f.read_text() for f in sorted(assets.glob("*.txt"))
 )
 html = (folder / "index.html").read_text()
+html = html.replace('href="explorer/"', 'href="https://town-of-provincetown.github.io/design-system/explorer/"')
 
 
 def inline(match):
@@ -72,3 +73,16 @@ html = re.sub(r'<script src="([a-z]+.js)"></script>', inline, html)
 html = html.replace("</body>", "<!--\n" + licenses + "\n-->\n</body>")
 (folder / "dist").mkdir(exist_ok=True)
 (folder / "dist" / "Provincetown.html").write_text(html)
+
+# The explorer also works offline, with the same generated tokens as the site.
+explorer = folder / "explorer"
+study = (explorer / "index.html").read_text()
+study_css = (folder / "tokens.css").read_text() + (explorer / "style.css").read_text()
+study_css = study_css.replace("../assets/inter.woff2", data(assets / "inter.woff2", "font/woff2"))
+study = study.replace('<link rel="stylesheet" href="../tokens.css">', '')
+study = study.replace('<link rel="stylesheet" href="style.css">', '<style>' + study_css + '</style>')
+study = study.replace('href="../"', 'href="https://town-of-provincetown.github.io/design-system/"')
+study = re.sub(r'<script src="([./a-z]+\.js)"></script>',
+               lambda m: '<script>' + (explorer / m[1]).read_text() + '</script>', study)
+study += '\n<!--\n' + (assets / 'inter.txt').read_text() + '\n-->\n'
+(folder / 'dist' / 'Explorer.html').write_text(study)

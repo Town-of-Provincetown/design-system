@@ -1690,3 +1690,6 @@ td:last-child {
   opacity: 0.55;
   cursor: default;
 }
+
+.explorer-link { padding-block: 12px; font-size: 14px; }
+.explorer-link a { color: #1647cb; font-weight: 650; text-underline-offset: 4px; }

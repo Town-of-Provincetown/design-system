@@ -2,6 +2,8 @@
 
 A public workshop for the Town of Provincetown’s civic apps. Compare visual directions, try a task, and take a mix of colors, type, and controls into a design review.
 
+**[Open the design explorer](https://town-of-provincetown.github.io/design-system/explorer/)** to compare current patterns with the proposed system. Use the town color picker, grayscale switch and contrast inspector. Export the proposed CSS to reuse the selected palette.
+
 ![Water, Land, and Services above their example interactions](preview.png)
 
 [Watch the 8-second motion study](preview.mp4) to compare the three icon treatments and interactions.
@@ -20,6 +22,30 @@ These are exploratory designs. All readings, map stops, permit requirements, and
 | Mix & match | Choose **Auto** to follow the app, or keep **Water**, **Land**, or **Services** selected across apps. Change the type or control shape independently. Export CSS for the selected combination. |
 
 Use **Saved → Workshop notes** to export a record of the discussion. Notes, picks, and the mix stay in the current browser when local storage is available. Export before closing a private window.
+
+## Town identity and actions
+
+Keep the town color prominent in the identity banner. Use `--ppc-town` for the surface and `--ppc-on-town` for its text. Set both when the town changes. The explorer picks black when it meets 4.5:1 and white otherwise. Keep the background behind the text solid.
+
+Chart magenta (`--ppc-action`) identifies a primary action or an overdue decision. Pair it with white. Use the hover and pressed roles, a visible focus outline and neutral disabled controls. Keep ordinary navigation, priority labels and secondary choices quiet. Pair statuses with words and shapes. In grayscale, an inactive mooring has a dashed ring and an expired one has a slash.
+
+Use `--ppc-text-primary` and `--ppc-text-secondary` for required text on Paper or Fog. Check text on the actual surface. A foreground that passes on Paper can fail on Shoal. Use 4.5:1 for normal text and 3:1 for large text and essential graphical details.
+
+### Explorer coverage
+
+The explorer uses local, synthetic interactions. **Current** illustrates patterns observed in the source. **Proposed** applies the shared roles above. The examples do not measure live deployments or change another application's theme. A source link above each study opens its production path. The sample coverage reflects the public organization inventory on December 16, 2026.
+
+| Repository | Tasks and reference revision |
+| --- | --- |
+| PierKeeper · 17bb8031 | [Harbor chart](explorer/#chart), permit renewal and work tracker |
+| Design System · 1badce7e | [Color tokens](explorer/#tokens), family marks and parking checklist |
+| MacMillan · 06fc8133 | [Pier inspection and simulated tide](explorer/#pier) in a simplified section view |
+| Lex · b1293c08 | [Code reader](explorer/#reader), sample source and edition comparison |
+| Data Catalog · cef87222 | [Dataset browser](explorer/#catalog) and regional forecast |
+| Tools · b210362e | [Harbor Tools](explorer/#portal), Water Level, Harbormaster Forecast, model comparison, Wind and Tide redirect, Bid Manager, Lex Lean and Bigboard |
+| .github · 254d9311 | [Release policy simulator](explorer/#policy), a concept for a repository without a public app |
+
+Register new screens in [the explorer catalog](explorer/app.js) with a stable ID, source path, example action color and render function. Update the inventory test when coverage changes. Use sample records only. [Build the offline copies](bundle.py) with `python3 bundle.py`. Open `dist/Explorer.html` for the explorer and `dist/Provincetown.html` for the original workshop. Run `python3 tests/workshop.py` for both. Set `CAPTURE=1` to save the study screenshots under `dist/`.
 
 ## Color and motion
 
