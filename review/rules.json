@@ -1,0 +1,6 @@
+[
+  {"id":"overflow","name":"Fit the page to the viewport","check":"overflow","level":"review"},
+  {"id":"contrast","name":"Increase text contrast","check":"contrast","level":"review"},
+  {"id":"primary","name":"Use the Town action color","check":"token","selector":"button.primary:enabled, a.primary, [data-primary]:not(:disabled)","property":"background-color","token":"--ppc-action","level":"review"},
+  {"id":"action-label","name":"Use the Town action label color","check":"token","selector":"button.primary:enabled, a.primary, [data-primary]:not(:disabled)","property":"color","token":"--ppc-on-action","level":"review"}
+]

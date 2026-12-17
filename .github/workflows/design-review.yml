@@ -1,0 +1,48 @@
+name: Town screen review
+on:
+  push:
+    branches: [development]
+  workflow_dispatch:
+    inputs:
+      branch:
+        description: Town app revisions
+        type: choice
+        options: [production, development, staging]
+        default: production
+permissions:
+  contents: read
+concurrency:
+  group: town-screen-review-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  review:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 28
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Prepare the browser and app compilers
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y poppler-utils tesseract-ocr
+          npm install -g pnpm@12.26.0
+          python -m pip install playwright==1.56.0 PyMuPDF==1.26.6 Pillow==12.1.1
+          python -m playwright install --with-deps chromium
+      - name: Build and check the Town apps
+        env:
+          BRANCH: ${{ inputs.branch || 'production' }}
+        run: bash scripts/scan.sh "$BRANCH"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: town-screen-review
+          path: dist/
+          retention-days: 14
+          if-no-files-found: error
