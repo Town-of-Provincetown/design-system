@@ -10,6 +10,10 @@ A public workshop for the Town of Provincetown’s civic apps. Compare visual di
 
 These are exploratory designs. All readings, map stops, permit requirements, and chart contours are examples. The workshop makes no service calls and collects no resident information.
 
+## Review application screens
+
+[Review app screens](https://town-of-provincetown.github.io/design-system/review/) to compare desktop and phone captures, group suspected inconsistencies and turn pinned notes into a shared design decision. Choose Screen-review.html from the scan artifact. Check the capture date and coverage warnings. The [review guide](review/README.md) explains how to run a fresh scan and enforce an agreed rule. This is part of the Alpha workshop. The gallery uses isolated test states and is separate from the live applications.
+
 ## Try the workshop
 
 [Open the public workshop](https://town-of-provincetown.github.io/design-system/) or serve this directory locally with `python3 -m http.server 4173 --bind 127.0.0.1` and visit [localhost](http://127.0.0.1:4173/). No build step is required.

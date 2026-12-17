@@ -285,7 +285,7 @@ with sync_playwright() as pw:
 
     # The public entry point loads separate scripts and the generated palette.
     p.goto(f"http://127.0.0.1:{server.server_port}/")
-    click('.explorer-link a')
+    click('.explorer-link a[href="explorer/"]')
     p.wait_for_selector('#demo .mapbtn')
     assert p.evaluate("token('action')") == '#c8197c'
     check()

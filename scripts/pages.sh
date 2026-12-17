@@ -10,6 +10,9 @@ verify() {
   if [[ -f "$dir/explorer/index.html" ]]; then
     files+=(explorer/index.html explorer/app.js explorer/studies.js explorer/harbor.js explorer/style.css assets/inter.woff2)
   fi
+  if [[ -f "$dir/review/index.html" ]]; then
+    files+=(review/index.html review/review.js review/style.css review/rules.json)
+  fi
   for f in "${files[@]}"; do
     read_live "$prefix$f" | cmp - "$dir/$f" || return 1
   done

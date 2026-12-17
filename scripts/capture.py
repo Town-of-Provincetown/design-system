@@ -116,18 +116,35 @@ def capture(browser, base, screen, size, out, rules, tokens):
             page.locator('#catalog-list li').first.wait_for(timeout=8000)
         if screen['app']=='MacMillan' and screen['clicks']:
             page.locator('canvas').first.wait_for(timeout=12000)
-            page.wait_for_timeout(800)
+            page.wait_for_function("typeof document.querySelector('#public-modes button')?.onclick === 'function'",timeout=25000)
             if page.locator('#local-tools').is_visible():
                 page.locator('#local-tools').click()
         for selector in screen['clicks']:
-            page.locator(selector).first.click(timeout=7500)
+            if selector.startswith('persona:'):
+                page.locator('#dev-view-as').select_option(selector.split(':',1)[1])
+                page.wait_for_function("document.querySelector('#dev-view-as').value!=='manager'")
+                page.locator('button[aria-label="Developer tools"]').click()
+            elif selector=='navigate:team':
+                page.evaluate("location.hash='team'")
+                page.wait_for_url('**#team')
+                target = target.split('#')[0]+'#team'
+            else:
+                page.locator(selector).first.click(timeout=7500)
         page.locator(screen['ready']).first.wait_for(state='visible',timeout=6500)
         page.evaluate('document.fonts.ready')
         page.wait_for_timeout(1200 if screen['repo']=='macmillan' else 350)
-        if pk and (urlsplit(page.url).path.rstrip('/')!=('/'+target).rstrip('/') or not page.locator('body').inner_text().strip()):
+        expected = ('/'+target).replace('/account/permits/','/permits/')
+        if expected.endswith('/console/applications'):
+            expected = expected.removesuffix('applications')+'permits'
+            page.wait_for_url('**/console/permits?tab=queue')
+        if '/account/permits/' in target:
+            page.wait_for_url('**'+expected)
+        if pk and (urlsplit(page.url).path.rstrip('/')!=expected.rstrip('/') or not page.locator('body').inner_text().strip()):
             raise ValueError('Unexpected redirect or empty page')
         if screen['app']=='Bid Manager' and urlsplit(target).fragment!=urlsplit(page.url).fragment and screen['id']!='new-bid':
             raise ValueError('Check bid persona')
+        page.mouse.move(0,0)
+        page.wait_for_timeout(180)
         result = page.evaluate(CHECKS, dict(rules=rules,tokens=tokens))
         # Mask addresses in fixture apps as well as preventing network reads.
         masks = [page.get_by_text(re.compile(r'[\w.+-]+@[\w.-]+\.\w+'))]

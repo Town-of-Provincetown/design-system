@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Screen review · Town of Provincetown</title>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="style.css">
+<header>
+  <div class="wrap head">
+    <a href="https://town-of-provincetown.github.io/design-system/" class="brand">
+      <svg width="36" viewBox="0 0 48 44" aria-hidden="true"><path fill="currentColor" d="M8 18a16 16 0 0 1 32 0Q33 21 24 17T8 18"/><path d="M2 24q10-5 22 0t22 0M2 32q10-5 22 0t22 0M2 40q10-5 22 0t22 0" fill="none" stroke="currentColor" stroke-width="4.6"/></svg>
+      Provincetown
+    </a>
+    <a href="https://town-of-provincetown.github.io/design-system/explorer/">Design explorer ↗</a>
+  </div>
+</header>
+<main class="wrap">
+  <div class="headline">
+    <div><h1>Screen review</h1><p id="summary" role="status">Compare app screens and turn feedback into shared design decisions.</p></div>
+    <a class="quiet" href="https://github.com/Town-of-Provincetown/design-system/issues?q=is%3Aissue%20%22%5BDesign%5D%22%20in%3Atitle" target="_blank" rel="noopener">Team discussions ↗</a>
+  </div>
+  <section id="welcome" class="sheet">
+    <svg class="example" viewBox="0 0 420 246" aria-hidden="true">
+      <rect x="2" y="2" width="365" height="224" rx="13" fill="#f2f6f7" stroke="#99b6bf" stroke-width="2"/>
+      <path fill="#0ea5e9" d="M3 15Q3 3 15 3H354Q366 3 366 15V36H3Z"/>
+      <g fill="#0d1b1e"><circle cx="21" cy="20" r="4"/><rect x="32" y="17" width="67" height="6" rx="3"/></g>
+      <g fill="#c6d6da"><rect x="20" y="56" width="75" height="10" rx="5"/><rect x="20" y="81" width="53" height="7" rx="3"/><rect x="20" y="102" width="65" height="7" rx="3"/></g>
+      <rect x="113" y="50" width="238" height="159" rx="6" fill="#fff"/>
+      <path d="M126 157L126 115Q154 76 185 119T245 119T306 119L330 120V157Z" fill="#cfedf8"/>
+      <path d="M126 115Q154 76 185 119T245 119T306 119L330 120" fill="none" stroke="#096480" stroke-width="3"/>
+      <rect x="126" y="65" width="95" height="8" rx="4" fill="#3f5157"/>
+      <rect x="126" y="173" width="70" height="22" rx="5" fill="#c8197c"/>
+      <rect x="140" y="182" width="42" height="4" rx="2" fill="white"/>
+      <rect x="291" y="62" width="123" height="180" rx="16" fill="white" stroke="#193943" stroke-width="4"/>
+      <rect x="303" y="78" width="99" height="22" rx="4" fill="#0ea5e9"/>
+      <path d="M303 147Q322 118 348 147T402 147V180H303Z" fill="#cfedf8"/>
+      <path d="M303 147Q322 118 348 147T402 147" fill="none" stroke="#096480" stroke-width="3"/>
+      <rect x="303" y="191" width="99" height="28" rx="5" fill="#c8197c"/>
+      <rect x="331" y="203" width="43" height="4" rx="2" fill="white"/>
+      <circle cx="196" cy="171" r="12" fill="#c8197c" stroke="#fff" stroke-width="4"/>
+      <path d="M209 171Q243 172 245 198T304 202" stroke="#0d1b1e" stroke-width="2" stroke-dasharray="4 4" fill="none"/>
+    </svg>
+    <span class="eyebrow">Town of Provincetown · Design System</span>
+    <h2>Open a screen review</h2>
+    <p>Choose the HTML report from a Town scan. The images stay on your device.</p>
+    <div class="bar"><button data-primary class="primary" id="choose">Choose report</button>
+      <a href="https://github.com/Town-of-Provincetown/design-system/actions/workflows/design-review.yml" target="_blank" rel="noopener">Get a scan from GitHub ↗</a>
+    </div>
+    <input type="file" id="file" accept=".html" hidden>
+    <p id="error" role="alert"></p>
+    <details><summary>How do I get a report?</summary>
+      <p>Sign in to GitHub, open a finished Town screen review run and download the town-screen-review artifact. Unzip it and choose Screen-review.html here, or open that file directly in a browser.</p>
+      <p>Switch between desktop and phone, select a finding and tap a screen to leave a note. Under My notes, review a draft before posting it to the team.</p>
+    </details>
+  </section>
+  <div id="workspace" hidden>
+  <nav aria-label="Review sections">
+    <button data-tab="screens">Screens</button>
+    <button data-tab="rules">Findings</button>
+    <button data-tab="gaps">Coverage</button>
+    <button data-tab="notes">My notes</button>
+  </nav>
+  <div class="tools">
+    <input type="search" id="search" placeholder="Search screens" aria-label="Search">
+    <select id="repo" aria-label="Repository"><option value="">All repositories</option></select>
+    <select id="filter" aria-label="Filter by check"><option value="">All checks</option></select>
+    <div class="toggle" id="size"><button data-size="desktop">Desktop</button><button data-size="phone">Phone</button></div>
+  </div>
+  <div id="info" role="status"></div>
+  <section id="results"></section>
+  <button id="another">Open another report</button>
+  </div>
+  <footer>Test captures only. Never use these readings for navigation or decisions. <a href="https://github.com/Town-of-Provincetown/design-system/actions/workflows/design-review.yml">Scan history ↗</a></footer>
+</main>
+<dialog aria-labelledby="title">
+  <div class="bar"><h2 id="title"></h2><button id="prev" aria-label="Previous screen">←</button><button id="next" aria-label="Next screen">→</button><button id="close">Close</button></div>
+  <div class="split">
+    <div class="stage">
+      <div class="bar"><div class="toggle"><button data-size="desktop">Desktop</button><button data-size="phone">Phone</button></div><a id="full" target="_blank" rel="noopener">Full size ↗</a></div>
+      <div id="frame"><img id="capture" alt=""><span id="pin" hidden></span></div>
+      <p id="status"></p>
+    </div>
+    <aside>
+      <div id="source"></div>
+      <h3>What would you change?</h3>
+      <p id="where">Tap the image to pin a location or leave a general note.</p>
+      <form id="form">
+        <textarea id="message" maxlength="600" required placeholder="Describe the change you want" aria-label="Feedback"></textarea>
+        <label>Apply to<select id="scope" aria-label="Note scope"></select></label>
+        <button data-primary class="primary">Save note</button>
+      </form>
+      <div id="saved" role="status"></div>
+      <div id="local"></div>
+      <h3>Suggested checks</h3><div id="checks"></div>
+    </aside>
+  </div>
+</dialog>
+<script src="review.js"></script>
+</html>

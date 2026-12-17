@@ -40,10 +40,22 @@ def inventory(root):
         ('announcement','New Announcement','bid/bid-ptwn-2026-014/announcements')]:
         add('tools','Bid Manager','bid-manager/index.html','dialog-'+key,label,bids+'#'+fragment,'#'+key+'-form',
             [f'button:has-text("{label}")'], 'Sample bids')
+    dev = 'button[aria-label="Developer tools"]'
+    for key, title, fragment, ready, clicks in [
+        ('inbox','Simulated inbox','bids','text=Simulated Email Inbox',[dev,'button:has-text("Simulated Inbox")']),
+        ('view-ann','Announcement preview','bid/bid-ptwn-2026-014/announcements','text=Target Vendors:',
+         ['button:has-text("View Packaged Email")']),
+        ('auth','Vendor sign in','bids','#auth-step-1-form',
+         [dev,'persona:vendor:guest','button:has-text("Sign in with your email")']),
+        ('participate','Vendor participation','bid/bid-ptwn-2026-014/requirements','#participate-form',
+         [dev,'persona:user:u-plymouth','button:text-is("Participate")']),
+        ('team','Vendor team','bids','main h1',[dev,'persona:user:u-elena','navigate:team'])]:
+        add('tools','Bid Manager','bid-manager/index.html','bid-'+key,title,bids+'#'+fragment,ready,clicks,'Sample bids')
     for path in sorted((root/'tools/bid-manager/src').glob('**/*.tsx')):
         if path.name.endswith(('Modal.tsx','View.tsx')) and path.parent.name in ('views','modals') and path.stem not in (
                 'BidsIndexView','BidDetailView','VendorsControlPanelView','UsersControlPanelView','NewBidModal',
-                'UserModal','VendorModal','VendorBidModal','RequirementModal','InviteVendorModal','AnnouncementModal'):
+                'UserModal','VendorModal','VendorBidModal','RequirementModal','InviteVendorModal','AnnouncementModal',
+                'AuthModal','InboxModal','ParticipateModal','ViewAnnouncementModal','MyVendorTeamView'):
             gaps.append(['tools',path.stem,'Needs a persona or dialog path',str(path.relative_to(root/'tools'))])
     for tab in ['datasets','tools','stations']:
         add('data-catalog','Data Catalog','browser/index.html','catalog-'+tab,tab.title(),'',
@@ -59,7 +71,8 @@ def inventory(root):
         add('lex','Lex','prototype/src/shell.html','lex-'+key.split('/')[0],label,
             'prototype/Lex.html#'+key,'#view > *',(), 'Offline')
     for flow in ['setup','invite','reset']:
-        gaps.append(['lex',flow,'Needs a synthetic link','prototype/src/shell.html'])
+        add('lex','Lex','prototype/src/shell.html','lex-'+flow,flow.title()+' · offline',
+            'prototype/Lex.html#'+flow+'/review-example','#view h1',(), 'Offline')
     for key, label in [('motion','Color & motion'),('directions','Directions'),('studies','App studies'),('mix','Mix & match')]:
         add('design-system','Workshop','index.html','workshop-'+key,label,'index.html#'+key,'#main > *',(), 'Study')
     explorer = root/'design-system/explorer/app.js'
@@ -94,6 +107,8 @@ def inventory(root):
             add('pierkeeper','PierKeeper','web/src/App.tsx',key,title,base+path,
                 '#root > *',(),persona.title()+' fixture')
             screens[-1]['persona'] = persona
+            if path in ('/account/permits/:id','/console/applications'):
+                screens[-1]['mode'] = 'Legacy redirect · '+persona
         covered.add(('pierkeeper','web/index.html'))
     # Public mockups are never counted as working routes.
     excluded = {'design-system':{'review/index.html'},'lex':{'prototype/src/pages-index.html'},

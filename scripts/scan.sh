@@ -25,6 +25,11 @@ assert 'design-system' in names
 PY
 for repo in tools data-catalog pierkeeper lex macmillan; do
   git clone -q --depth 1 --single-branch --branch "$ref" "https://github.com/$org/$repo.git" "$tmp/$repo"
+  if [[ ${CANDIDATE:-} == "$org/$repo" ]]; then
+    [[ $CANDIDATE_SHA =~ ^[a-f0-9]{40}$ ]]
+    git -C "$tmp/$repo" fetch -q --depth=1 origin "$CANDIDATE_SHA"
+    git -C "$tmp/$repo" checkout -q --detach "$CANDIDATE_SHA"
+  fi
 done
 # Preserve a partial report if one build fails, then fail the job.
 failed=0

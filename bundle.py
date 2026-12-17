@@ -44,6 +44,7 @@ licenses = "\n".join(
 )
 html = (folder / "index.html").read_text()
 html = html.replace('href="explorer/"', 'href="https://town-of-provincetown.github.io/design-system/explorer/"')
+html = html.replace('href="review/"', 'href="https://town-of-provincetown.github.io/design-system/review/"')
 
 
 def inline(match):

@@ -22,10 +22,11 @@ jobs:
         with:
           fetch-depth: 0
       - run: |
-          python3 -m pip install playwright
+          python3 -m pip install playwright Pillow
           python3 -m playwright install chromium
           python3 bundle.py
           CHROMIUM_EXECUTABLE="$(which google-chrome)" python3 tests/workshop.py
+          CHROMIUM_EXECUTABLE="$(which google-chrome)" python3 tests/review.py
           bash scripts/pages.sh test
           bash scripts/request_test.sh
           bash scripts/pages.sh build

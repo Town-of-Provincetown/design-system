@@ -19,9 +19,9 @@ def pack(folder):
             if 'image' in view:
                 path = view['image']
                 images[path] = 'data:image/webp;base64,'+b64encode((folder/path).read_bytes()).decode()
-    js = 'window.reviewImages='+json.dumps(images)+';window.reviewReport='+json.dumps(report).replace('<',r'\u003c')+';\n'
-    js += (folder/'review.js').read_text()
-    html = html.replace('<script src="review.js"></script>','<script>'+js+'</script>')
+    payload = json.dumps(dict(images=images,report=report),separators=(',',':')).replace('<',r'\u003c')
+    embedded = '<script type="application/json" id="town-report">'+payload+'</script>'
+    html = html.replace('<script src="review.js"></script>',embedded+'<script>'+(folder/'review.js').read_text()+'</script>')
     (root/'Screen-review.html').write_text(html+'\n<!--\n'+(root/'assets/inter.txt').read_text()+'\n-->')
 
 if __name__ == '__main__':
