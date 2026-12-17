@@ -107,22 +107,30 @@ def capture(browser, base, screen, size, out, rules, tokens):
         context.route('**/*',serve)
         context.route_web_socket('**/*',lambda ws: ws.close())
         page = context.new_page()
-        page.set_default_timeout(3200)
+        scene = screen['repo']=='macmillan'
+        page.set_default_timeout(45000 if scene else 3200)
         page.on('pageerror',lambda err: errors.append('Script error'))
         if screen['id']=='water':
             page.clock.set_fixed_time('2026-01-08T15:00:00Z')
-        page.goto(ORIGIN+'/'+target, wait_until='domcontentloaded',timeout=16000)
+        page.goto(ORIGIN+'/'+target, wait_until='domcontentloaded',timeout=45000 if scene else 16000)
         if screen['app']=='Data Catalog' and screen['clicks']:
             page.locator('#catalog-list li').first.wait_for(timeout=8000)
-        if screen['app']=='MacMillan' and screen['clicks']:
+        if scene and screen['clicks']:
             # The initial pier defers its analysis modules until the visitor requests them.
             page.locator('#load-town').click(timeout=45000)
             page.locator('#startup').wait_for(state='detached',timeout=90000)
             page.wait_for_function("typeof document.querySelector('#public-modes button')?.onclick === 'function'",timeout=15000)
             if page.locator('#local-tools').is_visible():
-                page.locator('#local-tools').click()
+                page.locator('#local-tools').press('Enter')
         for selector in screen['clicks']:
-            if selector.startswith('persona:'):
+            if scene:
+                # The software renderer can take seconds per animation frame. Use
+                # keyboard activation and verify the resulting pressed state below.
+                button = page.locator(selector)
+                button.wait_for(state='visible')
+                if button.get_attribute('aria-pressed') != 'true':
+                    button.press('Enter')
+            elif selector.startswith('persona:'):
                 page.locator('#dev-view-as').select_option(selector.split(':',1)[1])
                 page.wait_for_function("document.querySelector('#dev-view-as').value!=='manager'")
                 page.locator('button[aria-label="Developer tools"]').click()
@@ -132,7 +140,7 @@ def capture(browser, base, screen, size, out, rules, tokens):
                 target = target.split('#')[0]+'#team'
             else:
                 page.locator(selector).first.click(timeout=7500)
-        page.locator(screen['ready']).first.wait_for(state='visible',timeout=6500)
+        page.locator(screen['ready']).first.wait_for(state='visible',timeout=45000 if scene else 6500)
         page.evaluate('document.fonts.ready')
         page.wait_for_timeout(1200 if screen['repo']=='macmillan' else 350)
         expected = ('/'+target).replace('/account/permits/','/permits/')
@@ -150,7 +158,7 @@ def capture(browser, base, screen, size, out, rules, tokens):
         result = page.evaluate(CHECKS, dict(rules=rules,tokens=tokens))
         # Mask addresses in fixture apps as well as preventing network reads.
         masks = [page.get_by_text(re.compile(r'[\w.+-]+@[\w.-]+\.\w+'))]
-        image = Image.open(io.BytesIO(page.screenshot(animations='disabled',mask=masks,mask_color='#63747a',timeout=10000))).convert('RGB')
+        image = Image.open(io.BytesIO(page.screenshot(animations='disabled',mask=masks,mask_color='#63747a',timeout=60000 if scene else 10000))).convert('RGB')
         if len(image.resize((40,40)).getcolors(2000)) < 4:
             raise ValueError('Blank capture')
         for f in result['findings']:
@@ -237,9 +245,14 @@ def main():
                         view = dict(error=str(exc) if isinstance(exc,ValueError) else 'Capture failed · '+type(exc).__name__)
                     s['views'][size] = view
             browser.close()
-    lanes = max(1,min(len(screens),3))
+    # Only one software-rendered 3D scene at a time. Preserve gallery order.
+    scenes = [s for s in screens if s['repo']=='macmillan']
+    pages = [s for s in screens if s['repo']!='macmillan']
+    lanes = max(1,min(len(pages),3))
     with ThreadPoolExecutor(max_workers=lanes) as pool:
-        list(pool.map(worker,[screens[i::lanes] for i in range(lanes)]))
+        batches = [pages[i::lanes] for i in range(lanes)]
+        batches[0] = scenes + batches[0]
+        list(pool.map(worker,batches))
     (out/'report.json').write_text(json.dumps(report,ensure_ascii=False,indent=1)+'\n')
     issues = list(failures(report,args.strict))
     print(len(screens),'states,',len(gaps),'coverage gaps,',len(issues),'failures')
