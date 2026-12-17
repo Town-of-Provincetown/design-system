@@ -17,7 +17,7 @@ def inventory(root):
     for layer in ['wind','water','pressure','waves','combined']:
         selector = f'[data-layer="{layer}"]'
         add('tools','Harbormaster Forecast','harbormaster-forecast/index.html','forecast-'+layer,
-            layer.title(), '', selector+'[aria-pressed="true"]', [] if layer=='wind' else [selector], 'Simulation')
+            layer.title(), 'harbormaster-forecast/index.html?layers='+layer, selector+'[aria-pressed="true"]', [], 'Simulation')
     add('tools','Harbor Tools','index.html','portal','Tool directory','','#launch-links')
     add('tools','Water Level','water-level/index.html','water','Tide chart','','#stats > *',(), 'Synthetic tide')
     add('tools','Harbormaster Forecast','harbormaster-forecast/models.html','models','Model comparison','','#cursor',(), 'Offline')
@@ -33,13 +33,21 @@ def inventory(root):
             bids+'#bid/bid-ptwn-2026-014/'+tab,'main h1',(), 'Sample bids')
     add('tools','Bid Manager','bid-manager/index.html','new-bid','New bid',bids,'#new-bid-form',
         ['button:has-text("New Bid")'], 'Sample bids')
-    for path in sorted((root/'tools/bid-manager/src').glob('**/*[wl].tsx')):
+    for key, label, fragment in [
+        ('user','Add User','users'),('vendor','New Vendor','vendors'),('vendor-bid','Associate to Bid','vendors'),
+        ('req','Add Requirement','bid/bid-ptwn-2026-014/requirements'),
+        ('invite-vendor','Add / Invite Vendor','bid/bid-ptwn-2026-014/vendors'),
+        ('announcement','New Announcement','bid/bid-ptwn-2026-014/announcements')]:
+        add('tools','Bid Manager','bid-manager/index.html','dialog-'+key,label,bids+'#'+fragment,'#'+key+'-form',
+            [f'button:has-text("{label}")'], 'Sample bids')
+    for path in sorted((root/'tools/bid-manager/src').glob('**/*.tsx')):
         if path.name.endswith(('Modal.tsx','View.tsx')) and path.parent.name in ('views','modals') and path.stem not in (
-                'BidsIndexView','BidDetailView','VendorsControlPanelView','UsersControlPanelView','NewBidModal'):
+                'BidsIndexView','BidDetailView','VendorsControlPanelView','UsersControlPanelView','NewBidModal',
+                'UserModal','VendorModal','VendorBidModal','RequirementModal','InviteVendorModal','AnnouncementModal'):
             gaps.append(['tools',path.stem,'Needs a persona or dialog path',str(path.relative_to(root/'tools'))])
     for tab in ['datasets','tools','stations']:
         add('data-catalog','Data Catalog','browser/index.html','catalog-'+tab,tab.title(),'',
-            '#catalog-list li', ['#tab-'+tab])
+            f'#tab-{tab}[aria-selected="true"]', ['#tab-'+tab])
     for key, label, path, wait in [('regional','Regional forecast','browser/forecast','#forecast-main'),
                                    ('coast','Coastal map','browser/maps','#app-root'),
                                    ('tideline','Tideline preview','maps/preview','#map')]:
@@ -59,21 +67,34 @@ def inventory(root):
         for key,label in re.findall(r"\[\s*'([\w-]+)',\s*'[.\w-]+',\s*'([^']+)'",explorer.read_text().split('];')[0]):
             add('design-system','Design explorer','explorer/index.html','study-'+key,label,
                 'explorer/index.html#'+key,'#demo > *',(), 'Study')
-    for key,label in [('pier','Pier overview'),('explore','Explore'),('simulate','Simulate'),('inspect','Inspect'),
+    for key,label in [('pier','Globe'),('explore','Explore'),('simulate','Simulate'),('inspect','Inspect'),
                       ('board','Board view'),('map','2D map')]:
         active = key in ('explore','simulate','inspect')
-        url = 'dist/index.html'+{'map':'?map=2d','board':'?mode=board'}.get(key,'')
+        url = 'dist/index.html'+{'map':'?map=2d','pier':''}.get(key,'?mode=board')
         add('macmillan','MacMillan','index.html','pier-'+key,label,url,
-            f'[data-workspace="{key}"][aria-pressed="true"]' if active else 'canvas',
-            ['#local-tools',f'[data-workspace="{key}"]'] if active else [], 'Simulation')
+            f'button[data-workspace="{key}"][aria-pressed="true"]' if active else 'canvas',
+            [f'button[data-workspace="{key}"]'] if active else [], 'Simulation')
     routes = root/'pierkeeper/web/src/App.tsx'
     if routes.is_file():
-        for path in sorted(set(re.findall(r'<Route\s+path="([^"]+)"',routes.read_text()))):
-            if path in ['/login','/register','/reset','/explore','/','/waitlists','/available','/apply']:
-                add('pierkeeper','PierKeeper','web/index.html','pk-'+(path[1:] or 'home'),path,
-                    path,'#root > *',(), 'Visitor fixture')
-            else:
-                gaps.append(['pierkeeper',path,'Needs route verification or a test record','web/src/App.tsx'])
+        source = routes.read_text()
+        for path in sorted(set(re.findall(r'<Route\s+path="([^"]+)"',source))):
+            if path in ('*','/admin','/admin/*','/towns','/console','/console/municipalities',
+                        '/console/municipalities/:slug','/checkout/return','/unsubscribe',
+                        '/verify-email','/verify-email-change','/set-password') or ':shareId' in path:
+                gaps.append(['pierkeeper',path,'Redirect, fallback or token required','web/src/App.tsx'])
+                continue
+            persona = 'visitor'
+            if path.startswith('/console/'):
+                persona = 'super' if path.split('/')[2] in ('compliance','tracker','authorities','platform') else 'admin'
+            elif path.startswith(('/account','/permits','/invoices','/applications')):
+                persona = 'customer'
+            key = 'pk-'+(path[1:].replace('/','-').replace(':','by-') or 'home')
+            base = '' if path in ('/','/login','/register','/explore','/reset') or persona=='super' else '/provincetown'
+            title = path.strip('/').replace('/',' · ').replace('-',' ').title() or 'Home'
+            add('pierkeeper','PierKeeper','web/src/App.tsx',key,title,base+path,
+                '#root > *',(),persona.title()+' fixture')
+            screens[-1]['persona'] = persona
+        covered.add(('pierkeeper','web/index.html'))
     # Public mockups are never counted as working routes.
     excluded = {'design-system':{'review/index.html'},'lex':{'prototype/src/pages-index.html'},
                 'pierkeeper':{'web/mock.html','backend/internal/webui/public/index.html'},

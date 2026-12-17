@@ -33,7 +33,9 @@ build() {
 }
 build tools/bid-manager bash -ec 'pnpm install --frozen-lockfile && pnpm run build'
 build macmillan bash -ec 'npm ci && npm run build'
-build lex/prototype bash -ec 'python3 src/import.py && python3 src/build.py'
+# Reuse the four public Town sources only after the Lex importer verifies each digest.
+build lex/prototype bash -ec 'cp ../../tools/lex-lean/regulations_source/*.pdf . && python3 src/import.py --offline && python3 src/build.py'
 build pierkeeper bash -ec 'pnpm install --frozen-lockfile && pnpm --filter web build'
 python3 "$here/scripts/capture.py" "$tmp" || failed=1
+if [[ -f "$here/dist/review/index.html" && -f "$here/dist/review/report.json" ]]; then python3 "$here/scripts/pack_review.py" "$here/dist/review"; fi
 exit "$failed"

@@ -1,6 +1,7 @@
 """Capture only local build outputs. No credentials, live sessions or remote page loads."""
 import argparse, datetime as dt, io, json, math, os, re, shutil, subprocess
 from pathlib import Path
+from concurrent.futures import ThreadPoolExecutor
 from urllib.parse import urlsplit, unquote
 from PIL import Image
 from playwright.sync_api import sync_playwright
@@ -41,10 +42,31 @@ def water(path):
     return {}
 
 
+def mock(process, **request):
+    print(json.dumps(request),file=process.stdin,flush=True)
+    return json.loads(process.stdout.readline())
+
+
+def fixture_path(path,ids):
+    keys = {'users':'userJane','people':'userJane','vessels':'vesselSeaBreeze','incidents':'incident1',
+            'invoices':'invoice1','applications':'appPending','permits':'permit115','moorings':'mooring114',
+            'patons':'paton1','waitlists':'permitTypeMooring','areas':'mooringField1','messages':'broadcast1'}
+    segments = path.split('/')
+    record = next((ids[v] for k,v in keys.items() if k in segments),None)
+    slug = ('provincetown' if 'authorities' in segments else 'sailboat' if 'vessel-types' in segments
+            else 'kayak-racks' if 'inventory' in segments else 'seasonal-mooring')
+    values = {':rootId':ids['invRoot'],':unitId':ids['invUnit'],':slug':slug,':number':'834',
+              ':kind':'mooring-fields',':userId':ids['userJane'],':id':record,':key':record}
+    if any(p.startswith(':') and not values.get(p) for p in segments):
+        raise ValueError('Missing test record')
+    return '/'.join(values.get(p,p) for p in segments)
+
+
 def capture(browser, base, screen, size, out, rules, tokens):
     w,h = SIZES[size]
     pk = screen['repo']=='pierkeeper'
     if pk:
+        repo = base
         base = base/'web/dist'
     target = screen['url'].lstrip('/')
     if not (base/('index.html' if pk else urlsplit(target).path)).is_file():
@@ -52,21 +74,21 @@ def capture(browser, base, screen, size, out, rules, tokens):
     context = browser.new_context(viewport=dict(width=w,height=h), reduced_motion='reduce',
                                   service_workers='block', timezone_id='America/New_York')
     blocked, errors = set(), []
+    helper = None
     def serve(route):
         req = route.request
         url = urlsplit(req.url)
         if screen['id']=='water' and url.hostname in ['api.water.noaa.gov','api.tidesandcurrents.noaa.gov']:
             return route.fulfill(json=water(url.path),headers={'Access-Control-Allow-Origin':'*'})
-        if url.netloc!='review.invalid' or req.method!='GET':
+        if url.netloc!='review.invalid' or (req.method!='GET' and not (pk and '/api/' in url.path)):
             blocked.add(url.hostname)
             return route.abort()
         if pk and '/api/' in url.path:
-            if url.path.endswith('/auth/me'):
-                return route.fulfill(status=401,json={})
-            if url.path.endswith('/tenant'):
-                return route.fulfill(json=dict(slug='provincetown',name='Provincetown',theme=dict(primaryColor='#0ea5e9'),features={}))
-            blocked.add('api')
-            return route.fulfill(status=404,json={})
+            reply = mock(helper,method=req.method,url=req.url)
+            if reply['status']>=400 and not (reply['status']==401 and screen['persona']=='visitor'):
+                blocked.add('api')
+            return route.fulfill(status=reply['status'],body=reply.get('body',''),
+                                 content_type=reply.get('contentType','application/json'))
         path = (base/unquote(url.path).lstrip('/')).resolve()
         if pk and req.resource_type=='document':
             path = base/'index.html'
@@ -78,6 +100,10 @@ def capture(browser, base, screen, size, out, rules, tokens):
             return route.fulfill(status=404,body='')
         return route.fulfill(path=path)
     try:
+        if pk:
+            helper = subprocess.Popen(['node',HERE/'pierkeeper.mjs',repo],text=True,
+                                      stdin=subprocess.PIPE,stdout=subprocess.PIPE)
+            target = fixture_path(target,mock(helper,persona=screen['persona']))
         context.route('**/*',serve)
         context.route_web_socket('**/*',lambda ws: ws.close())
         page = context.new_page()
@@ -86,12 +112,19 @@ def capture(browser, base, screen, size, out, rules, tokens):
         if screen['id']=='water':
             page.clock.set_fixed_time('2026-01-08T15:00:00Z')
         page.goto(ORIGIN+'/'+target, wait_until='domcontentloaded',timeout=16000)
+        if screen['app']=='Data Catalog' and screen['clicks']:
+            page.locator('#catalog-list li').first.wait_for(timeout=8000)
+        if screen['app']=='MacMillan' and screen['clicks']:
+            page.locator('canvas').first.wait_for(timeout=12000)
+            page.wait_for_timeout(800)
+            if page.locator('#local-tools').is_visible():
+                page.locator('#local-tools').click()
         for selector in screen['clicks']:
-            page.locator(selector).first.click()
+            page.locator(selector).first.click(timeout=7500)
         page.locator(screen['ready']).first.wait_for(state='visible',timeout=6500)
         page.evaluate('document.fonts.ready')
         page.wait_for_timeout(1200 if screen['repo']=='macmillan' else 350)
-        if pk and (urlsplit(page.url).path!=screen['url'] or not page.locator('body').inner_text().strip()):
+        if pk and (urlsplit(page.url).path.rstrip('/')!=('/'+target).rstrip('/') or not page.locator('body').inner_text().strip()):
             raise ValueError('Unexpected redirect or empty page')
         if screen['app']=='Bid Manager' and urlsplit(target).fragment!=urlsplit(page.url).fragment and screen['id']!='new-bid':
             raise ValueError('Check bid persona')
@@ -105,11 +138,16 @@ def capture(browser, base, screen, size, out, rules, tokens):
             f['label'] = re.sub(r'[\w.+-]+@[\w.-]+', '[address]',f['label'])
         result['image'] = 'images/'+screen['id']+'-'+size+'.webp'
         image.save(out/result['image'], quality=82)
-        if errors or blocked:
+        if 'api' in blocked:
+            result['notice'] = 'Incomplete fixture'
+        elif errors or blocked:
             result['notice'] = ' · '.join(filter(None,['Check rendering' if errors else '', 'Offline resources' if blocked else '']))
         return result
     finally:
         context.close()
+        if helper:
+            helper.terminate()
+            helper.wait(timeout=3)
 
 
 def failures(report, strict=False):
@@ -164,20 +202,25 @@ def main():
             shutil.copy(SITE/'assets'/name,out.parent/'assets'/name)
     report = dict(date=dt.datetime.now(dt.timezone.utc).isoformat(),revisions=rev,
                   screens=screens,gaps=gaps,rules=rules,tokens=tokens,sizes=SIZES)
-    with sync_playwright() as pw:
-        browser = pw.chromium.launch(executable_path=os.getenv('CHROMIUM_EXECUTABLE') or shutil.which('chromium'),
-                                     args=['--enable-unsafe-swiftshader'])
-        for s in screens:
-            s['views'] = {}
-            relevant = [r for r in rules if not r.get('screens') or s['id'] in r['screens']]
-            for size in SIZES:
-                try:
-                    view = capture(browser,root/s['repo'],s,size,out,relevant,tokens)
-                except Exception as exc:
-                    print(s['id'],size,str(exc)[:150],flush=True)
-                    view = dict(error=str(exc) if isinstance(exc,ValueError) else 'Capture failed · '+type(exc).__name__)
-                s['views'][size] = view
-        browser.close()
+    def worker(batch):
+        with sync_playwright() as pw:
+            browser = pw.chromium.launch(executable_path=os.getenv('CHROMIUM_EXECUTABLE') or shutil.which('chromium'),
+                                         args=['--enable-unsafe-swiftshader'])
+            for s in batch:
+                print('Reviewing',s['id'],flush=True)
+                s['views'] = {}
+                relevant = [r for r in rules if not r.get('screens') or s['id'] in r['screens']]
+                for size in SIZES:
+                    try:
+                        view = capture(browser,root/s['repo'],s,size,out,relevant,tokens)
+                    except Exception as exc:
+                        print(s['id'],size,str(exc)[:150],flush=True)
+                        view = dict(error=str(exc) if isinstance(exc,ValueError) else 'Capture failed · '+type(exc).__name__)
+                    s['views'][size] = view
+            browser.close()
+    lanes = max(1,min(len(screens),3))
+    with ThreadPoolExecutor(max_workers=lanes) as pool:
+        list(pool.map(worker,[screens[i::lanes] for i in range(lanes)]))
     (out/'report.json').write_text(json.dumps(report,ensure_ascii=False,indent=1)+'\n')
     issues = list(failures(report,args.strict))
     print(len(screens),'states,',len(gaps),'coverage gaps,',len(issues),'failures')
