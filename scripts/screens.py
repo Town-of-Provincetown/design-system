@@ -83,7 +83,7 @@ def inventory(root):
     for key,label in [('pier','Globe'),('explore','Explore'),('simulate','Simulate'),('inspect','Inspect'),
                       ('board','Board view'),('map','2D map')]:
         active = key in ('explore','simulate','inspect')
-        url = 'dist/index.html'+{'map':'?map=2d','pier':''}.get(key,'?mode=board')
+        url = 'dist/index.html'+{'map':'?map=2d','pier':'','board':'?mode=board'}.get(key,'?mode=desktop')
         add('macmillan','MacMillan','index.html','pier-'+key,label,url,
             f'button[data-workspace="{key}"][aria-pressed="true"]' if active else 'canvas',
             [f'button[data-workspace="{key}"]'] if active else [], 'Simulation')

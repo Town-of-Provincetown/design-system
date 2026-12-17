@@ -115,8 +115,10 @@ def capture(browser, base, screen, size, out, rules, tokens):
         if screen['app']=='Data Catalog' and screen['clicks']:
             page.locator('#catalog-list li').first.wait_for(timeout=8000)
         if screen['app']=='MacMillan' and screen['clicks']:
-            page.locator('canvas').first.wait_for(timeout=12000)
-            page.wait_for_function("typeof document.querySelector('#public-modes button')?.onclick === 'function'",timeout=25000)
+            # The initial pier defers its analysis modules until the visitor requests them.
+            page.locator('#load-town').click(timeout=45000)
+            page.locator('#startup').wait_for(state='detached',timeout=90000)
+            page.wait_for_function("typeof document.querySelector('#public-modes button')?.onclick === 'function'",timeout=15000)
             if page.locator('#local-tools').is_visible():
                 page.locator('#local-tools').click()
         for selector in screen['clicks']:
