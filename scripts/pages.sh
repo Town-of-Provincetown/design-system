@@ -25,6 +25,18 @@ wait_for() {
   done
   return 1
 }
+confirm_live() {
+  local stage=$1 prefix=$2 pass
+  for pass in 1 2 3; do
+    if [[ $(live_marker) == "$run-$stage" ]] &&
+       [[ $(read_live "${prefix}revision.txt") == "$GITHUB_SHA" ]] &&
+       verify candidate "$prefix" && [[ $(live_marker) == "$run-$stage" ]]; then
+      return 0
+    fi
+    sleep 5
+  done
+  return 1
+}
 decision() {
   if [[ $1 == "$2" ]]; then echo unchanged
   elif [[ $1 == "$3" ]]; then echo restore
@@ -34,6 +46,15 @@ if [[ $1 == test ]]; then
   test "$(decision prior prior bad)" = unchanged
   test "$(decision bad prior bad)" = restore
   if decision newer prior bad; then exit 1; fi
+  run=1-1 GITHUB_SHA=test live=1-1-production count=0
+  live_marker() { echo "$live"; }
+  read_live() { echo "$GITHUB_SHA"; }
+  sleep() { :; }
+  verify() { count=$((count+1)); [[ $count -gt 1 ]]; }
+  confirm_live production ''
+  test "$count" = 2
+  live=newer
+  if confirm_live production ''; then exit 1; fi
   exit 0
 fi
 run=$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT
@@ -87,15 +108,22 @@ case "$1" in
     wait_for "$run-$2"
     prefix="$2/"
     if [[ $2 == production ]]; then prefix=''; else verify prior ''; fi
-    verify candidate "$prefix"
-    test "$(read_live "${prefix}revision.txt")" = "$GITHUB_SHA"
+    confirm_live "$2" "$prefix"
+    if [[ $2 == production ]]; then
+      test "$(remote_hold)" = "$GITHUB_SHA"
+      test "$(tip staging)" = "$GITHUB_SHA"
+    fi
     if [[ $2 != development ]]; then
       test "$(tip development)" = "$GITHUB_SHA"
       base=$(git rev-parse "origin/$2")
       test "$(tip "$2")" = "$base"
       bash scripts/request.sh "$2" "$GITHUB_SHA" "$GITHUB_SHA" "$base"
     fi
-    if [[ $2 == production ]]; then git push --force-with-lease="refs/tags/production-hold:$GITHUB_SHA" origin :refs/tags/production-hold; fi ;;
+    if [[ $2 == production ]]; then
+      confirm_live production ''
+      for branch in development staging production; do test "$(tip "$branch")" = "$GITHUB_SHA"; done
+      git push --force-with-lease="refs/tags/production-hold:$GITHUB_SHA" origin :refs/tags/production-hold
+    fi ;;
   failed)
     echo "::error::Production held. Inspect this run before resuming."
     test "$(remote_hold)" = "$GITHUB_SHA"
