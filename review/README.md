@@ -27,7 +27,7 @@ For instance, after agreeing on the selector and scope, this check would require
 }
 ```
 
-Omit `screens` to apply a rule wherever the selector occurs. A `review` finding is advisory. A `block` finding returns a nonzero status in the scan. The scanner also fails on build failures, missing configured captures, unregistered HTML entry points or an unfamiliar active public repository. The check does not change another project's protection rules or push fixes. Each consuming project keeps its approved release route.
+Omit `screens` to apply a rule wherever the selector occurs. A `review` finding is advisory. A `block` finding returns a nonzero status in the scan. The scanner also fails on build failures, missing captures or an unfamiliar active public repository. The check does not change another project's protection rules or push fixes. Each consuming project keeps its approved release route.
 
 ## Run and extend
 
@@ -40,7 +40,7 @@ python3 -m http.server 4173 --bind 127.0.0.1 --directory dist
 
 Open [the result](http://127.0.0.1:4173/review/) or open the standalone HTML in the artifact. For local iteration, build the five sibling projects as in [scan.sh](../scripts/scan.sh) and run `python3 scripts/capture.py .. --only water,portal`. A focused run is partial. Omit `--only` for review. Add `--strict` to fail on every finding, notice and coverage gap. Use clean Git checkouts for revision attribution.
 
-The inventory combines entry-point discovery with named states in [screens.py](../scripts/screens.py). Register each new route, dialog, role, loading, empty and failure state with a stable ID, a safe local path and a visible readiness check. Supply synthetic test records where needed. Study screenshots document the workshop itself and never count as a live app route. Data Catalog and Tools use static files, Bid Manager and MacMillan use their locked builds, Lex uses the reader importer and PierKeeper uses its web build and console test fixtures. No real sign-in is needed. A changed mock API contract requires a fixture update.
+The inventory combines entry-point discovery with named states in [screens.py](../scripts/screens.py). New static HTML pages in known projects automatically get desktop and phone captures marked **Discovered**. Their IDs follow the repository and file path. Named states take precedence for pages that need a build, a persona, or an interaction. Give those states a stable ID, a safe local path and a visible readiness check. Supply synthetic test records where needed. Study screenshots document the workshop itself and never count as a live app route. Data Catalog and Tools use static files, Bid Manager and MacMillan use their locked builds, Lex uses the reader importer and PierKeeper uses its web build and console test fixtures. No real sign-in is needed. A changed mock API contract requires a fixture update.
 
 Only opaque, simple text pairs are estimated for contrast. Gradients, imagery, overlays, offscreen clipping, canvas and keyboard behavior need human review. The inspector records up to eight examples per rule and viewport. A screenshot proves only that one state was rendered. Test real journeys and accessibility separately.
 

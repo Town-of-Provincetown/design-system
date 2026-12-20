@@ -64,12 +64,12 @@ def fixture_path(path,ids):
 
 def capture(browser, base, screen, size, out, rules, tokens):
     w,h = SIZES[size]
-    pk = screen['repo']=='pierkeeper'
+    pk = screen['repo']=='pierkeeper' and 'persona' in screen
     if pk:
         repo = base
         base = base/'web/dist'
     target = screen['url'].lstrip('/')
-    if not (base/('index.html' if pk else urlsplit(target).path)).is_file():
+    if not (base/('index.html' if pk else unquote(urlsplit(target).path))).is_file():
         raise ValueError('Build unavailable')
     context = browser.new_context(viewport=dict(width=w,height=h), reduced_motion='reduce',
                                   service_workers='block', timezone_id='America/New_York')
@@ -107,7 +107,7 @@ def capture(browser, base, screen, size, out, rules, tokens):
         context.route('**/*',serve)
         context.route_web_socket('**/*',lambda ws: ws.close())
         page = context.new_page()
-        scene = screen['repo']=='macmillan'
+        scene = screen['repo']=='macmillan' and screen['mode']!='Discovered'
         page.set_default_timeout(45000 if scene else 3200)
         page.on('pageerror',lambda err: errors.append('Script error'))
         if screen['id']=='water':
@@ -179,7 +179,7 @@ def capture(browser, base, screen, size, out, rules, tokens):
 
 def failures(report, strict=False):
     for gap in report['gaps']:
-        if strict or gap[2] in ['Unregistered HTML entry point','Repository unavailable','New repository']:
+        if strict or gap[2] in ['Repository unavailable','New repository']:
             yield ' / '.join(gap[:3])
     for s in report['screens']:
         for size in SIZES:

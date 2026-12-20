@@ -1,5 +1,7 @@
 """Named states supplement automatic HTML and React route discovery."""
+from hashlib import sha256
 from pathlib import Path
+from urllib.parse import quote
 import re
 
 PROJECTS = ('design-system','tools','data-catalog','lex','macmillan','pierkeeper')
@@ -117,7 +119,7 @@ def inventory(root):
     for repo in PROJECTS:
         base = root/repo
         if not base.is_dir():
-            gaps.append([repo,'Repository unavailable','Check checkout',''])
+            gaps.append([repo,'Check checkout','Repository unavailable',''])
             continue
         for p in sorted(base.rglob('*.html')):
             rel = p.relative_to(base)
@@ -126,6 +128,14 @@ def inventory(root):
             if (repo,str(rel)) in covered or str(rel) in excluded.get(repo,set()) or (
                     repo=='lex' and rel.parent==Path('prototype') and p.name in ('Lex.html','index.html')):
                 continue
-            gaps.append([repo,str(rel),'Unregistered HTML entry point',str(rel)])
+            if any(part.startswith('.') for part in rel.parts) or p.is_symlink() or not p.is_file():
+                continue
+            # Independent of scan order, and safe for gallery links and screenshot filenames.
+            source = rel.as_posix()
+            key = 'page-'+repo+'-'+sha256(source.encode()).hexdigest()[:16]
+            app = rel.parts[0] if len(rel.parts)>1 else repo
+            title = rel.parent.name if rel.name=='index.html' else rel.stem
+            add(repo, app.replace('-', ' ').title(), source, key,
+                title.replace('-', ' ').title() or 'Home', quote(source), mode='Discovered')
     assert len({s['id'] for s in screens})==len(screens)
     return screens, gaps

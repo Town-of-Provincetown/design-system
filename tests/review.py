@@ -9,7 +9,8 @@ from playwright.sync_api import sync_playwright
 base = Path(__file__).resolve().parents[1]
 os.chdir(base)
 sys.path.insert(0, str(base/'scripts'))
-from capture import CHECKS, policy, failures
+from tempfile import TemporaryDirectory
+from capture import CHECKS, policy, failures, inventory, capture, SIZES
 
 rules,tokens=policy()
 server = ThreadingHTTPServer(('127.0.0.1',0),SimpleHTTPRequestHandler)
@@ -17,6 +18,27 @@ Thread(target=server.serve_forever,daemon=True).start()
 url = f'http://127.0.0.1:{server.server_port}/review/'
 with sync_playwright() as pw:
     b = pw.chromium.launch(executable_path=os.getenv('CHROMIUM_EXECUTABLE') or shutil.which('chromium'))
+    with TemporaryDirectory() as tmp:
+        root = Path(tmp).resolve()
+        for path in ('tools/public-code/index.html','tools/public-code/about us.html',
+                     'tools/bigboard/index.html','tools/dist/index.html','tools/.hidden/index.html',
+                     'design-system/review/index.html','pierkeeper/public-code/index.html'):
+            file = root/path
+            file.parent.mkdir(parents=True,exist_ok=True)
+            file.write_text('<main><h1>Sample public page</h1></main>')
+        (root/'images').mkdir()
+        def discovered():
+            return {(s['repo'],s['source']):s for s in inventory(root)[0] if s['mode']=='Discovered'}
+        pages = discovered()
+        assert len(pages)==3, pages
+        public = pages['tools','public-code/index.html']
+        assert public['app']=='Public Code'
+        (root/'tools/another.html').touch()
+        assert discovered()['tools','public-code/index.html']['id']==public['id']
+        for (repo,_), state in pages.items():
+            for size in SIZES:
+                view = capture(b,root/repo,state,size,root,rules,tokens)
+                assert (root/view['image']).is_file()
     p = b.new_page()
     errors, outside = [], []
     p.on('pageerror', lambda e: errors.append(str(e)))
