@@ -193,7 +193,7 @@ function updateSaved() {
     );
 }
 function intro(title, desc, extra = '') {
-  return `<div class="intro"><div><h1>${title}</h1><p>${desc}</p></div>${extra}</div>`;
+  return `<div class="intro" data-slot="heading"><div><h1>${title}</h1><p>${desc}</p></div>${extra}</div>`;
 }
 function board() {
   return (
@@ -621,7 +621,7 @@ render();
 
 function designHome() {
   return intro('Design System', 'Explore how Provincetown’s public tools look, move, and work.') +
-    `<div class="workshop-home">
+    `<div class="workshop-home" data-slot="features">
       <a href="#motion">
         <svg viewBox="0 0 120 60"><circle cx="26" cy="30" r="24" fill="#203e60"/><circle cx="52" cy="30" r="24" fill="#087b78"/><circle cx="78" cy="30" r="24" fill="#e85137"/><path d="M58 30h40M78 10v40" stroke="#fff2da" stroke-width="2"/></svg>
         <h2>Color and Motion</h2><p>Try different color palettes and see how the Town’s symbols move.</p>
@@ -648,6 +648,7 @@ function designHome() {
       </a>
     </div>
     <div class="home-links">
+      <a href="templates/"><strong>Templates</strong><span>Edit page layouts, typography, color, and motion across WoodBlock.</span><span aria-hidden="true">→</span></a>
       <button type="button" data-saved><strong>Saved</strong><span>Revisit your favorite directions.</span>${icon('heart')}</button>
     </div>`;
 }

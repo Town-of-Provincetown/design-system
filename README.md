@@ -92,3 +92,9 @@ Alpha reflects the experimental workshop and synthetic examples. Push to develop
 ## WoodBlock integration
 
 The standalone workshop, Explorer and Screen Review keep their navigation. WoodBlock uses the same documents with `?embed=woodblock`. The shell starts at `?embed=woodblock#home`. The [manifest](woodblock.json) describes the sections, including the Explorer and Review subdirectories. The local [adapter](embed.js) handles route changes and keyboard shortcuts. It never loads a WoodBlock asset. Run `python3 tests/embedded.py` alongside the standalone suites. Keep the online and optional offline bundles independent of the shell.
+
+## WoodBlock templates
+
+[Templates](https://town-of-provincetown.github.io/woodblock/#/design-system/templates) previews the four page types. Browser drafts are shared by WoodBlock and its embedded Design System on the same origin and environment. Reset clears the draft. Export JSON produces a proposal without changing the published defaults.
+
+Review an export against design-system.json. To adopt approved settings replace that file and run `node scripts/design.cjs`. Commit the source and generated system.js together. The release checks reject invalid settings or a stale runtime. shared.css defines the visual rules for embedded page slots. The WoodBlock shell owns the outer page box and selects the template. Integrated previews need both sites mounted at their public paths.

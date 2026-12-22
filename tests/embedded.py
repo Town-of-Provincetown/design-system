@@ -39,6 +39,17 @@ with sync_playwright() as pw:
         p.locator(selector).wait_for()
         assert not p.locator('header').is_visible()
         assert p.evaluate("getComputedStyle(document.body).backgroundColor") == 'rgb(255, 255, 255)'
+    p.goto(origin+'/templates/?embed=woodblock&layout=v1')
+    sides = p.locator('[data-key=sides]')
+    start = sides.input_value()
+    sides.press('ArrowRight' if start != '7' else 'ArrowLeft')
+    changed = sides.input_value()
+    assert changed != start
+    p.reload()
+    assert sides.input_value() == changed
+    assert p.locator('#comparison tr').count() == 1
+    p.locator('#reset').click()
+    assert sides.input_value() == start
     assert not errors, errors
     browser.close()
 server.shutdown()

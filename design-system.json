@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "values": {
+    "sides": 4,
+    "vertical": 3,
+    "gap": 32,
+    "radius": 8,
+    "speed": 340,
+    "split": 46,
+    "columns": 3,
+    "measure": 82,
+    "rail": 248,
+    "font": "Inter",
+    "accent": "#1d3fb8"
+  }
+}

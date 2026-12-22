@@ -2,15 +2,83 @@
   "version": 1,
   "id": "design-system",
   "name": "Design System",
-  "description": "Try design patterns for Provincetown’s public tools",
+  "description": "Try design patterns for Provincetown\u2019s public tools",
   "entry": "./",
   "sections": [
-    {"id":"home","name":"Home","description":"Browse the Design System workshop"},
-    {"id":"motion","name":"Color and Motion","description":"Try colors and animated identities","keywords":["palette","icons","logo"]},
-    {"id":"directions","name":"Directions","description":"Compare four visual styles","keywords":["themes"]},
-    {"id":"studies","name":"App Studies","description":"Compare the same task across designs"},
-    {"id":"mix","name":"Mix & Match","description":"Combine type, colors and shapes","keywords":["export","css"]},
-    {"id":"explorer","name":"Explorer","entry":"./explorer/","description":"Compare interactive examples","keywords":["contrast","grayscale"]},
-    {"id":"review","name":"Review App Screens","entry":"./review/","description":"Open a screen review report","keywords":["scan","findings","coverage","notes"]}
+    {
+      "id": "home",
+      "name": "Home",
+      "description": "Browse the Design System workshop"
+    },
+    {
+      "id": "templates",
+      "name": "Templates",
+      "entry": "./templates/",
+      "description": "Edit WoodBlock page templates and shared styles",
+      "keywords": [
+        "padding",
+        "layout",
+        "fonts",
+        "spacing"
+      ],
+      "template": "workspace"
+    },
+    {
+      "id": "motion",
+      "name": "Color and Motion",
+      "description": "Try colors and animated identities",
+      "keywords": [
+        "palette",
+        "icons",
+        "logo"
+      ]
+    },
+    {
+      "id": "directions",
+      "name": "Directions",
+      "description": "Compare four visual styles",
+      "keywords": [
+        "themes"
+      ]
+    },
+    {
+      "id": "studies",
+      "name": "App Studies",
+      "description": "Compare the same task across designs"
+    },
+    {
+      "id": "mix",
+      "name": "Mix & Match",
+      "description": "Combine type, colors and shapes",
+      "keywords": [
+        "export",
+        "css"
+      ],
+      "template": "workspace"
+    },
+    {
+      "id": "explorer",
+      "name": "Explorer",
+      "entry": "./explorer/",
+      "description": "Compare interactive examples",
+      "keywords": [
+        "contrast",
+        "grayscale"
+      ],
+      "template": "workspace"
+    },
+    {
+      "id": "review",
+      "name": "Review App Screens",
+      "entry": "./review/",
+      "description": "Open a screen review report",
+      "keywords": [
+        "scan",
+        "findings",
+        "coverage",
+        "notes"
+      ],
+      "template": "workspace"
+    }
   ]
 }

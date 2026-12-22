@@ -3,12 +3,18 @@
 (() => {
   if (new URLSearchParams(location.search).get('embed') !== 'woodblock') return;
   const page = document.currentScript.dataset.page;
+  if (new URLSearchParams(location.search).get('layout') !== 'v1')
+    document.documentElement.dataset.legacyShell = '';
   document.documentElement.dataset.embed = 'woodblock';
   document.documentElement.style.colorScheme = 'only light';
   const style = document.createElement('link');
   style.rel = 'stylesheet';
   style.href = new URL('embed.css', document.currentScript.src).href;
   document.head.append(style);
+  const template = document.createElement('link');
+  template.rel = 'stylesheet';
+  template.href = new URL('shared.css', document.currentScript.src).href;
+  document.head.append(template);
 
   const origin = location.origin;
   const send = (type, fields = {}) => {
@@ -40,6 +46,7 @@
     if (!a || !a.getAttribute('href').startsWith('#')) return;
     const standalone = new URL(a.href);
     standalone.searchParams.delete('embed');
+    standalone.searchParams.delete('layout');
     a.href = standalone.href;
   }, true);
   if (page === 'workshop' && !location.hash) history.replaceState(null,'','#home');
@@ -52,7 +59,7 @@
       e.preventDefault();
       visit(url.hash.slice(1));
     } else if (page === 'workshop') {
-      for (const id of ['explorer','review']) {
+      for (const id of ['explorer','review','templates']) {
         if (url.pathname === root.pathname + id + '/') {
           e.preventDefault();
           notify(id);

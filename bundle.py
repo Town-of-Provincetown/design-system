@@ -48,6 +48,9 @@ html = html.replace('href="explorer/"', 'href="https://town-of-provincetown.gith
 html = html.replace('href="review/"', 'href="https://town-of-provincetown.github.io/design-system/review/"')
 
 
+html = html.replace('<script src="system.js"></script>', '')
+
+
 def inline(match):
     code = (folder / match[1]).read_text()
     if match[1] == "workshop.js":
@@ -79,6 +82,7 @@ html = html.replace("</body>", "<!--\n" + licenses + "\n-->\n</body>")
 # The explorer also works offline, with the same generated tokens as the site.
 explorer = folder / "explorer"
 study = (explorer / "index.html").read_text()
+study = study.replace('<script src="../system.js"></script>', '')
 study = study.replace('<script src="../embed.js" data-page="explorer"></script>', '')
 study_css = (folder / "tokens.css").read_text() + (explorer / "style.css").read_text()
 study_css = study_css.replace("../assets/inter.woff2", data(assets / "inter.woff2", "font/woff2"))

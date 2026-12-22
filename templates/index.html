@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Templates · Design System</title>
+<link rel="stylesheet" href="editor.css">
+<script src="../system.js"></script>
+<script src="../embed.js" data-page="templates"></script>
+<header><a href="../#home">← Design System</a></header>
+<main class="wrap">
+  <div class="heading" data-slot="heading">
+    <div><h1>Templates</h1><p>Preview changes across WoodBlock. Drafts stay in this browser.</p></div>
+    <div class="actions">
+      <button id="undo" disabled>Undo</button><button id="reset">Reset</button>
+      <button id="import">Import</button><input type="file" accept=".json,application/json" hidden id="file">
+      <button id="export">Export JSON</button>
+    </div>
+  </div>
+  <details id="changes">
+    <summary><strong id="diff-title">Shared defaults</strong><span>Review settings</span></summary>
+    <p>Compare this browser’s draft with the Design System defaults. Export JSON saves a proposal for review. Reset clears the draft.</p>
+    <table><thead><tr><th>Setting</th><th>Default</th><th>Draft</th></tr></thead><tbody id="comparison"></tbody></table>
+  </details>
+  <div class="studio">
+    <div class="controls">
+      <section><h2>Page padding</h2><div id="spacing"></div>
+      <p>Relative to window width, with a 16 px minimum. On short screens, vertical padding is capped.</p></section>
+      <section><h2>Visual style</h2><div id="visual"></div></section>
+      <section><h2 id="custom"></h2><div id="layout"></div></section>
+      <p role="status" id="status">Browser draft</p>
+    </div>
+    <section class="example" aria-label="Live preview">
+      <div id="types" role="group" aria-label="Page template"></div>
+      <div class="stage"><div id="screen"><iframe title="Scaled page preview" inert tabindex="-1"></iframe></div></div>
+      <div class="caption"><p id="description"></p><a id="visit" target="_blank" rel="noopener">Open page ↗</a></div>
+    </section>
+  </div>
+</main>
+<script src="editor.js"></script>
+</html>

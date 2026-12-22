@@ -2,11 +2,12 @@
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Design explorer · Town of Provincetown</title>
 <link rel="stylesheet" href="../tokens.css"><link rel="stylesheet" href="style.css">
+<script src="../system.js"></script>
 <script src="../embed.js" data-page="explorer"></script>
 <header><div class="row logo"><svg width="40" viewBox="0 0 48 44" aria-hidden="true"><path fill="currentColor" d="M8 18a16 16 0 0 1 32 0Q33 21 24 17T8 18"/><path d="M2 24q10-5 22 0t22 0M2 32q10-5 22 0t22 0M2 40q10-5 22 0t22 0" fill="none" stroke="currentColor" stroke-width="4.6"/></svg>Provincetown<span>Design explorer</span></div>
 <a id="workshop" href="../">Workshop</a></header>
-<div class="layout">
-<div class="library"><div class="between"><h3>Library</h3><span id="count"></span></div>
+<div class="layout" data-slot="workspace">
+<div class="library" data-slot="rail"><div class="between"><h3>Library</h3><span id="count"></span></div>
 <input type="search" aria-label="Search examples" placeholder="Search examples"><div id="catalog"></div></div>
 <main>
 <label class="mobile">Explore <select id="picker"></select></label>

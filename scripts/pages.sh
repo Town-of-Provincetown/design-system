@@ -7,6 +7,9 @@ read_live() { curl -fsS --max-time 20 "$url/$1?check=$GITHUB_RUN_ID-$RANDOM"; }
 verify() {
   local dir=$1 prefix=$2 f
   local files=(index.html workshop.js styles.css tokens.css identity.js motion.js assets/archivo.woff2)
+  if [[ -f "$dir/system.js" ]]; then
+    files+=(system.js design-system.json shared.css templates/index.html templates/editor.js templates/editor.css)
+  fi
   if [[ -f "$dir/woodblock.json" ]]; then files+=(woodblock.json embed.js embed.css); fi
   if [[ -f "$dir/explorer/index.html" ]]; then
     files+=(explorer/index.html explorer/app.js explorer/studies.js explorer/harbor.js explorer/style.css assets/inter.woff2)
@@ -44,6 +47,7 @@ decision() {
   else return 1; fi
 }
 if [[ $1 == test ]]; then
+  node scripts/design.cjs --check
   test "$(decision prior prior bad)" = unchanged
   test "$(decision bad prior bad)" = restore
   if decision newer prior bad; then exit 1; fi

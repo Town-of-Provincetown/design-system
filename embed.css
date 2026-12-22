@@ -1,10 +1,2 @@
 html[data-embed] { --canvas: white; background: white; }
-html[data-embed] body { background:white; padding-inline:clamp(16px,4vw,72px); }
 html[data-embed] header, html[data-embed] .explorer-link {display:none}
-html[data-embed] main.wrap, html[data-embed] .layout {width:100%;max-width:none;margin-inline:0}
-html[data-embed] .layout main {width:100%;max-width:none;margin:24px auto}
-html[data-embed] .library {height:100dvh}
-@media(min-width:961px){
-  html[data-embed] .layout main {padding-left:24px}
-  html[data-embed] .library {padding-left:0}
-}
