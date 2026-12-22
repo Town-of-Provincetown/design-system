@@ -11,6 +11,19 @@
       "description": "Browse the Design System workshop"
     },
     {
+      "id": "kit",
+      "name": "Tool Kit",
+      "entry": "./kit/",
+      "description": "Build a new Town tool from shared layouts and controls",
+      "keywords": [
+        "starter",
+        "buttons",
+        "forms",
+        "tables",
+        "components"
+      ]
+    },
+    {
       "id": "templates",
       "name": "Templates",
       "entry": "./templates/",

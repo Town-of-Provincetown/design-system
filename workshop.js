@@ -648,6 +648,7 @@ function designHome() {
       </a>
     </div>
     <div class="home-links">
+      <a href="kit/"><strong>Tool Kit</strong><span>Build a new Town tool from shared layouts and controls.</span><span aria-hidden="true">→</span></a>
       <a href="templates/"><strong>Templates</strong><span>Edit page layouts, typography, color, and motion across WoodBlock.</span><span aria-hidden="true">→</span></a>
       <button type="button" data-saved><strong>Saved</strong><span>Revisit your favorite directions.</span>${icon('heart')}</button>
     </div>`;

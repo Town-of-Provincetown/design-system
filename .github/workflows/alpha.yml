@@ -22,6 +22,7 @@ jobs:
           export CHROMIUM_EXECUTABLE="$(which google-chrome)"
           python3 tests/workshop.py
           python3 tests/embedded.py
+          python3 tests/kit.py
           python3 tests/review.py
           bash scripts/pages.sh test
   publish:

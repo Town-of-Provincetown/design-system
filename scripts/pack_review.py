@@ -8,6 +8,7 @@ def pack(folder):
     root = folder.parent
     report = json.loads((folder/'report.json').read_text())
     html = (folder/'index.html').read_text()
+    html = html.replace('<script src="../kit/v1/tool.js"></script>', '')
     html = html.replace('<script src="../embed.js" data-page="review"></script>', '')
     html = html.replace('<script src="../system.js"></script>', '')
     css = (root/'tokens.css').read_text() + (folder/'style.css').read_text()
