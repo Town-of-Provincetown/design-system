@@ -85,9 +85,9 @@ Project code and original artwork are covered by the [MIT license](LICENSE). Tow
 
 ## Release policy
 
-Read the [Town release procedure](https://github.com/Town-of-Provincetown/.github/blob/production/CI-CD-standard.md) before starting. The release job verifies each site, then requests a fast-forward from the locked `town-promotion` branch. The Town release app can advance staging and production only after the corresponding check passes. Direct updates are blocked. Keep the production hold until the prior publication and incident have been reviewed.
+Follow the [Town CI/CD standard](https://github.com/Town-of-Provincetown/.github/blob/production/CI-CD-standard.md). This site uses Direct Alpha. Start from production and open a pull request directly to production. Run `bash scripts/pages.sh test`. The required **Alpha production checks** job tests the proposal. Merge only when the checks pass and conversations are resolved. The merge publishes once. Verify the workflow, production revision.txt, publication.txt and the live site. Development and staging retain their earlier verified snapshots. Use the production branch for new work.
 
-Alpha reflects the experimental workshop and synthetic examples. Push to development. Workshop Alpha verifies the package at /development/ and /staging/ before the root. Check revision.txt at each URL and inspect the Actions result. On production failure, the publisher may restore the verified staging archive containing the prior root. Review production-hold before resuming. Only a person changes the classification.
+The publisher archives the prior verified site before upload and checks the new revision and files. On failure it can restore that archive only for the still-current publication. Stop on conflicting evidence. Verify live recovery and reconcile a failed change via a production revert PR before continuing. No force pushes or direct branch writes.
 
 ## WoodBlock integration
 
