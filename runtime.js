@@ -1,7 +1,7 @@
 // Design System owns the versioned values and validation. Drafts stay in this browser.
 // Scope them to the current environment. Never interpret imported values as arbitrary CSS.
 (() => {
-  const stage = location.pathname.match(/^\/(?:woodblock|design-system)\/(development|staging)\//)?.[1] || 'production'
+  const stage = location.pathname.match(/^\/[a-z0-9-]+\/(development|staging)\//)?.[1] || 'production'
   const key = 'woodblock.design.v1.' + stage
   const local = ['localhost','127.0.0.1','[::1]'].includes(location.hostname)
   /* DESIGN_RULES */

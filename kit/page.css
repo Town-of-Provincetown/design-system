@@ -1,0 +1,5 @@
+/* The reference page itself. Tools do not load this file. */
+.specimen{border-top:1px solid var(--wb-line);padding-top:20px}
+.specimen>p{margin:4px 0 16px;color:var(--wb-muted)}
+.specimen+ .specimen{margin-top:4px}
+pre{margin:0;padding:14px;overflow:auto;background:var(--wb-soft);border:1px solid var(--wb-line);border-radius:var(--wb-round);font:12.5px/1.6 ui-monospace,monospace}

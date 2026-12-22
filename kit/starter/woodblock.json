@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "id": "starter",
+  "name": "Dock Requests",
+  "description": "Example tool built only from the WoodBlock tool kit",
+  "entry": "./",
+  "sections": [
+    {
+      "id": "home",
+      "name": "Requests",
+      "description": "Find and update a request",
+      "template": "content"
+    },
+    {
+      "id": "about",
+      "name": "About",
+      "description": "Where the example data comes from",
+      "keywords": ["sources", "help"]
+    }
+  ]
+}

@@ -1,0 +1,137 @@
+/* WoodBlock tool kit v1. Layouts and controls for Town tools.
+   Every class starts with wb- so an existing tool can adopt one piece at a
+   time. Spacing, type and accent come from /design-system/system.js. The
+   values after each comma apply if that file is unavailable. */
+@font-face{font-family:Inter;src:url(../../assets/inter.woff2);font-weight:100 900;font-display:swap}
+:root{
+  --wb-ink:#14181f;--wb-muted:#5b6472;--wb-line:#dfe4ec;--wb-edge:#838d9c;
+  --wb-surface:#fff;--wb-soft:#f5f7fb;
+  --wb-action:var(--wb-accent,#1d3fb8);
+  --wb-tint:color-mix(in srgb,var(--wb-action) 8%,white);
+  --wb-ok:#17633f;--wb-ok-soft:#e8f5ee;
+  --wb-warn:#7a4a00;--wb-warn-soft:#fff3d9;
+  --wb-stop:#a3271c;--wb-stop-soft:#fdecea;
+  --wb-round:var(--wb-radius,8px);--wb-space:var(--wb-gap,32px);
+}
+/* Page */
+.wb{box-sizing:border-box;margin:0;color:var(--wb-ink);background:var(--wb-surface);
+  font:14px/1.5 var(--wb-font,Inter,system-ui,sans-serif);letter-spacing:-.008em}
+.wb *,.wb *::before,.wb *::after{box-sizing:border-box}
+.wb :where(h1,h2,h3,p,dl,dd,ul){margin:0}
+.wb :where(h1,h2,h3){line-height:1.24;letter-spacing:-.028em;font-weight:660}
+.wb :where(h1){font-size:30px}
+.wb :where(h2){font-size:20px}
+.wb :where(h3){font-size:16px}
+.wb :where(a){color:var(--wb-action)}
+.wb :where(p){max-width:var(--wb-measure,82ch)}
+.wb :where([hidden]){display:none!important}
+.wb :focus-visible{outline:3px solid var(--wb-action);outline-offset:2px}
+.wb-muted{color:var(--wb-muted)}
+.wb-small{font-size:12px}
+/* Shown only outside WoodBlock. tool.js hides it inside the shell. */
+.wb-standalone{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;
+  padding:12px clamp(16px,var(--wb-sides,4vw),96px);border-bottom:1px solid var(--wb-line)}
+.wb-standalone strong{font-size:16px;letter-spacing:-.02em}
+
+/* Layouts. The shell supplies the outer padding when a tool is embedded. */
+.wb-page,.wb-workspace{padding:clamp(16px,var(--wb-vertical,3vw),80px) clamp(16px,var(--wb-sides,4vw),96px)}
+html[data-embed]:not([data-legacy-shell]) :is(.wb-page,.wb-workspace){padding:0}
+.wb-page{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--wb-space)}
+.wb-workspace{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--wb-space)}
+.wb-stack{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;align-content:start}
+.wb-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.wb-spread{justify-content:space-between}
+.wb-grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr))}
+@media(min-width:900px){
+  .wb-workspace{grid-template-columns:min(var(--wb-rail,248px),30%) minmax(0,1fr)}
+  .wb-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,34%);gap:var(--wb-space);align-items:start}
+}
+@media(max-width:899px){.wb-split{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}}
+/* A map or 3D view that fills the window. Use template "full" in woodblock.json. */
+.wb-full{position:relative;height:100dvh;overflow:hidden}
+.wb-panel{position:absolute;z-index:2;inset:12px auto auto 12px;width:min(320px,calc(100% - 24px));max-height:calc(100% - 24px);
+  overflow:auto;padding:14px;background:var(--wb-surface);border:1px solid var(--wb-line);border-radius:var(--wb-round);box-shadow:0 12px 32px #10394420}
+
+.wb-heading{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 24px}
+.wb-heading p{color:var(--wb-muted);margin-top:4px;font-size:15px}
+.wb-toolbar{display:flex;flex-wrap:wrap;align-items:end;gap:10px}
+
+/* Actions. Use one primary action on a screen. */
+.wb-button{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:40px;padding:7px 14px;
+  font:inherit;font-weight:600;color:var(--wb-ink);text-decoration:none;cursor:pointer;
+  background:var(--wb-surface);border:1px solid var(--wb-edge);border-radius:var(--wb-round)}
+.wb-button:hover{background:var(--wb-tint);border-color:var(--wb-action);color:var(--wb-action)}
+.wb-button[data-kind=primary]{background:var(--wb-action);border-color:var(--wb-action);color:white}
+.wb-button[data-kind=primary]:hover{background:color-mix(in srgb,var(--wb-action) 84%,black)}
+.wb-button[data-kind=quiet]{border-color:transparent;color:var(--wb-action)}
+.wb-button[data-kind=danger]{border-color:var(--wb-stop);color:var(--wb-stop)}
+.wb-button[data-kind=danger]:hover{background:var(--wb-stop-soft)}
+.wb-button:disabled{background:var(--wb-soft);border-color:var(--wb-line);color:var(--wb-muted);cursor:not-allowed}
+
+/* One choice from a few. Buttons use aria-pressed, links use aria-current. */
+.wb-choices{display:inline-flex;flex-wrap:wrap;gap:3px;padding:3px;background:var(--wb-soft);border:1px solid var(--wb-line);border-radius:var(--wb-round)}
+.wb-choices>*{display:inline-flex;align-items:center;min-height:34px;padding:5px 12px;font:inherit;font-weight:600;color:var(--wb-muted);
+  text-decoration:none;background:none;border:1px solid transparent;border-radius:calc(var(--wb-round) - 2px);cursor:pointer}
+.wb-choices>:hover{color:var(--wb-action)}
+.wb-choices>:is([aria-pressed=true],[aria-current]){background:var(--wb-surface);border-color:var(--wb-edge);color:var(--wb-ink)}
+
+/* Forms */
+.wb-field{display:grid;gap:5px;font-weight:600;min-width:0}
+.wb-field small{font-size:12px;font-weight:400;color:var(--wb-muted)}
+.wb-field :is(input,select,textarea){width:100%;min-height:40px;padding:8px 11px;font:inherit;font-weight:400;color:var(--wb-ink);
+  background:var(--wb-surface);border:1px solid var(--wb-edge);border-radius:var(--wb-round)}
+.wb-field textarea{min-height:96px;resize:vertical}
+.wb-field :is(input,select,textarea)[aria-invalid=true]{border-color:var(--wb-stop);box-shadow:inset 0 0 0 1px var(--wb-stop)}
+.wb-field .wb-error{color:var(--wb-stop);font-weight:600}
+.wb-check{display:flex;align-items:center;gap:9px;min-height:40px;cursor:pointer}
+.wb-check input{width:18px;height:18px;margin:0;accent-color:var(--wb-action)}
+@media(max-width:600px){.wb-field :is(input,select,textarea){font-size:16px}}
+
+/* Status always pairs a word with a shape, so it survives grayscale. */
+.wb-status{display:inline-flex;align-items:center;gap:6px;padding:2px 9px;font-size:12px;font-weight:600;white-space:nowrap;
+  color:var(--wb-muted);background:var(--wb-soft);border-radius:99px}
+.wb-status::before{content:'';width:8px;height:8px;border:2px solid currentColor;border-radius:50%}
+.wb-status[data-kind=ok]{color:var(--wb-ok);background:var(--wb-ok-soft)}
+.wb-status[data-kind=ok]::before{background:currentColor}
+.wb-status[data-kind=warn]{color:var(--wb-warn);background:var(--wb-warn-soft)}
+.wb-status[data-kind=warn]::before{border:0;width:9px;background:currentColor;border-radius:0;clip-path:polygon(50% 0,100% 100%,0 100%)}
+.wb-status[data-kind=stop]{color:var(--wb-stop);background:var(--wb-stop-soft)}
+.wb-status[data-kind=stop]::before{background:currentColor;border-radius:0}
+
+.wb-notice{padding:12px 14px;background:var(--wb-tint);border-left:4px solid var(--wb-action);border-radius:var(--wb-round)}
+.wb-notice[data-kind=warn]{background:var(--wb-warn-soft);border-color:var(--wb-warn)}
+.wb-notice[data-kind=stop]{background:var(--wb-stop-soft);border-color:var(--wb-stop)}
+.wb-empty{padding:36px 20px;text-align:center;color:var(--wb-muted);border:1px dashed var(--wb-edge);border-radius:var(--wb-round)}
+.wb-empty p{margin-inline:auto}
+
+/* Content */
+.wb-card{display:block;padding:18px;color:inherit;text-decoration:none;background:var(--wb-surface);border:1px solid var(--wb-line);border-radius:var(--wb-round)}
+a.wb-card:hover{border-color:var(--wb-action);background:var(--wb-tint)}
+.wb-figure{display:grid;gap:2px}
+.wb-figure b{font-size:26px;line-height:1.15;letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+.wb-figure span{font-size:12px;color:var(--wb-muted)}
+.wb-facts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 18px}
+.wb-facts dt{color:var(--wb-muted)}
+.wb-facts dd{overflow-wrap:anywhere}
+.wb-table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.wb-table caption{text-align:left;padding-bottom:8px;color:var(--wb-muted)}
+.wb-table th{font-size:12px;font-weight:600;color:var(--wb-muted);text-align:left;vertical-align:bottom}
+.wb-table :is(th,td){padding:11px 12px 11px 0;border-bottom:1px solid var(--wb-line)}
+.wb-table tbody th{font-size:inherit;color:inherit}
+.wb-table .wb-number{text-align:right}
+.wb-table tbody tr:hover{background:var(--wb-soft)}
+.wb-table tr[aria-selected=true]{background:var(--wb-tint)}
+.wb-link{padding:0;font:inherit;font-weight:600;text-align:left;color:var(--wb-action);background:none;border:0;cursor:pointer}
+.wb-link:hover{text-decoration:underline}
+/* On a phone each row becomes a block. Label cells with data-label. */
+@media(max-width:600px){
+  .wb-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .wb-table :is(tbody,tr,th,td){display:block}
+  .wb-table tbody tr{padding:12px 0;border-bottom:1px solid var(--wb-line)}
+  .wb-table tbody :is(th,td){display:flex;justify-content:space-between;gap:16px;padding:3px 0;border:0;text-align:left}
+  .wb-table [data-label]::before{content:attr(data-label);font-weight:400;color:var(--wb-muted)}
+}
+.wb-dialog{width:min(520px,calc(100vw - 24px));padding:22px;color:var(--wb-ink);background:var(--wb-surface);
+  border:1px solid var(--wb-line);border-radius:calc(var(--wb-round) + 4px);box-shadow:0 16px 48px #0a253640}
+.wb-dialog::backdrop{background:#0d1b2a80}
+@media print{.wb-toolbar,.wb-button{display:none}}

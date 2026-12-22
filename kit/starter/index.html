@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dock Requests · Town of Provincetown</title>
+<!-- Copy this folder into your repository. These three files stay shared. -->
+<link rel="stylesheet" href="/design-system/kit/v1/kit.css">
+<script src="/design-system/system.js"></script>
+<script src="/design-system/kit/v1/tool.js" data-tool="starter" data-views="about"></script>
+<script src="app.js" defer></script>
+</head>
+<body class="wb">
+<header class="wb-standalone" data-standalone>
+  <strong>Dock Requests</strong>
+  <nav class="wb-row"><a href="#">Requests</a><a href="#about">About</a><a href="/woodblock/">WoodBlock</a></nav>
+</header>
+
+<main class="wb-page" id="requests">
+  <div class="wb-heading">
+    <div><h1>Dock Requests</h1><p>Find a request and decide what happens next.</p></div>
+    <button class="wb-button" data-kind="primary" id="add">New request</button>
+  </div>
+  <div class="wb-toolbar">
+    <label class="wb-field">Search<input id="search" type="search" placeholder="Name or slip"></label>
+    <div class="wb-choices" id="filter" role="group" aria-label="Status">
+      <button aria-pressed="true" value="">All</button>
+      <button aria-pressed="false" value="New">New</button>
+      <button aria-pressed="false" value="Waiting">Waiting</button>
+      <button aria-pressed="false" value="Approved">Approved</button>
+    </div>
+  </div>
+  <div>
+    <table class="wb-table">
+      <caption id="count" aria-live="polite"></caption>
+      <thead><tr><th scope="col">Name</th><th scope="col">Slip</th><th scope="col">Received</th><th scope="col">Status</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <div class="wb-empty" id="empty" hidden><h3>No matching requests</h3><p>Try another name or status.</p></div>
+  </div>
+</main>
+
+<main class="wb-page" id="about" hidden>
+  <div class="wb-heading"><div><h1>About Dock Requests</h1><p>A working example to copy.</p></div></div>
+  <div class="wb-notice"><strong>Everything here is made up.</strong> Changes last until you reload the page.</div>
+  <p>The page uses the shared layouts and controls and has no styles of its own. Replace the example records in app.js with your data source.</p>
+</main>
+
+<dialog class="wb-dialog" id="editor" aria-labelledby="editor-title">
+  <form method="dialog" class="wb-stack">
+    <h2 id="editor-title"></h2>
+    <label class="wb-field">Name<input name="name" required maxlength="80"></label>
+    <label class="wb-field">Slip<input name="slip" required maxlength="8"><small>For example, C-12</small></label>
+    <label class="wb-field">Status<select name="status"><option>New</option><option>Waiting</option><option>Approved</option></select></label>
+    <div class="wb-row"><button class="wb-button" data-kind="primary" value="save">Save</button>
+    <button class="wb-button" value="cancel" formnovalidate>Cancel</button></div>
+  </form>
+</dialog>
+</body>
+</html>

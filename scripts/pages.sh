@@ -11,6 +11,9 @@ verify() {
     files+=(system.js design-system.json shared.css templates/index.html templates/editor.js templates/editor.css)
   fi
   if [[ -f "$dir/woodblock.json" ]]; then files+=(woodblock.json embed.js embed.css); fi
+  if [[ -f "$dir/kit/index.html" ]]; then
+    files+=(kit/index.html kit/page.css kit/v1/tool.js kit/v1/kit.css kit/starter/index.html kit/starter/app.js kit/starter/woodblock.json)
+  fi
   if [[ -f "$dir/explorer/index.html" ]]; then
     files+=(explorer/index.html explorer/app.js explorer/studies.js explorer/harbor.js explorer/style.css assets/inter.woff2)
   fi

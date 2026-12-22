@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tool Kit · Design System</title>
+<link rel="stylesheet" href="v1/kit.css"><link rel="stylesheet" href="page.css">
+<script src="../system.js"></script>
+<script src="v1/tool.js"></script>
+<script src="../embed.js" data-page="kit"></script>
+</head>
+<body class="wb">
+<header class="wb-standalone" data-standalone><strong>Tool Kit</strong><a href="../#home">Design System</a></header>
+<main class="wb-page">
+  <div class="wb-heading">
+    <div><h1>Tool Kit</h1><p>Build a new Town tool from shared layouts and controls.</p></div>
+    <div class="wb-row"><a class="wb-button" href="starter/" target="_blank" rel="noopener">Open the example tool ↗</a>
+    <a class="wb-button" data-kind="primary" href="https://github.com/Town-of-Provincetown/design-system/tree/production/kit/starter">Get the starter</a></div>
+  </div>
+
+  <section class="specimen"><h2>Start a tool</h2>
+    <p>Copy the starter folder, change its ID and name, then add your data. It needs no styles of its own.</p>
+    <pre>&lt;link rel="stylesheet" href="/design-system/kit/v1/kit.css"&gt;
+&lt;script src="/design-system/system.js"&gt;&lt;/script&gt;
+&lt;script src="/design-system/kit/v1/tool.js" data-tool="my-tool"&gt;&lt;/script&gt;</pre>
+  </section>
+
+  <section class="specimen"><h2>Layouts</h2><p>WoodBlock supplies the header and outer padding.</p>
+    <div class="wb-grid">
+      <div class="wb-card"><h3>Page</h3><p class="wb-muted">One column for lists, forms and reading. <code>wb-page</code></p></div>
+      <div class="wb-card"><h3>Workspace</h3><p class="wb-muted">A side rail beside the main work. <code>wb-workspace</code></p></div>
+      <div class="wb-card"><h3>Split</h3><p class="wb-muted">A list with details next to it. <code>wb-split</code></p></div>
+      <div class="wb-card"><h3>Full</h3><p class="wb-muted">A map or 3D view that fills the window. <code>wb-full</code></p></div>
+    </div>
+  </section>
+
+  <section class="specimen"><h2>Actions</h2><p>Use one primary action on a screen.</p>
+    <div class="wb-row"><button class="wb-button" data-kind="primary">Save request</button><button class="wb-button">Print</button>
+    <button class="wb-button" data-kind="quiet">Cancel</button><button class="wb-button" data-kind="danger">Remove</button><button class="wb-button" disabled>Unavailable</button></div>
+  </section>
+
+  <section class="specimen"><h2>Choices</h2><p>Switch between a few views or filters.</p>
+    <div class="wb-choices" role="group" aria-label="Example period" id="choices"><button aria-pressed="true">Today</button><button aria-pressed="false">This week</button><button aria-pressed="false">This month</button></div>
+  </section>
+
+  <section class="specimen"><h2>Forms</h2><p>Put the label above the field and explain an error next to it.</p>
+    <div class="wb-grid">
+      <label class="wb-field">Vessel name<input value="Example Boat"></label>
+      <label class="wb-field">Pier<select><option>MacMillan Pier</option><option>Fisherman’s Wharf</option></select></label>
+      <label class="wb-field">Length<input value="abc" aria-invalid="true" aria-describedby="length-error"><small class="wb-error" id="length-error">Enter the length in feet, such as 32.</small></label>
+      <label class="wb-check"><input type="checkbox" checked>Send a confirmation</label>
+    </div>
+  </section>
+
+  <section class="specimen"><h2>Status and messages</h2><p>Pair each color with a word and a shape.</p>
+    <div class="wb-stack"><div class="wb-row"><span class="wb-status">Draft</span><span class="wb-status" data-kind="ok">Approved</span><span class="wb-status" data-kind="warn">Due soon</span><span class="wb-status" data-kind="stop">Overdue</span></div>
+    <div class="wb-notice">The harbor office is closed on Monday.</div>
+    <div class="wb-notice" data-kind="warn">These readings are more than 20 minutes old.</div>
+    <div class="wb-notice" data-kind="stop">The request was not saved. Try again.</div></div>
+  </section>
+
+  <section class="specimen"><h2>Data</h2><p>On a phone, each table row becomes a labeled block.</p>
+    <div class="wb-stack"><div class="wb-grid">
+      <div class="wb-card wb-figure"><span>Open requests</span><b>14</b></div>
+      <div class="wb-card wb-figure"><span>Due this week</span><b>3</b></div>
+    </div>
+    <table class="wb-table"><thead><tr><th scope="col">Permit</th><th scope="col">Pier</th><th scope="col" class="wb-number">Fee</th><th scope="col">Status</th></tr></thead><tbody>
+      <tr><th scope="row">Example 101</th><td data-label="Pier">MacMillan</td><td data-label="Fee" class="wb-number">$120</td><td data-label="Status"><span class="wb-status" data-kind="ok">Paid</span></td></tr>
+      <tr><th scope="row">Example 102</th><td data-label="Pier">MacMillan</td><td data-label="Fee" class="wb-number">$85</td><td data-label="Status"><span class="wb-status" data-kind="warn">Due soon</span></td></tr>
+    </tbody></table>
+    <dl class="wb-facts"><dt>Source</dt><dd>Made-up examples</dd><dt>Updated</dt><dd>December 22, 2026</dd></dl>
+    <div class="wb-empty"><h3>No permits yet</h3><p>New permits will appear here.</p></div></div>
+  </section>
+</main>
+<script>
+document.querySelector('#choices').onclick = e => {
+  if (e.target.tagName !== 'BUTTON') return
+  for (const b of e.currentTarget.children) b.setAttribute('aria-pressed', b === e.target)
+}
+</script>
+</body>
+</html>

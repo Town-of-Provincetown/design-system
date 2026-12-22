@@ -27,6 +27,18 @@ These are exploratory designs. All readings, map stops, permit requirements, and
 
 Use **Saved → Workshop notes** to export a record of the discussion. Notes, picks, and the mix stay in the current browser when local storage is available. Export before closing a private window.
 
+## Tool Kit
+
+[Tool Kit](https://town-of-provincetown.github.io/design-system/kit/) holds the shared layouts and controls for new Town tools, plus a [starter](kit/starter/) to copy. A tool loads three files:
+
+```html
+<link rel="stylesheet" href="/design-system/kit/v1/kit.css">
+<script src="/design-system/system.js"></script>
+<script src="/design-system/kit/v1/tool.js" data-tool="my-tool"></script>
+```
+
+tool.js connects any tool to WoodBlock and does nothing elsewhere. Its opening comment lists the options. Published tools depend on kit/v1, so keep its class names, attributes and messages compatible. Put a breaking change in a new folder. Primary actions use the shared blue accent.
+
 ## Town identity and actions
 
 Keep the town color prominent in the identity banner. Use `--ppc-town` for the surface and `--ppc-on-town` for its text. Set both when the town changes. The explorer picks black when it meets 4.5:1 and white otherwise. Keep the background behind the text solid.
