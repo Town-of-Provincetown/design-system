@@ -197,7 +197,7 @@ function act(i, which) {
 function motionBoard() {
   return (
     intro(
-      'Color & motion',
+      'Color and Motion',
       'Three color and motion families for Provincetown’s civic apps.',
       `<div class="seg" role="group" aria-label="Color treatment">${modes.map((m, i) => `<button data-mode="${i}" aria-pressed="${mode === i}">${m}</button>`).join('')}</div>`,
     ) +
@@ -277,6 +277,7 @@ document.addEventListener('click', (e) => {
     updateControls();
     if (location.protocol !== 'file:')
       history.replaceState(null, '', '#' + families[d.open].id);
+    window.woodblock?.notify('motion/' + families[d.open].id, 'replace');
     markDetails(+d.open);
   }
   if ('cloud' in d) {

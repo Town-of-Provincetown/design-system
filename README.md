@@ -88,3 +88,7 @@ Project code and original artwork are covered by the [MIT license](LICENSE). Tow
 Read the [Town release procedure](https://github.com/Town-of-Provincetown/.github/blob/production/CI-CD-standard.md) before starting. The release job verifies each site, then requests a fast-forward from the locked `town-promotion` branch. The Town release app can advance staging and production only after the corresponding check passes. Direct updates are blocked. Keep the production hold until the prior publication and incident have been reviewed.
 
 Alpha reflects the experimental workshop and synthetic examples. Push to development. Workshop Alpha verifies the package at /development/ and /staging/ before the root. Check revision.txt at each URL and inspect the Actions result. On production failure, the publisher may restore the verified staging archive containing the prior root. Review production-hold before resuming. Only a person changes the classification.
+
+## WoodBlock integration
+
+The standalone workshop, Explorer and Screen Review keep their navigation. WoodBlock uses the same documents with `?embed=woodblock`. The shell starts at `?embed=woodblock#home`. The [manifest](woodblock.json) describes the sections, including the Explorer and Review subdirectories. The local [adapter](embed.js) handles route changes and keyboard shortcuts. It never loads a WoodBlock asset. Run `python3 tests/embedded.py` alongside the standalone suites. Keep the online and optional offline bundles independent of the shell.

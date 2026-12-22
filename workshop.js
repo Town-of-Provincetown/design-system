@@ -459,7 +459,7 @@ function exportCSS() {
 function render() {
   const route = location.hash.slice(1);
   stopPlayer();
-  const page = ['directions', 'studies', 'mix'].includes(route)
+  const page = ['home', 'directions', 'studies', 'mix'].includes(route)
     ? route
     : 'motion';
   document.querySelectorAll('nav a').forEach((a) => {
@@ -467,6 +467,7 @@ function render() {
     else a.removeAttribute('aria-current');
   });
   main.innerHTML = {
+    home: designHome,
     motion: motionBoard,
     directions: board,
     studies,
@@ -528,7 +529,7 @@ function refresh(el) {
 $('#saved').onclick = savedList;
 modal.addEventListener('close', () => {
   if (families.some((t) => location.hash === '#' + t.id) && !modal.open)
-    history.replaceState(null, '', '#motion');
+    { history.replaceState(null, '', '#motion'); window.woodblock?.notify('motion', 'replace'); }
 });
 modal.addEventListener('click', (e) => {
   if (e.target === modal) {
@@ -563,12 +564,14 @@ document.addEventListener('click', (e) => {
     return;
   }
   const d = el.dataset;
+  if ('saved' in d) return savedList();
   if ('detail' in d) return detail(+d.detail);
   if ('use' in d) {
     mix = Array(3).fill(+d.use);
     store('mix-v2', mix);
     modal.close();
-    location.hash = 'mix';
+    if (window.woodblock) window.woodblock.visit('mix');
+    else location.hash = 'mix';
     return;
   }
   if ('fav' in d) {
@@ -615,3 +618,36 @@ document.addEventListener('click', (e) => {
   refresh(el);
 });
 render();
+
+function designHome() {
+  return intro('Design System', 'Explore how Provincetown’s public tools look, move, and work.') +
+    `<div class="workshop-home">
+      <a href="#motion">
+        <svg viewBox="0 0 120 60"><circle cx="26" cy="30" r="24" fill="#203e60"/><circle cx="52" cy="30" r="24" fill="#087b78"/><circle cx="78" cy="30" r="24" fill="#e85137"/><path d="M58 30h40M78 10v40" stroke="#fff2da" stroke-width="2"/></svg>
+        <h2>Color and Motion</h2><p>Try different color palettes and see how the Town’s symbols move.</p>
+      </a>
+      <a href="#directions">
+        <svg viewBox="0 0 120 60"><path d="M2 30 48 5l46 25-46 25Z" fill="#194d4c"/><path d="M2 30h92L48 5Z" fill="#e85137"/><path d="M48 5v50L25 30Z" fill="#f8db9d"/></svg>
+        <h2>Directions</h2><p>Compare four visual styles and save your favorites.</p>
+      </a>
+      <a href="#studies">
+        <svg viewBox="0 0 120 60"><rect x="2" y="6" width="70" height="46" rx="4" fill="#203e60"/><path fill="#fae0c9" d="M8 14h58v30H8z"/><path d="M8 44 29 22l21 22" fill="#087b78"/><rect x="57" y="20" width="37" height="37" rx="4" fill="#e85137"/><circle cx="76" cy="38" r="10" fill="#fff2da"/></svg>
+        <h2>App Studies</h2><p>Try the same task in each style, from reading tides to finding a permit.</p>
+      </a>
+      <a href="#mix">
+        <svg viewBox="0 0 120 60"><path d="M2 11h95M2 30h95M2 49h95" stroke="#203e60" stroke-width="3"/><circle cx="25" cy="11" r="10" fill="#e85137"/><circle cx="76" cy="30" r="10" fill="#087b78"/><circle cx="47" cy="49" r="10" fill="#203e60"/></svg>
+        <h2>Mix &amp; Match</h2><p>Combine colors, type, and shapes to build and export a custom theme.</p>
+      </a>
+      <a href="explorer/">
+        <svg viewBox="0 0 120 60" aria-hidden="true"><path fill="#087b78" d="M2 6h22v22H2zM2 32h22v22H2zM28 32h22v22H28z"/><path fill="#e85137" d="M28 6h22v22H28z"/><path stroke="#203e60" stroke-width="9" d="m76 38 19 18"/><circle cx="63" cy="25" r="20" fill="#fff2da" stroke="#203e60" stroke-width="6"/><circle cx="63" cy="25" r="9" fill="#e85137"/></svg>
+        <h2>Explorer</h2><p>Compare current and proposed designs in interactive examples.</p>
+      </a>
+      <a href="review/">
+        <svg viewBox="0 0 120 60" aria-hidden="true"><rect x="2" y="5" width="74" height="46" rx="4" fill="#203e60"/><path fill="#fff2da" d="M8 13h62v31H8z"/><path stroke="#087b78" stroke-width="4" d="M14 21h36M14 29h24M14 37h18"/><rect x="58" y="13" width="38" height="44" rx="5" fill="#087b78"/><circle cx="77" cy="34" r="16" fill="#e85137"/><path fill="none" stroke="#fff2da" stroke-width="4" d="m68 34 6 6 12-13"/></svg>
+        <h2>Review App Screens</h2><p>Browse captured screens from Town applications.</p>
+      </a>
+    </div>
+    <div class="home-links">
+      <button type="button" data-saved><strong>Saved</strong><span>Revisit your favorite directions.</span>${icon('heart')}</button>
+    </div>`;
+}

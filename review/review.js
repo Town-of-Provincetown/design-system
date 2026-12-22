@@ -162,6 +162,7 @@ function show(s,xy=null) {
   if (!dialog.open) dialog.showModal();
   dialog.scrollTop=$('aside').scrollTop=0;
   history.replaceState(null,'','#'+s.id+'/'+size);
+  window.woodblock?.notify('review/'+s.id+'/'+size,'replace');
 }
 function localNotes() {
   $('#local').innerHTML=notes.filter(n=>n.id===current.id && n.size===size).map(noteHTML).join('');
@@ -173,7 +174,7 @@ function move(step) {
 $('#next').onclick=()=>move(1);
 $('#prev').onclick=()=>move(-1);
 $('#close').onclick=()=>dialog.close();
-dialog.onclose=()=>{history.replaceState(null,'',location.pathname+location.search);render()};
+dialog.onclose=()=>{history.replaceState(null,'',location.pathname+location.search);window.woodblock?.notify('review','replace');render()};
 $('#frame').onclick=e=>{
   const b=$('#frame').getBoundingClientRect();
   locate([Math.round((e.clientX-b.left)*100/b.width),Math.round((e.clientY-b.top)*100/b.height)]);

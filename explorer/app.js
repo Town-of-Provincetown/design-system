@@ -212,7 +212,7 @@ $('#picker').innerHTML = repos
         .join('')}</optgroup>`,
   )
   .join('');
-$('#picker').onchange = (e) => (location.hash = e.target.value);
+$('#picker').onchange = (e) => window.woodblock ? window.woodblock.visit(e.target.value) : (location.hash = e.target.value);
 $('.library input').oninput = library;
 function reset() {
   values = {};

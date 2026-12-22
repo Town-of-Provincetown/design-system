@@ -8,6 +8,7 @@ def pack(folder):
     root = folder.parent
     report = json.loads((folder/'report.json').read_text())
     html = (folder/'index.html').read_text()
+    html = html.replace('<script src="../embed.js" data-page="review"></script>', '')
     css = (root/'tokens.css').read_text() + (folder/'style.css').read_text()
     font = b64encode((root/'assets/inter.woff2').read_bytes()).decode()
     css = css.replace('../assets/inter.woff2','data:font/woff2;base64,'+font)

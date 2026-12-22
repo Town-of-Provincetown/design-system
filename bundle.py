@@ -43,6 +43,7 @@ licenses = "\n".join(
     f.stem + "\n" + f.read_text() for f in sorted(assets.glob("*.txt"))
 )
 html = (folder / "index.html").read_text()
+html = html.replace('<script src="embed.js" data-page="workshop"></script>', '')
 html = html.replace('href="explorer/"', 'href="https://town-of-provincetown.github.io/design-system/explorer/"')
 html = html.replace('href="review/"', 'href="https://town-of-provincetown.github.io/design-system/review/"')
 
@@ -78,6 +79,7 @@ html = html.replace("</body>", "<!--\n" + licenses + "\n-->\n</body>")
 # The explorer also works offline, with the same generated tokens as the site.
 explorer = folder / "explorer"
 study = (explorer / "index.html").read_text()
+study = study.replace('<script src="../embed.js" data-page="explorer"></script>', '')
 study_css = (folder / "tokens.css").read_text() + (explorer / "style.css").read_text()
 study_css = study_css.replace("../assets/inter.woff2", data(assets / "inter.woff2", "font/woff2"))
 study = study.replace('<link rel="stylesheet" href="../tokens.css">', '')
