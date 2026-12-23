@@ -39,6 +39,8 @@ Use **Saved → Workshop notes** to export a record of the discussion. Notes, pi
 
 tool.js connects any tool to WoodBlock and does nothing elsewhere. Its opening comment lists the options. Published tools depend on kit/v1, so keep its class names, attributes and messages compatible. Put a breaking change in a new folder. Primary actions use the shared blue accent.
 
+The optional [public view state protocol](kit/state/README.md) adds share links and history for tools that opt in with WoodBlock.
+
 ## Town identity and actions
 
 Keep the town color prominent in the identity banner. Use `--ppc-town` for the surface and `--ppc-on-town` for its text. Set both when the town changes. The explorer picks black when it meets 4.5:1 and white otherwise. Keep the background behind the text solid.

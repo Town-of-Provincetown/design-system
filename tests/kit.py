@@ -50,6 +50,8 @@ with sync_playwright() as pw:
           return [e.className || e.tagName, (Math.max(a,b)+.05)/(Math.min(a,b)+.05)] }).filter(x => x[1] < 4.5)
     }""")
     assert not low, low
+    from state import check_state
+    check_state(browser, origin)
     browser.close()
 server.shutdown()
 print('Tool Kit checks passed')
