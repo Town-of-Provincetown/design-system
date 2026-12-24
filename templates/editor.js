@@ -2,7 +2,7 @@
   const ds=window.designSystem
   const $=id=>document.getElementById(id)
   const types=[
-    ['Home','split','','WoodBlock introduction, updates, and tool tiles.'],
+    ['Home','split','','Tool cards size independently of the introduction and updates. On phones the directory uses two columns.'],
     ['Tool home','columns','#/design-system','A tool’s introduction and feature tiles.'],
     ['Content','measure','about.html','Reading pages with sections and supporting navigation.'],
     ['Workspace','rail','#/design-system/kit','Interactive tools with an optional sidebar.'],
@@ -87,7 +87,7 @@
       $('custom').textContent=name+' layout'
       $('layout').replaceChildren(control(key))
       $('description').textContent=description
-      if(path==='./browse/')$('layout').append(control('columns'))
+      if(key==='split' || path==='./browse/')$('layout').append(control('columns'))
       const url=path.startsWith('./') ? new URL(path,location.href) : new URL('/woodblock/'+(ds.stage==='production'?'':ds.stage+'/')+path,location.origin)
       $('visit').href=url
       // Replace the example so switching previews never adds browser history.

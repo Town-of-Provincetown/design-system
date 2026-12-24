@@ -76,6 +76,8 @@ with sync_playwright() as pw:
         p.evaluate('accent=>designSystem.save({...designSystem.defaults,accent})', accent)
         low = p.evaluate(contrast)
         assert not low, (accent,low)
+    from directory import check_directory
+    check_directory(browser, origin)
     from state import check_state
     check_state(browser, origin)
     browser.close()

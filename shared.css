@@ -1,8 +1,9 @@
 @import url("fonts.css");
+@import url("templates/home.css");
 /* The shell provides the outer page box. This stylesheet describes the
    shared visual language and how embedded tools lay out named slots. */
 :root {--page-gap:var(--wb-gap,32px);--page-radius:var(--wb-radius,8px)}
-header details summary,#query,.menu,#results,.square,.project details {border-radius:var(--page-radius)}
+header details summary,#query,.menu,#results,.project details {border-radius:var(--page-radius)}
 body {font-family:var(--wb-font,Inter,system-ui,sans-serif);--blue:var(--wb-navigation,#1d3fb8)}
 /* Inside an enrolled frame the outer box already belongs to the host. */
 html[data-embed] body:not(.wb) {
