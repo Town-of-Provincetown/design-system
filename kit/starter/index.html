@@ -3,8 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="/design-system/kit/v1/motion.css">
+<script defer src="/design-system/kit/v1/motion.js"></script>
 <title>Dock Requests · Town of Provincetown</title>
-<!-- Copy this folder into your repository. These three files stay shared. -->
+<!-- Copy this folder into your repository. These files stay shared. -->
 <link rel="stylesheet" href="/design-system/kit/v1/kit.css">
 <script src="/design-system/system.js"></script>
 <script src="/design-system/kit/v1/tool.js" data-tool="starter" data-views="about"></script>
@@ -23,7 +25,7 @@
   </div>
   <div class="wb-toolbar">
     <label class="wb-field">Search<input id="search" type="search" placeholder="Name or slip"></label>
-    <div class="wb-choices" id="filter" role="group" aria-label="Status">
+    <div class="wb-choices" id="filter" data-wb-slide role="group" aria-label="Status">
       <button aria-pressed="true" value="">All</button>
       <button aria-pressed="false" value="New">New</button>
       <button aria-pressed="false" value="Waiting">Waiting</button>
@@ -32,7 +34,7 @@
   </div>
   <div>
     <table class="wb-table">
-      <caption id="count" aria-live="polite"></caption>
+      <caption aria-live="polite"><span id="count" data-wb-reading></span></caption>
       <thead><tr><th scope="col">Name</th><th scope="col">Slip</th><th scope="col">Received</th><th scope="col">Status</th></tr></thead>
       <tbody id="rows"></tbody>
     </table>

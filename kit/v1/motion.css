@@ -1,0 +1,72 @@
+/* Attach to the value, the exclusive button group, or the native checkbox. */
+@import url("../../tokens.css");
+
+[data-wb-reading] {
+  position: relative;
+  font-variant-numeric: tabular-nums;
+  color: var(--ppc-water-action);
+}
+[data-wb-slide] > button[aria-pressed=true] {
+  position: relative;
+}
+[data-wb-slide] > button[aria-pressed=true]::after {
+  content: "";
+  position: absolute;
+  inset: auto 8% 0;
+  height: 3px;
+  border-radius: 4px;
+  background: linear-gradient(90deg,var(--ppc-land-core),var(--ppc-land-spark),var(--ppc-land-light));
+  pointer-events: none;
+}
+@media (forced-colors: none) {
+  input[type=checkbox][data-wb-check]:not(:indeterminate) {
+    appearance: none;
+    display: inline-grid;
+    place-items: center;
+    width: 18px;
+    height: 18px;
+    min-height: 0;
+    padding: 0;
+    border: 1px solid currentColor;
+    border-radius: 4px;
+    cursor: pointer;
+    color: var(--ppc-services-action,#b2174b);
+    background: white;
+  }
+  input[type=checkbox][data-wb-check]:checked:not(:indeterminate) { background: var(--ppc-services-action,#b2174b); }
+  input[data-wb-check]:checked::before {
+    content: "";
+    width: 14px;
+    height: 14px;
+    background: white;
+    clip-path: polygon(3% 51%,17% 37%,39% 60%,82% 13%,96% 27%,39% 88%);
+  }
+  input[data-wb-check]:disabled { opacity: .5; cursor: default; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-wb-reading][data-wb-before]::before {
+    content: attr(data-wb-before) / "";
+    position: absolute;
+    inset: 0 auto auto 0;
+    white-space: nowrap;
+    pointer-events: none;
+    color: var(--ppc-water-action);
+    animation: wb-out var(--ppc-water-duration) var(--ppc-ease) both;
+  }
+  [data-wb-reading][data-wb-before] { animation: wb-in var(--ppc-water-duration) var(--ppc-ease); }
+  [data-wb-slide] > button[aria-pressed=true][data-wb-from]::after {
+    animation: wb-slide var(--ppc-land-duration) var(--ppc-ease);
+  }
+  input[data-wb-check][data-wb-draw]:checked::before {
+    animation: wb-draw var(--ppc-services-duration) var(--ppc-ease);
+  }
+}
+@keyframes wb-out { to { opacity: 0 } }
+@keyframes wb-in { from { color: transparent } }
+@keyframes wb-slide {
+  from { transform: translateX(var(--wb-from)) scaleX(var(--wb-scale)) }
+}
+@keyframes wb-draw {
+  from { clip-path: polygon(3% 51%,17% 37%,17% 37%,17% 37%,3% 51%,3% 51%) }
+  40% { clip-path: polygon(3% 51%,17% 37%,39% 60%,39% 60%,39% 88%,39% 88%) }
+}

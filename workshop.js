@@ -361,6 +361,7 @@ function render() {
     mix: mixer,
   }[page]();
   if (page === 'motion') initPlayer();
+  if (page === 'home') replayHome();
   const family = families.findIndex((t) => t.id === route);
   if (family !== -1) markDetails(family);
   updateSaved();
@@ -393,7 +394,7 @@ function refresh(el) {
         { transform: 'translateX(' + delta + 'px)' },
         { transform: 'translateX(0)' },
       ],
-      { duration: 280, easing: ease },
+      { duration: families[1].ms, easing: ease },
     ).onfinish = () => indicator.remove();
   }
   const targets =
@@ -408,7 +409,7 @@ function refresh(el) {
   if (targets)
     main.querySelectorAll(targets).forEach((n) =>
       n.animate([{ opacity: 0.25 }, { opacity: 1 }], {
-        duration: 180,
+        duration: families[0].ms,
         easing: ease,
       }),
     );
@@ -481,6 +482,8 @@ document.addEventListener('click', (e) => {
         return guide();
       case 'notes':
         return exportNotes();
+      case 'replay-home':
+        return replayHome();
       case 'apply': {
         const ds = window.designSystem
         const family = families[mix[0] > themes.length ? mix[0]-themes.length-1 : study]
@@ -518,9 +521,8 @@ render();
 function designHome() {
   const offline = typeof embeddedArt !== 'undefined';
   const base = offline ? 'https://town-of-provincetown.github.io/design-system/' : '';
-  const print = themes.find(t => t.art === 'press');
   const sections = [
-    ['#motion', 'Color and Motion', 'See how color and movement distinguish water, land, and services.',
+    ['#motion', 'Color and Motion', 'Replay the marks, inspect the palettes, and try each interaction.',
       '<circle cx="26" cy="30" r="24" fill="#203e60"/><circle cx="52" cy="30" r="24" fill="#087b78"/><circle cx="78" cy="30" r="24" fill="#e85137"/><path d="M58 30h40M78 10v40" stroke="#fff2da" stroke-width="2"/>'],
     ['#directions', 'Directions', 'Compare four ways to combine a palette, typefaces, and control shapes.',
       '<path d="M2 30 48 5l46 25-46 25Z" fill="#194d4c"/><path d="M2 30h92L48 5Z" fill="#e85137"/><path d="M48 5v50L25 30Z" fill="#f8db9d"/>'],
@@ -537,7 +539,7 @@ function designHome() {
     <div class="home-intro" data-slot="heading">
       <div>
         <h1>Design System</h1>
-        <p>A design system is a set of shared rules and reusable parts for building apps. It helps residents recognize the same buttons, forms, and menus across Provincetown’s tools.</p>
+        <p>A design system gives Provincetown’s apps shared rules and reusable parts. Look for blue waves on water tools, green on maps, and rose on Town services.</p>
         <h2>How WoodBlock is organized</h2>
         <p class="home-guide">Choose a tool from the WB menu, then use the tool’s menu to open a section.</p>
         <dl class="home-path">
@@ -546,14 +548,22 @@ function designHome() {
           <div><dt>Section</dt><dd>Color and Motion</dd></div>
         </dl>
       </div>
-      <figure>
-        ${art(print)}
-        <figcaption><span>${print.name}</span><div aria-hidden="true">${print.colors.map(c => `<i style="background:${c}"></i>`).join('')}</div></figcaption>
-      </figure>
+      <section class="home-marks" aria-label="Color and Motion">
+        <div class="home-families">
+          ${families.map((t,i) => `<a href="#${t.id}" style="${colorVars(i,0)}">
+            ${mark(i,0,'home')}<strong>${t.name}</strong>
+            <span aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          </a>`).join('')}
+        </div>
+        <div class="home-play">
+          <button class="btn" type="button" data-act="replay-home">↻ Replay</button>
+          <strong>Color and Motion</strong>
+        </div>
+      </section>
     </div>
     <section aria-labelledby="how-it-works">
       <h2 id="how-it-works">How the system works</h2>
-      <p>The Design System sets the color for primary actions. The Tool Kit uses it for a Save button. Templates arrange the form and its controls on a page. When the Town changes that color, apps that use the shared button update together.</p>
+      <p>The Tool Kit turns the three studies into controls. A reading fades to its new value, a selection slides into place, and a check draws as you tick a box. Templates arrange these controls on a page. Apps that use them inherit the same colors and timing.</p>
       <div class="home-links" data-slot="features">
         ${sections.map(([href,title,description,drawing]) => `
           <a href="${href}">

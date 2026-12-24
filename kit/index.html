@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="v1/motion.css">
+<script defer src="v1/motion.js"></script>
 <title>Tool Kit · Design System</title>
 <link rel="stylesheet" href="v1/kit.css"><link rel="stylesheet" href="page.css">
 <script src="../system.js"></script>
@@ -18,11 +20,23 @@
     <a class="wb-button" data-kind="primary" href="https://github.com/Town-of-Provincetown/design-system/tree/production/kit/starter">Get the starter</a></div>
   </div>
 
+  <section class="wb-grid family-examples" aria-label="Color and motion in controls">
+    <div class="wb-card"><img src="../icons/water-luminous.svg" alt="" width="60" height="60"><h2>Water</h2><p>Crossfade a reading</p>
+      <div class="wb-row"><strong><span data-wb-reading id="level" aria-live="polite">8.42</span> ft</strong>
+        <button class="wb-button" id="update-level">Update</button></div></div>
+    <div class="wb-card"><img src="../icons/pier-luminous.svg" alt="" width="60" height="60"><h2>Land</h2><p>Slide a selection</p>
+      <div class="wb-choices" data-wb-slide role="group" aria-label="Pier stop"><button aria-pressed="true">Gate</button><button aria-pressed="false">Pier</button><button aria-pressed="false">Ferry</button></div></div>
+    <div class="wb-card"><img src="../icons/parking-luminous.svg" alt="" width="60" height="60"><h2>Services</h2><p>Draw a check</p>
+      <label class="wb-check"><input type="checkbox" data-wb-check>Send a receipt</label></div>
+  </section>
   <section class="specimen"><h2>Start a tool</h2>
     <p>Copy the starter folder, change its ID and name, then add your data. It needs no styles of its own.</p>
     <pre>&lt;link rel="stylesheet" href="/design-system/kit/v1/kit.css"&gt;
+&lt;link rel="stylesheet" href="/design-system/kit/v1/motion.css"&gt;
+&lt;script defer src="/design-system/kit/v1/motion.js"&gt;&lt;/script&gt;
 &lt;script src="/design-system/system.js"&gt;&lt;/script&gt;
 &lt;script src="/design-system/kit/v1/tool.js" data-tool="my-tool"&gt;&lt;/script&gt;</pre>
+    <p>Use <code>data-wb-reading</code> on a changing text value, <code>data-wb-slide</code> on a group of buttons with one pressed choice, and <code>data-wb-check</code> on a checkbox.</p>
   </section>
 
   <section class="specimen"><h2>Layouts</h2><p>WoodBlock supplies the header and outer padding.</p>
@@ -40,7 +54,7 @@
   </section>
 
   <section class="specimen"><h2>Choices</h2><p>Switch between a few views or filters.</p>
-    <div class="wb-choices" role="group" aria-label="Example period" id="choices"><button aria-pressed="true">Today</button><button aria-pressed="false">This week</button><button aria-pressed="false">This month</button></div>
+    <div class="wb-choices" role="group" aria-label="Example period" id="choices" data-wb-slide><button aria-pressed="true">Today</button><button aria-pressed="false">This week</button><button aria-pressed="false">This month</button></div>
   </section>
 
   <section class="specimen"><h2>Forms</h2><p>Put the label above the field and explain an error next to it.</p>
@@ -48,7 +62,7 @@
       <label class="wb-field">Vessel name<input value="Example Boat"></label>
       <label class="wb-field">Pier<select><option>MacMillan Pier</option><option>Fisherman’s Wharf</option></select></label>
       <label class="wb-field">Length<input value="abc" aria-invalid="true" aria-describedby="length-error"><small class="wb-error" id="length-error">Enter the length in feet, such as 32.</small></label>
-      <label class="wb-check"><input type="checkbox" checked>Send a confirmation</label>
+      <label class="wb-check"><input type="checkbox" data-wb-check checked>Send a confirmation</label>
     </div>
   </section>
 
@@ -73,7 +87,11 @@
   </section>
 </main>
 <script>
-document.querySelector('#choices').onclick = e => {
+document.querySelector('#update-level').onclick = () => {
+  const value = document.querySelector('#level')
+  value.textContent = value.textContent === '8.42' ? '8.47' : '8.42'
+}
+for (const group of document.querySelectorAll('[data-wb-slide]')) group.onclick = e => {
   if (e.target.tagName !== 'BUTTON') return
   for (const b of e.currentTarget.children) b.setAttribute('aria-pressed', b === e.target)
 }

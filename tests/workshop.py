@@ -54,7 +54,9 @@ with sync_playwright() as pw:
     assert len(requests) == 1, requests
     assert p.locator("h1").inner_text() == "Design System"
     assert p.locator(".home-links a").count() == 6
-    assert p.locator(".home-intro img").evaluate("img=>img.naturalWidth > 0")
+    assert p.locator(".home-families svg").count() == 3
+    click('[data-act="replay-home"]')
+    p.wait_for_function("""document.querySelector('.home-families [data-part=fold]').getAttribute('transform').includes('scale(0')""")
     click('.home-links a[href="#motion"]')
     p.wait_for_selector(".motion-stage")
     assert p.evaluate("catalogMeta") == {
