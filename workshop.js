@@ -87,7 +87,7 @@ function board() {
     intro(
       'Visual directions',
       'Four starting points for Provincetown’s civic apps.',
-      `<button class="guide" data-act="guide">${icon('book')}Charrette guide</button>`,
+      `<button class="wb-button guide" data-act="guide">${icon('book')}Charrette guide</button>`,
     ) +
     `<div class="grid">${themes
       .map(
@@ -132,7 +132,7 @@ function guide() {
  <section><h3>3. Make one combination · 5 min</h3><p>In Mix &amp; match, change one choice at a time. Decide what should stay the same across all three apps.</p></section>
  <label style="display:block">Workshop notes<textarea id="notes" rows="4" placeholder="Keep…&#10;Change…&#10;Test next…"></textarea></label>
  <p>${memory ? 'Notes and picks are stored in this browser.' : 'Download your notes before closing this page.'}</p>
- <div class="actions"><button class="btn dark" data-act="notes">${icon('download')}Export notes</button><button class="btn" data-act="close">Done</button></div></div>`,
+ <div class="actions"><button class="wb-button btn dark" data-act="notes">${icon('download')}Export notes</button><button class="wb-button btn" data-act="close">Done</button></div></div>`,
   );
   $('#notes').value = notes;
   $('#notes').oninput = (e) => {
@@ -144,7 +144,7 @@ function savedList() {
   dialog(
     'Saved directions',
     `<div class="pad stack">${saved.length ? saved.map((i) => `<div class="saveditem"><img alt="" src="assets/${themes[i].art}.svg"><button class="explore" data-detail="${i}">${themes[i].name}${icon('arrow')}</button>${fav(i)}</div>`).join('') : '<p>Use the heart on a direction to keep it here for discussion.</p>'}
- <div class="actions"><a href="#directions" class="btn">All directions</a><button class="btn dark" data-act="guide">Workshop notes</button></div></div>`,
+ <div class="actions"><a href="#directions" class="wb-button btn">All directions</a><button class="wb-button btn dark" data-act="guide">Workshop notes</button></div></div>`,
   );
 }
 function download(name, content) {
@@ -301,14 +301,14 @@ function mixer() {
     ) +
     `<div class="mixgrid"><section class="panel stack"><h2>Build a direction</h2>
  ${['Color palette', 'Typography', 'Control shape'].map((k, j) => `<label style="display:block">${k}<select data-mix="${j}">${(j === 0 ? palettes : themes).map((t, i) => `<option value="${i}" ${i === mix[j] ? 'selected' : ''}>${t.name}${j === 1 ? ' · ' + t.head : j === 2 ? ' · ' + t.radius + ' px' : ''}</option>`).join('')}</select></label>`).join('')}
- <div class="actions"><button class="btn dark" data-act="apply">Apply to draft</button><button class="btn" data-act="css">${icon('download')}Export CSS</button><button class="btn" data-act="reset">Reset</button></div></section>
+ <div class="actions"><button class="wb-button btn dark" data-act="apply">Apply to draft</button><button class="wb-button btn" data-act="css">${icon('download')}Export CSS</button><button class="wb-button btn" data-act="reset">Reset</button></div></section>
  <div class="study">${app(mix)}</div>
  <div class="panel stack"><h2>Design notes</h2>
  <div><h3 class="cap">Colors</h3>${colors(paletteFor(mix[0]))}</div>
  <div><h3 class="cap">Contrast</h3><p>${contrast()} Text / background<br>${contrast(true)} Button label / fill</p></div>
  <div><h3 class="cap">Shared rules</h3><p>Keep units beside values. Pair icons with words. Allow at least 44 px for a tap. Use a 4 px spacing scale.</p></div>
  <div><h3 class="cap">Try next</h3><p>${paletteFor(mix[0]).watch}</p></div>
- <button class="btn" data-act="guide">${icon('book')}Workshop notes</button></div></div>
+ <button class="wb-button btn" data-act="guide">${icon('book')}Workshop notes</button></div></div>
  <p class="quiet disclaimer">Apply to draft updates Templates and the Tool Kit in this browser. Auto uses the current app’s palette. The interaction follows the selected family or app.</p>`
   );
 }
@@ -556,7 +556,7 @@ function designHome() {
           </a>`).join('')}
         </div>
         <div class="home-play">
-          <button class="btn" type="button" data-act="replay-home">↻ Replay</button>
+          <button class="wb-button btn" type="button" data-act="replay-home">↻ Replay</button>
           <strong>Color and Motion</strong>
         </div>
       </section>
@@ -576,7 +576,7 @@ function designHome() {
     <section class="home-draft">
       <div><h2>Try a change</h2>
       <p>In <a href="${base}#mix">${offline ? 'the online ' : ''}Mix &amp; Match</a>, choose <strong>Apply to draft</strong>. Open Templates or the Tool Kit to see the result in this browser. Reset in Templates restores the published settings. Changes reach everyone only after review and publication.</p></div>
-      <button class="btn" type="button" data-saved>${icon('heart')} Saved directions</button>
+      <button class="wb-button btn" type="button" data-saved>${icon('heart')} Saved directions</button>
     </section>
   </div>`;
 }

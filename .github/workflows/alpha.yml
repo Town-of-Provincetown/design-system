@@ -24,6 +24,43 @@ jobs:
           python3 tests/embedded.py
           python3 tests/kit.py
           bash scripts/pages.sh test
+      - uses: actions/checkout@v4
+        with:
+          repository: Town-of-Provincetown/woodblock
+          ref: 27bff5f3a09950ad920d9e4137591a007a4bb48a
+          persist-credentials: false
+          path: fixtures/shell
+          sparse-checkout: site
+      - uses: actions/checkout@v4
+        with:
+          repository: Town-of-Provincetown/tools
+          ref: cbad7a5b86b9c3c2d8f9178e752648244852798f
+          persist-credentials: false
+          path: fixtures/tools
+          sparse-checkout: |
+            bigboard
+            harbormaster-forecast
+            lex-lean
+      - uses: actions/checkout@v4
+        with:
+          repository: Town-of-Provincetown/tools
+          ref: 5ff86b1abe83e8d920084502064bcb2ecdacc779
+          persist-credentials: false
+          path: fixtures/gauge
+          sparse-checkout: water-level
+      - name: Test candidate styles with pinned consumer pages
+        run: |
+          root=$(mktemp -d)
+          mkdir "$root/tools"
+          ln -s "$PWD" "$root/design-system"
+          ln -s "$PWD/fixtures/shell/site" "$root/woodblock"
+          ln -s "$PWD/fixtures/tools/"{bigboard,harbormaster-forecast,lex-lean} "$root/tools/"
+          ln -s "$PWD/fixtures/gauge/water-level" "$root/tools/"
+          python3 -m http.server 8792 --bind 127.0.0.1 --directory "$root" &
+          server=$!
+          trap 'kill "$server"' EXIT
+          export TOWN_URL=http://127.0.0.1:8792 CHROMIUM_EXECUTABLE="$(which google-chrome)"
+          PINNED_CONSUMERS=1 python3 tests/consumers.py
   publish:
     if: github.event_name == 'push' && github.ref == 'refs/heads/production'
     runs-on: ubuntu-latest

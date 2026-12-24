@@ -1,9 +1,10 @@
 @import url("fonts.css");
+@import url("kit/v1/controls.css");
 @import url("templates/home.css");
 /* The shell provides the outer page box. This stylesheet describes the
    shared visual language and how embedded tools lay out named slots. */
 :root {--page-gap:var(--wb-gap,32px);--page-radius:var(--wb-radius,8px)}
-header details summary,#query,.menu,#results,.project details {border-radius:var(--page-radius)}
+header details summary,#query,.project details {border-radius:var(--page-radius)}
 body {font-family:var(--wb-font,Inter,system-ui,sans-serif);--blue:var(--wb-navigation,#1d3fb8)}
 /* Inside an enrolled frame the outer box already belongs to the host. */
 html[data-embed] body:not(.wb) {
@@ -14,7 +15,7 @@ html[data-embed] main.wrap,html[data-embed] [data-slot=workspace] {
   width:100%;max-width:none;margin:0;padding:0;display:flow-root
 }
 html[data-embed] [data-slot=heading] {margin:0 0 var(--page-gap)}
-html[data-embed] :is([data-slot=features] a,.sheet,button,input,select,textarea,.quiet,[data-slot=rail] a):not([data-wb-check], #demo *, .theme *, .home-links>*) {border-radius:var(--page-radius)}
+html[data-embed] :is([data-slot=features] a,.sheet,button,input,select,textarea,.quiet,[data-slot=rail] a):not(.wb-choices > *, .wb-button, .wb-field *, [data-wb-check], #demo *, .theme *, .home-links>*) {border-radius:var(--page-radius)}
 html[data-embed] :focus-visible {outline-color:var(--wb-navigation)}
 html[data-embed] [data-slot=features] a:hover,html[data-embed] .home-links>*:hover {color:var(--wb-navigation)}
 html[data-embed] .home-links {margin-top:var(--page-gap)}

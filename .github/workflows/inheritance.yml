@@ -1,0 +1,22 @@
+name: Published design inheritance
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 11 * * 1'
+permissions:
+  contents: read
+jobs:
+  consumers:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Compare portable assets and Browse with production
+        run: python3 scripts/check_consumers.py
+      - run: python3 -m pip install playwright
+        if: always()
+      - name: Exercise deployed tools at desktop and phone widths
+        if: always()
+        run: CHROMIUM_EXECUTABLE="$(which google-chrome)" python3 tests/consumers.py

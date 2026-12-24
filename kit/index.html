@@ -29,6 +29,18 @@
     <div class="wb-card"><img src="../icons/parking-luminous.svg" alt="" width="60" height="60"><h2>Services</h2><p>Draw a check</p>
       <label class="wb-check"><input type="checkbox" data-wb-check>Send a receipt</label></div>
   </section>
+  <section class="specimen"><h2>Menus and search results</h2>
+    <p>Use <code>wb-popover</code> for the menu surface, <code>wb-key</code> for shortcuts and <code>wb-result</code> for matching links. Press Tab to check focus.</p>
+    <div class="wb-popover" aria-label="Example links" role="navigation">
+      <a href="../templates/" class="wb-result"><mark>Temp</mark>lates</a>
+      <a href="../templates/browse/" class="wb-result">Browse example</a>
+    </div>
+    <p>WoodBlock search opens with <kbd class="wb-key">⌘ K</kbd> or <kbd class="wb-key">Ctrl K</kbd>. Use <code>data-size="compact"</code> on a toolbar button when space is limited.</p>
+  </section>
+  <section class="specimen"><h2>Dark viewer controls</h2>
+    <p>Use the dark overlay palette for controls over a map or 3D scene. Tab to the link to see keyboard focus. Keep chart colors and navigation markers distinct from actions.</p>
+    <div class="wb-overlay wb-row">Harbor view <a class="wb-button" href="#choices">View time choices</a></div>
+  </section>
   <section class="specimen"><h2>Start a tool</h2>
     <p>Copy the starter folder, change its ID and name, then add your data. It needs no styles of its own.</p>
     <pre>&lt;link rel="stylesheet" href="/design-system/kit/v1/kit.css"&gt;
