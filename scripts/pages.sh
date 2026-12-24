@@ -7,6 +7,7 @@ read_live() { curl -fsS --max-time 20 "$url/$1?check=$GITHUB_RUN_ID-$RANDOM"; }
 verify() {
   local dir=$1 prefix=$2 f
   local files=(index.html workshop.js styles.css tokens.css identity.js motion.js assets/archivo.woff2)
+  if [[ -f "$dir/fonts.css" ]]; then files+=(fonts.css); fi
   if [[ -f "$dir/system.js" ]]; then
     files+=(system.js design-system.json shared.css templates/index.html templates/editor.js templates/editor.css)
   fi
@@ -14,12 +15,6 @@ verify() {
   if [[ -f "$dir/kit/state/v1.js" ]]; then files+=(kit/state/v1.js); fi
   if [[ -f "$dir/kit/index.html" ]]; then
     files+=(kit/index.html kit/page.css kit/v1/tool.js kit/v1/kit.css kit/starter/index.html kit/starter/app.js kit/starter/woodblock.json)
-  fi
-  if [[ -f "$dir/explorer/index.html" ]]; then
-    files+=(explorer/index.html explorer/app.js explorer/studies.js explorer/harbor.js explorer/style.css assets/inter.woff2)
-  fi
-  if [[ -f "$dir/review/index.html" ]]; then
-    files+=(review/index.html review/review.js review/style.css review/rules.json)
   fi
   for f in "${files[@]}"; do
     read_live "$prefix$f" | cmp - "$dir/$f" || return 1

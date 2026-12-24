@@ -1,86 +1,4 @@
-const themes = [
-  {
-    name: 'Town Press',
-    art: 'press',
-    alt: 'A two-ink print of sails below the Pilgrim Monument and an orange sun.',
-    desc: 'Warm paper, editorial type, and the texture of a local print shop.',
-    colors: ['#103E38', '#598875', '#ED562E', '#E7D8B5', '#FBF5E6'],
-    ink: 0,
-    paper: 4,
-    accent: 0,
-    dot: 2,
-    head: 'Newsreader',
-    weight: 560,
-    tracking: '-.046em',
-    radius: 4,
-    idea: 'Treat a town service like a well-edited public notice. Give the next step a strong headline and divide the details with fine rules.',
-    keep: 'Use for resident letters, applications, and public notices. Use the serif for titles and keep forms in DM Sans.',
-    watch:
-      'Reserve vermilion for illustration. Small orange text on the cream paper is difficult to read.',
-  },
-  {
-    name: 'Signal',
-    art: 'signal',
-    alt: 'A geometric Long Point Light in cobalt, yellow, and white, with a red pennant.',
-    desc: 'Bold color and simple shapes inspired by waterfront wayfinding.',
-    colors: ['#081D45', '#1646E8', '#FF572E', '#FFCF26', '#FFFFFF'],
-    ink: 0,
-    paper: 4,
-    accent: 1,
-    dot: 1,
-    head: 'Archivo',
-    weight: 815,
-    tracking: '-.055em',
-    radius: 12,
-    idea: 'Make a short instruction as easy to spot as a sign at the pier. Use a heavy headline, one blue action, and plenty of space.',
-    keep: 'Use for daily services and quick phone tasks. Keep the blue action in the same place as a person moves through a form.',
-    watch:
-      'Large fields of saturated color compete with alerts. Save yellow and orange for artwork and pair every status with words.',
-  },
-  {
-    name: 'Soundings',
-    art: 'soundings',
-    alt: 'A conceptual night chart of the hook of Cape Cod with cyan depth contours and a plotted orange route.',
-    desc: 'Fine chart lines, luminous data, and the precision of marine instruments.',
-    colors: ['#091D30', '#154160', '#66F6D4', '#FF9850', '#E8F6F9'],
-    ink: 4,
-    paper: 0,
-    accent: 2,
-    dot: 2,
-    head: 'Space Grotesk',
-    weight: 620,
-    tracking: '-.055em',
-    radius: 2,
-    idea: 'Put readings, time, and units in a stable grid. Use bright lines sparingly to guide the eye across the chart.',
-    keep: 'Use for staff tools, water levels, and maps in dim light. Keep a text version of each plotted observation close by.',
-    watch:
-      'Test the dark background in full sun. Provide a light option before using this direction on the dock.',
-  },
-  {
-    name: 'Town Tools',
-    art: 'town-tools',
-    alt: 'The Pilgrim Monument and Provincetown waterfront in blue linework from Lex.',
-    desc: 'Compact Inter type, white panels, and blue actions drawn from Lex.',
-    colors: ['#14181F', '#1D3FB8', '#DFE4EC', '#F6F7F9', '#FFFFFF'],
-    ink: 0,
-    paper: 4,
-    accent: 1,
-    dot: 1,
-    extras: {
-      bg: '#F6F7F9', surface: '#FFFFFF', 'surface-subtle': '#F1F3F7',
-      mute: '#5B6472', border: '#DFE4EC', 'border-strong': '#C6CEDB',
-      'primary-hover': '#163296', 'primary-tint': '#EEF2FC',
-    },
-    head: 'Inter',
-    body: 'Inter',
-    weight: 650,
-    tracking: '-.035em',
-    radius: 6,
-    idea: 'Lex keeps the index, search, and reading pane close together. Fine borders separate records and blue marks the next action.',
-    keep: 'Use for code libraries, bid lists, and permit reviews where staff scan many records and open one for detail.',
-    watch: 'Check long titles and wrapped rows on a phone. Keep the selected record in view when returning from a detail page.',
-  },
-];
+const {themes} = designSystem
 const icons = {
   heart:
     '<path d="M20.5 4.9a5.5 5.5 0 0 0-7.8 0l-.7.8-.8-.8a5.5 5.5 0 0 0-7.8 7.8l8.6 8.4 8.5-8.4a5.5 5.5 0 0 0 0-7.8Z"/>',
@@ -135,41 +53,10 @@ const views = families.map((t) => t.example);
 const art = (t) =>
   `<div class="art"><img src="assets/${t.art}.svg" alt="${t.alt}"></div>`;
 function paletteFor(i) {
-  if (i < themes.length) return themes[i];
-  const auto = i === themes.length;
-  const t = families[auto ? study : i - themes.length - 1];
-  return {
-    name: auto ? 'Auto · ' + t.name : t.name,
-    colors: ['#152135', t.action, t.core, t.spark, t.light, '#FFFFFF'],
-    ink: 0,
-    accent: 1,
-    dot: 2,
-    paper: 5,
-    watch: auto
-      ? 'Switch apps to see the suggested palette for each one. Choose Water, Land, or Services to keep that palette across apps.'
-      : 'Switch apps to try the same palette on a different task. Select Auto to follow each app’s suggested palette.',
-  };
+  return designSystem.paletteFor(i, study)
 }
 function tokens(p, f = p, s = p) {
-  const t = paletteFor(p),
-    h = themes[f],
-    body = '"' + (h.body || 'DM Sans') + '", sans-serif',
-    c = t.colors;
-  return {
-    ink: c[t.ink],
-    paper: c[t.paper],
-    accent: c[t.accent],
-    dot: c[t.dot],
-    'on-accent': c[t.paper],
-    head: '"' + h.head + (f === 0 ? '", serif' : '", sans-serif'),
-    weight: h.weight,
-    tracking: h.tracking,
-    radius: themes[s].radius + 'px',
-    body,
-    label: f === 2 ? '"IBM Plex Mono", monospace' : body,
-    ...t.extras,
-    ...Object.fromEntries(c.map((v, i) => ['color-' + (i + 1), v])),
-  };
+  return designSystem.tokens(p, f, s, study)
 }
 function vars(arr) {
   return Object.entries(tokens(...arr))
@@ -414,7 +301,7 @@ function mixer() {
     ) +
     `<div class="mixgrid"><section class="panel stack"><h2>Build a direction</h2>
  ${['Color palette', 'Typography', 'Control shape'].map((k, j) => `<label style="display:block">${k}<select data-mix="${j}">${(j === 0 ? palettes : themes).map((t, i) => `<option value="${i}" ${i === mix[j] ? 'selected' : ''}>${t.name}${j === 1 ? ' · ' + t.head : j === 2 ? ' · ' + t.radius + ' px' : ''}</option>`).join('')}</select></label>`).join('')}
- <div class="actions"><button class="btn dark" data-act="css">${icon('download')}Export CSS</button><button class="btn" data-act="reset">Reset</button></div></section>
+ <div class="actions"><button class="btn dark" data-act="apply">Apply to draft</button><button class="btn" data-act="css">${icon('download')}Export CSS</button><button class="btn" data-act="reset">Reset</button></div></section>
  <div class="study">${app(mix)}</div>
  <div class="panel stack"><h2>Design notes</h2>
  <div><h3 class="cap">Colors</h3>${colors(paletteFor(mix[0]))}</div>
@@ -422,7 +309,7 @@ function mixer() {
  <div><h3 class="cap">Shared rules</h3><p>Keep units beside values. Pair icons with words. Allow at least 44 px for a tap. Use a 4 px spacing scale.</p></div>
  <div><h3 class="cap">Try next</h3><p>${paletteFor(mix[0]).watch}</p></div>
  <button class="btn" data-act="guide">${icon('book')}Workshop notes</button></div></div>
- <p class="quiet disclaimer">Sample content only. Your mix stays in this browser. CSS includes color, type, shape, and spacing variables.</p>`
+ <p class="quiet disclaimer">Apply to draft updates Templates and the Tool Kit in this browser. Auto uses the current app’s palette. The interaction follows the selected family or app.</p>`
   );
 }
 function contrast(button = false) {
@@ -594,6 +481,15 @@ document.addEventListener('click', (e) => {
         return guide();
       case 'notes':
         return exportNotes();
+      case 'apply': {
+        const ds = window.designSystem
+        const family = families[mix[0] > themes.length ? mix[0]-themes.length-1 : study]
+        try {
+          ds.save({...ds.read(), ...ds.selection(...mix,study), motion:family.id})
+          notify('Draft applied to Templates and the Tool Kit')
+        } catch { notify('Could not save the draft. Check browser storage.') }
+        return
+      }
       case 'css':
         return exportCSS();
       case 'unit':
@@ -637,14 +533,6 @@ function designHome() {
       <a href="#mix">
         <svg viewBox="0 0 120 60"><path d="M2 11h95M2 30h95M2 49h95" stroke="#203e60" stroke-width="3"/><circle cx="25" cy="11" r="10" fill="#e85137"/><circle cx="76" cy="30" r="10" fill="#087b78"/><circle cx="47" cy="49" r="10" fill="#203e60"/></svg>
         <h2>Mix &amp; Match</h2><p>Combine colors, type, and shapes to build and export a custom theme.</p>
-      </a>
-      <a href="explorer/">
-        <svg viewBox="0 0 120 60" aria-hidden="true"><path fill="#087b78" d="M2 6h22v22H2zM2 32h22v22H2zM28 32h22v22H28z"/><path fill="#e85137" d="M28 6h22v22H28z"/><path stroke="#203e60" stroke-width="9" d="m76 38 19 18"/><circle cx="63" cy="25" r="20" fill="#fff2da" stroke="#203e60" stroke-width="6"/><circle cx="63" cy="25" r="9" fill="#e85137"/></svg>
-        <h2>Explorer</h2><p>Compare current and proposed designs in interactive examples.</p>
-      </a>
-      <a href="review/">
-        <svg viewBox="0 0 120 60" aria-hidden="true"><rect x="2" y="5" width="74" height="46" rx="4" fill="#203e60"/><path fill="#fff2da" d="M8 13h62v31H8z"/><path stroke="#087b78" stroke-width="4" d="M14 21h36M14 29h24M14 37h18"/><rect x="58" y="13" width="38" height="44" rx="5" fill="#087b78"/><circle cx="77" cy="34" r="16" fill="#e85137"/><path fill="none" stroke="#fff2da" stroke-width="4" d="m68 34 6 6 12-13"/></svg>
-        <h2>Review App Screens</h2><p>Browse captured screens from Town applications.</p>
       </a>
     </div>
     <div class="home-links">

@@ -36,6 +36,8 @@ def data(path, mime):
 
 
 css = (folder / "styles.css").read_text()
+css = css.replace('@import url("fonts.css");', (folder / "fonts.css").read_text())
+css = css.replace('@import url("tokens.css");', (folder / "tokens.css").read_text())
 for f in assets.glob("*.woff2"):
     css = css.replace("assets/" + f.name, data(f, "font/woff2"))
 art = {p.stem: data(p, "image/svg+xml") for p in sorted(assets.glob("*.svg"))}
@@ -45,11 +47,8 @@ licenses = "\n".join(
 html = (folder / "index.html").read_text()
 html = html.replace('<script src="kit/v1/tool.js"></script>', '')
 html = html.replace('<script src="embed.js" data-page="workshop"></script>', '')
-html = html.replace('href="explorer/"', 'href="https://town-of-provincetown.github.io/design-system/explorer/"')
-html = html.replace('href="review/"', 'href="https://town-of-provincetown.github.io/design-system/review/"')
 
 
-html = html.replace('<script src="system.js"></script>', '')
 
 
 def inline(match):
@@ -79,19 +78,3 @@ html = re.sub(r'<script src="([a-z]+.js)"></script>', inline, html)
 html = html.replace("</body>", "<!--\n" + licenses + "\n-->\n</body>")
 (folder / "dist").mkdir(exist_ok=True)
 (folder / "dist" / "Provincetown.html").write_text(html)
-
-# The explorer also works offline, with the same generated tokens as the site.
-explorer = folder / "explorer"
-study = (explorer / "index.html").read_text()
-study = study.replace('<script src="../system.js"></script>', '')
-study = study.replace('<script src="../kit/v1/tool.js"></script>', '')
-study = study.replace('<script src="../embed.js" data-page="explorer"></script>', '')
-study_css = (folder / "tokens.css").read_text() + (explorer / "style.css").read_text()
-study_css = study_css.replace("../assets/inter.woff2", data(assets / "inter.woff2", "font/woff2"))
-study = study.replace('<link rel="stylesheet" href="../tokens.css">', '')
-study = study.replace('<link rel="stylesheet" href="style.css">', '<style>' + study_css + '</style>')
-study = study.replace('href="../"', 'href="https://town-of-provincetown.github.io/design-system/"')
-study = re.sub(r'<script src="([./a-z]+\.js)"></script>',
-               lambda m: '<script>' + (explorer / m[1]).read_text() + '</script>', study)
-study += '\n<!--\n' + (assets / 'inter.txt').read_text() + '\n-->\n'
-(folder / 'dist' / 'Explorer.html').write_text(study)

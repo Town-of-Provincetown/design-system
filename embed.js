@@ -47,7 +47,7 @@
         return ['water','land','services'].includes(hash) ? 'motion/' + hash : hash;
       }
       if (page !== 'workshop') return null;
-      return ['explorer','review','templates','kit'].find(id => url.pathname === root.pathname + id + '/') || null;
+      return ['templates','kit'].find(id => url.pathname === root.pathname + id + '/') || null;
     }
   });
 })();

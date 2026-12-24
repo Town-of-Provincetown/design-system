@@ -14,6 +14,7 @@
       "id": "kit",
       "name": "Tool Kit",
       "entry": "./kit/",
+      "template": "workspace",
       "description": "Build a new Town tool from shared layouts and controls",
       "keywords": [
         "starter",
@@ -66,30 +67,6 @@
       "keywords": [
         "export",
         "css"
-      ],
-      "template": "workspace"
-    },
-    {
-      "id": "explorer",
-      "name": "Explorer",
-      "entry": "./explorer/",
-      "description": "Compare interactive examples",
-      "keywords": [
-        "contrast",
-        "grayscale"
-      ],
-      "template": "workspace"
-    },
-    {
-      "id": "review",
-      "name": "Review App Screens",
-      "entry": "./review/",
-      "description": "Open a screen review report",
-      "keywords": [
-        "scan",
-        "findings",
-        "coverage",
-        "notes"
       ],
       "template": "workspace"
     }

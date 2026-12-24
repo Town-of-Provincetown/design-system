@@ -1,2 +1,2 @@
 html[data-embed] { --canvas: white; background: white; }
-html[data-embed] header, html[data-embed] .explorer-link {display:none}
+html[data-embed] header {display:none}

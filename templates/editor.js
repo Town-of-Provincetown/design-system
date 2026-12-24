@@ -5,9 +5,17 @@
     ['Home','split','','WoodBlock introduction, updates, and tool tiles.'],
     ['Tool home','columns','#/design-system','A tool’s introduction and feature tiles.'],
     ['Content','measure','about.html','Reading pages with sections and supporting navigation.'],
-    ['Workspace','rail','#/design-system/explorer','Interactive tools with an optional sidebar.']
+    ['Workspace','rail','#/design-system/kit','Interactive tools with an optional sidebar.']
   ]
-  const names={'#1d3fb8':'Blue','#08716c':'Teal','#864020':'Rust','#633795':'Violet'}
+  const names={'#08716c':'Teal','#864020':'Rust','#633795':'Violet'}
+  for(const t of ds.palettes) names[ds.accentOf(t)] = t.name
+  for(const t of ds.families) names[t.id] = t.name+' · '+t.ms+' ms'
+  const direction = $('direction')
+  ds.themes.forEach((t,i)=>direction.add(new Option(t.name,i)))
+  direction.onchange=()=>{
+    const i=Number(direction.value)
+    commit({...ds.read(), ...ds.selection(i,i,i)})
+  }
   const history=[]
   let frame=document.querySelector('iframe')
   new ResizeObserver(()=>{frame.style.transform='scale('+ $('screen').clientWidth/1280 +')'}).observe($('screen'))
@@ -23,6 +31,8 @@
   }
   function sync(){
     const values=ds.read()
+    direction.value=ds.themes.findIndex((t,i)=>
+      Object.entries(ds.selection(i,i,i)).every(([k,v])=>values[k]===v))
     for(const el of document.querySelectorAll('[data-key]')){
       const key=el.dataset.key
       el.value=values[key]
@@ -67,7 +77,7 @@
     return label
   }
   $('spacing').append(...['sides','vertical','gap'].map(control))
-  $('visual').append(...['font','accent','radius','speed'].map(control))
+  $('visual').append(...['accent','font','radius','motion','speed'].map(control))
   for(const [name,key,path,description] of types){
     const button=document.createElement('button')
     button.textContent=name
@@ -103,7 +113,7 @@
     $('file').value=''
     try{
       if(file.size>16384)throw Error()
-      const data=JSON.parse(await file.text())
+      const data=ds.normalize(JSON.parse(await file.text()))
       if(!ds.validFile(data)||Object.keys(data).length!==2||!commit(data.values))throw Error()
     }catch{status('Choose a valid WoodBlock design JSON file.')}
   }

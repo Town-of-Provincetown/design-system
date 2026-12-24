@@ -38,7 +38,7 @@ with sync_playwright() as pw:
     # Text and control colors meet 4.5:1 and 3:1 against their backgrounds.
     p = browser.new_page()
     p.goto(origin)
-    low = p.evaluate("""() => {
+    contrast = """() => {
       const rgb = c => { const x = document.createElement('canvas').getContext('2d', {willReadFrequently:true})
         x.fillStyle = c; x.fillRect(0,0,1,1); return [...x.getImageData(0,0,1,1).data].slice(0,3) }
       const lum = c => { const [r,g,b] = rgb(c).map(v => (v/=255) <= .04045 ? v/12.92 : ((v+.055)/1.055)**2.4)
@@ -48,8 +48,12 @@ with sync_playwright() as pw:
       return [...document.querySelectorAll('main *')].filter(e => [...e.childNodes].some(n => n.nodeType === 3 && n.data.trim()))
         .map(e => { const a = lum(getComputedStyle(e).color), b = lum(back(e))
           return [e.className || e.tagName, (Math.max(a,b)+.05)/(Math.min(a,b)+.05)] }).filter(x => x[1] < 4.5)
-    }""")
-    assert not low, low
+    }"""
+    p.emulate_media(reduced_motion='reduce')
+    for accent in p.evaluate('designSystem.schema.accent[2]'):
+        p.evaluate('accent=>designSystem.save({...designSystem.defaults,accent})', accent)
+        low = p.evaluate(contrast)
+        assert not low, (accent,low)
     from state import check_state
     check_state(browser, origin)
     browser.close()

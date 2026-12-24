@@ -1,5 +1,6 @@
 {
   "version": 1,
+  "direction": "town-tools",
   "values": {
     "sides": 4,
     "vertical": 3,
@@ -10,7 +11,6 @@
     "columns": 3,
     "measure": 82,
     "rail": 248,
-    "font": "Inter",
-    "accent": "#1d3fb8"
+    "motion": "water"
   }
 }
