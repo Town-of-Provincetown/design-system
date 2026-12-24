@@ -125,3 +125,13 @@ Call `page.collapseRail()` after a mobile filter selection. The active tab is
 the page heading unless you pass `{ownHeading:true}` as the third argument
 to `show` for a detail page that provides its own heading. Call
 `page.destroy()` when unmounting. The template respects reduced motion.
+
+### Home and the tool directory
+
+Change the split, spacing, radius and column defaults in `design-system.json`. The Home editor also uses the feature column setting shared by Tool home and Browse. Phone directories keep two columns.
+
+- [Home](templates/home.css) positions the tools slot alongside the introduction and updates. Its rows size independently of that text.
+- [Directory](kit/v1/directory.css) defines the current page title, card dimensions, family colors and motion. Use `wb-page-title` and `wb-tool-grid` with direct child links as in the [Tool Kit example](kit/index.html). Each link declares a water, land, services or all family. Keep focus outlines visible and omit decorative underlines.
+- WoodBlock loads [shared.css](shared.css). Standalone tools load [kit.css](kit/v1/kit.css). Both use the same directory stylesheet. Publish the Design System before a shell change that requires new classes.
+
+Run `python3 tests/kit.py` to compare both entry points and exercise the Home layout with a growing updates column.

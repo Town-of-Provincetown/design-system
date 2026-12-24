@@ -564,6 +564,7 @@ function designHome() {
     <section aria-labelledby="how-it-works">
       <h2 id="how-it-works">How the system works</h2>
       <p>The Tool Kit turns the three studies into controls. A reading fades to its new value, a selection slides into place, and a check draws as you tick a box. Templates arrange these controls on a page. Apps that use them inherit the same colors and timing.</p>
+      <p>On the Home template, tool cards keep their own height as updates grow. Family colors appear in the title and tint of each card. Cards, page titles and selected buttons have no gradient underline.</p>
       <div class="home-links" data-slot="features">
         ${sections.map(([href,title,description,drawing]) => `
           <a href="${href}">

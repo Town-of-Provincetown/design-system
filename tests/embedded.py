@@ -58,6 +58,7 @@ with sync_playwright() as pw:
     assert example.locator("article").count() == 0
     example.close()
     p.locator("#types button").first.click()
+    assert p.locator("#layout [data-key=columns]").count() == 1
     sides = p.locator('[data-key=sides]')
     start = sides.input_value()
     sides.press('ArrowRight' if start != '7' else 'ArrowLeft')

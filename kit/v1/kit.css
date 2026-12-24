@@ -3,6 +3,7 @@
    time. Spacing, type and accent come from /design-system/system.js. The
    values after each comma apply if that file is unavailable. */
 @import url("../../fonts.css");
+@import url("directory.css");
 :root{
   --wb-ink:#14181f;--wb-muted:#5b6472;--wb-line:#dfe4ec;--wb-edge:#838d9c;
   --wb-surface:#fff;--wb-soft:#f5f7fb;
