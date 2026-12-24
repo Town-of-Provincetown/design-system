@@ -52,6 +52,11 @@ with sync_playwright() as pw:
 
     check()
     assert len(requests) == 1, requests
+    assert p.locator("h1").inner_text() == "Design System"
+    assert p.locator(".home-links a").count() == 6
+    assert p.locator(".home-intro img").evaluate("img=>img.naturalWidth > 0")
+    click('.home-links a[href="#motion"]')
+    p.wait_for_selector(".motion-stage")
     assert p.evaluate("catalogMeta") == {
         "release_version": "v1.0.0",
         "canonical_edition": "2026-12-14.1",
@@ -262,6 +267,9 @@ with sync_playwright() as pw:
     assert p.locator('[data-mix="0"] option:checked').inner_text() == "Auto · Water"
     for w in [320, 390, 600, 768, 970, 1024, 1366, 1920]:
         p.set_viewport_size({"width": w, "height": 800})
+        click('.brand')
+        p.wait_for_selector(".workshop-home")
+        check()
         for page in ["motion", "directions", "studies", "mix"]:
             click('nav [href="#' + page + '"]')
             p.wait_for_selector('nav [href="#' + page + '"][aria-current]')

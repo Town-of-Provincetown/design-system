@@ -14,6 +14,7 @@ These are exploratory designs. All readings, map stops, permit requirements, and
 
 | View | What to try |
 | --- | --- |
+| Home | Follow the path from the WoodBlock directory to a tool and section. See how a shared design choice reaches an app and open any of the six sections. |
 | Color & motion | Replay the icon sequence, scrub the timeline, and compare Luminous, Flat, and One ink. Select an icon to inspect its palette or save an SVG. |
 | Directions | Compare Town Press, Signal, Soundings, and Town Tools. Save a direction with the heart. |
 | App studies | Try the same task in four designs side by side. Switch units, choose a pier stop, or inspect the example permit requirements. |

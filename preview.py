@@ -14,7 +14,7 @@ Thread(target=server.serve_forever, daemon=True).start()
 with sync_playwright() as pw:
     b = pw.chromium.launch(executable_path=shutil.which("chromium"))
     p = b.new_page(viewport={"width": 1280, "height": 720})
-    p.goto(f"http://127.0.0.1:{server.server_port}/dist/Provincetown.html")
+    p.goto(f"http://127.0.0.1:{server.server_port}/dist/Provincetown.html#motion")
     p.evaluate("document.fonts.ready")
     p.add_style_tag(
         content="""

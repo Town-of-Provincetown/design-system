@@ -344,12 +344,12 @@ function exportCSS() {
   download('provincetown-tokens.css', css);
 }
 function render() {
-  const route = location.hash.slice(1);
+  const route = location.hash.slice(1) || 'home';
   stopPlayer();
   const page = ['home', 'directions', 'studies', 'mix'].includes(route)
     ? route
     : 'motion';
-  document.querySelectorAll('nav a').forEach((a) => {
+  document.querySelectorAll('header a').forEach((a) => {
     if (a.hash === '#' + page) a.setAttribute('aria-current', 'page');
     else a.removeAttribute('aria-current');
   });
@@ -516,28 +516,56 @@ document.addEventListener('click', (e) => {
 render();
 
 function designHome() {
-  return intro('Design System', 'Explore how Provincetown’s public tools look, move, and work.') +
-    `<div class="workshop-home" data-slot="features">
-      <a href="#motion">
-        <svg viewBox="0 0 120 60"><circle cx="26" cy="30" r="24" fill="#203e60"/><circle cx="52" cy="30" r="24" fill="#087b78"/><circle cx="78" cy="30" r="24" fill="#e85137"/><path d="M58 30h40M78 10v40" stroke="#fff2da" stroke-width="2"/></svg>
-        <h2>Color and Motion</h2><p>Try different color palettes and see how the Town’s symbols move.</p>
-      </a>
-      <a href="#directions">
-        <svg viewBox="0 0 120 60"><path d="M2 30 48 5l46 25-46 25Z" fill="#194d4c"/><path d="M2 30h92L48 5Z" fill="#e85137"/><path d="M48 5v50L25 30Z" fill="#f8db9d"/></svg>
-        <h2>Directions</h2><p>Compare four visual styles and save your favorites.</p>
-      </a>
-      <a href="#studies">
-        <svg viewBox="0 0 120 60"><rect x="2" y="6" width="70" height="46" rx="4" fill="#203e60"/><path fill="#fae0c9" d="M8 14h58v30H8z"/><path d="M8 44 29 22l21 22" fill="#087b78"/><rect x="57" y="20" width="37" height="37" rx="4" fill="#e85137"/><circle cx="76" cy="38" r="10" fill="#fff2da"/></svg>
-        <h2>App Studies</h2><p>Try the same task in each style, from reading tides to finding a permit.</p>
-      </a>
-      <a href="#mix">
-        <svg viewBox="0 0 120 60"><path d="M2 11h95M2 30h95M2 49h95" stroke="#203e60" stroke-width="3"/><circle cx="25" cy="11" r="10" fill="#e85137"/><circle cx="76" cy="30" r="10" fill="#087b78"/><circle cx="47" cy="49" r="10" fill="#203e60"/></svg>
-        <h2>Mix &amp; Match</h2><p>Combine colors, type, and shapes to build and export a custom theme.</p>
-      </a>
+  const offline = typeof embeddedArt !== 'undefined';
+  const base = offline ? 'https://town-of-provincetown.github.io/design-system/' : '';
+  const print = themes.find(t => t.art === 'press');
+  const sections = [
+    ['#motion', 'Color and Motion', 'See how color and movement distinguish water, land, and services.',
+      '<circle cx="26" cy="30" r="24" fill="#203e60"/><circle cx="52" cy="30" r="24" fill="#087b78"/><circle cx="78" cy="30" r="24" fill="#e85137"/><path d="M58 30h40M78 10v40" stroke="#fff2da" stroke-width="2"/>'],
+    ['#directions', 'Directions', 'Compare four ways to combine a palette, typefaces, and control shapes.',
+      '<path d="M2 30 48 5l46 25-46 25Z" fill="#194d4c"/><path d="M2 30h92L48 5Z" fill="#e85137"/><path d="M48 5v50L25 30Z" fill="#f8db9d"/>'],
+    ['#mix', 'Mix &amp; Match', 'Choose the colors, type, and shapes you want to try together.',
+      '<path d="M2 11h95M2 30h95M2 49h95" stroke="#203e60" stroke-width="3"/><circle cx="25" cy="11" r="10" fill="#e85137"/><circle cx="76" cy="30" r="10" fill="#087b78"/><circle cx="47" cy="49" r="10" fill="#203e60"/>'],
+    [base + 'kit/', 'Tool Kit', 'Build with reusable parts such as buttons, form fields, and tables.',
+      '<rect x="2" y="5" width="48" height="22" rx="11" fill="#087b78"/><circle cx="38" cy="16" r="8" fill="#fff2da"/><rect x="58" y="5" width="36" height="50" rx="4" fill="#203e60"/><rect x="2" y="34" width="48" height="21" rx="4" fill="#e85137"/><path d="M66 17h20m-20 9h14m-14 9h18" stroke="#fff2da" stroke-width="3"/>'],
+    [base + 'templates/', 'Templates', 'Arrange those parts on a page. Preview spacing, columns, and sidebars in WoodBlock.',
+      '<rect x="2" y="4" width="94" height="52" rx="4" fill="#203e60"/><path fill="#fff2da" d="M7 16h84v35H7z"/><path fill="#087b78" d="M11 20h22v27H11z"/><path fill="#e85137" d="M38 20h49v11H38z"/><path stroke="#203e60" stroke-width="3" d="M38 37h46m-46 7h32"/>'],
+    ['#studies', 'App Studies', 'Try the same task in different designs, from reading a tide level to checking permit requirements.',
+      '<rect x="2" y="6" width="70" height="46" rx="4" fill="#203e60"/><path fill="#fae0c9" d="M8 14h58v30H8z"/><path d="M8 44 29 22l21 22" fill="#087b78"/><rect x="57" y="20" width="37" height="37" rx="4" fill="#e85137"/><circle cx="76" cy="38" r="10" fill="#fff2da"/>'],
+  ];
+  return `<div class="workshop-home">
+    <div class="home-intro" data-slot="heading">
+      <div>
+        <h1>Design System</h1>
+        <p>A design system is a set of shared rules and reusable parts for building apps. It helps residents recognize the same buttons, forms, and menus across Provincetown’s tools.</p>
+        <h2>How WoodBlock is organized</h2>
+        <p class="home-guide">Choose a tool from the WB menu, then use the tool’s menu to open a section.</p>
+        <dl class="home-path">
+          <div><dt>Directory</dt><dd>WoodBlock</dd></div>
+          <div><dt>Tool</dt><dd>Design System</dd></div>
+          <div><dt>Section</dt><dd>Color and Motion</dd></div>
+        </dl>
+      </div>
+      <figure>
+        ${art(print)}
+        <figcaption><span>${print.name}</span><div aria-hidden="true">${print.colors.map(c => `<i style="background:${c}"></i>`).join('')}</div></figcaption>
+      </figure>
     </div>
-    <div class="home-links">
-      <a href="kit/"><strong>Tool Kit</strong><span>Build a new Town tool from shared layouts and controls.</span><span aria-hidden="true">→</span></a>
-      <a href="templates/"><strong>Templates</strong><span>Edit page layouts, typography, color, and motion across WoodBlock.</span><span aria-hidden="true">→</span></a>
-      <button type="button" data-saved><strong>Saved</strong><span>Revisit your favorite directions.</span>${icon('heart')}</button>
-    </div>`;
+    <section aria-labelledby="how-it-works">
+      <h2 id="how-it-works">How the system works</h2>
+      <p>The Design System sets the color for primary actions. The Tool Kit uses it for a Save button. Templates arrange the form and its controls on a page. When the Town changes that color, apps that use the shared button update together.</p>
+      <div class="home-links" data-slot="features">
+        ${sections.map(([href,title,description,drawing]) => `
+          <a href="${href}">
+            <svg aria-hidden="true" viewBox="0 0 120 60">${drawing}</svg>
+            <h3>${title}</h3><p>${description}</p>
+          </a>`).join('')}
+      </div>
+    </section>
+    <section class="home-draft">
+      <div><h2>Try a change</h2>
+      <p>In <a href="${base}#mix">${offline ? 'the online ' : ''}Mix &amp; Match</a>, choose <strong>Apply to draft</strong>. Open Templates or the Tool Kit to see the result in this browser. Reset in Templates restores the published settings. Changes reach everyone only after review and publication.</p></div>
+      <button class="btn" type="button" data-saved>${icon('heart')} Saved directions</button>
+    </section>
+  </div>`;
 }
