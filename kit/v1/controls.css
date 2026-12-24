@@ -138,3 +138,27 @@
 }
 .wb-table td {overflow-wrap:anywhere}
 .wb-table [data-label]::before {flex-shrink:0}
+
+/* Lightweight directory for standalone launch pages. */
+  .wb-launcher {
+    font: 16px/1.5 var(--wb-font, system-ui), sans-serif;
+    max-width: 560px;
+    margin: 40px auto;
+    padding: 0 16px;
+  }
+  @media(prefers-color-scheme:light){
+    .wb-launcher {color:var(--wb-ink,CanvasText)}
+    .wb-launcher a {color:var(--wb-action,LinkText)}
+  }
+  .wb-launcher h1 { margin-bottom: 0.5rem; }
+  .wb-launcher h2 { font-size: 1rem; margin: 1.5rem 0 0.5rem; }
+  .wb-launcher ul { padding-left: 1.25rem; }
+  .wb-launcher li { margin: 0.35rem 0; }
+  .wb-launcher .meta {
+    margin-top: 2rem;
+    font-size: 0.85rem;
+    opacity: 0.75;
+  }
+  @media (max-width: 520px) {
+    .wb-launcher { margin: 20px auto; }
+  }

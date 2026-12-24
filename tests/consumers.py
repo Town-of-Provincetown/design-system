@@ -55,7 +55,8 @@ def water_fixture(route):
 
 def check_standalone(context):
     page = context.new_page()
-    for path,selector in [('tools/lex-lean/', 'td[data-label]'),
+    for path,selector in [('tools/', '.wb-launcher #launch-links a'),
+                          ('tools/lex-lean/', 'td[data-label]'),
                           ('tools/bid-manager/', 'button'),
                           ('tools/bigboard/', '#refresh'),
                           ('tools/harbormaster-forecast/', '#share-view'),
