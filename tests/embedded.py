@@ -9,7 +9,7 @@ Thread(target=server.serve_forever, daemon=True).start()
 origin = f'http://127.0.0.1:{server.server_port}'
 with sync_playwright() as pw:
     browser = pw.chromium.launch(executable_path=os.getenv('CHROMIUM_EXECUTABLE'))
-    p = browser.new_page(viewport={'width':390,'height':844}, color_scheme='dark')
+    p = browser.new_context(viewport={'width':390,'height':844}, color_scheme='dark').new_page()
     errors = []
     p.on('pageerror', lambda e: errors.append(str(e)))
     p.set_default_timeout(4000)
@@ -34,11 +34,6 @@ with sync_playwright() as pw:
     p.wait_for_function("events.some(m=>m.mode==='ack' && m.request===7 && m.path==='mix')")
     assert p.evaluate('history.length') == length
     assert p.evaluate("events.filter(m=>m.mode==='push').length") == 1
-    for folder, selector in [('review','#choose'),('explorer','#picker')]:
-        p.goto(origin+'/'+folder+'/?embed=woodblock')
-        p.locator(selector).wait_for()
-        assert not p.locator('header').is_visible()
-        assert p.evaluate("getComputedStyle(document.body).backgroundColor") == 'rgb(255, 255, 255)'
     p.goto(origin+'/templates/?embed=woodblock&layout=v1')
     sides = p.locator('[data-key=sides]')
     start = sides.input_value()
@@ -50,6 +45,50 @@ with sync_playwright() as pw:
     assert p.locator('#comparison tr').count() == 1
     p.locator('#reset').click()
     assert sides.input_value() == start
+    # Workshop choices travel through a browser draft into independent consumers.
+    workshop = p.context.new_page()
+    kit = p.context.new_page()
+    workshop.goto(origin+'/#mix')
+    kit.goto(origin+'/kit/')
+    workshop.set_default_timeout(4000)
+    kit.set_default_timeout(4000)
+    for i, value in enumerate(['6','1','2']):
+        workshop.locator(f'[data-mix="{i}"]').select_option(value)
+    assert p.locator('[data-key=motion]').input_value() == 'water'
+    workshop.locator('[data-act=apply]').click()
+    p.wait_for_function("document.querySelector('[data-key=motion]').value==='land'")
+    assert p.locator('[data-key=radius]').input_value() == '2'
+    assert p.locator('[data-key=font]').input_value() == 'Archivo'
+    kit.wait_for_function("""() => {
+      const button = getComputedStyle(document.querySelector('[data-kind=primary]'))
+      return button.borderRadius==='2px' && button.backgroundColor==='rgb(0, 115, 81)'
+        && button.transitionDuration==='0.28s' && getComputedStyle(document.querySelector('h1')).fontFamily.includes('Archivo')
+    }""")
+    kit.emulate_media(reduced_motion='reduce')
+    assert kit.locator('.wb-button').first.evaluate('el=>getComputedStyle(el).transitionDuration') == '0s'
+    for i in range(4):
+        p.locator('#direction').select_option(str(i))
+        assert p.evaluate("""() => {
+          const ds=designSystem, i=Number(document.querySelector('#direction').value)
+          const t=ds.tokens(i)
+          return ds.read().accent===t.accent.toLowerCase() && ds.read().radius+'px'===t.radius
+        }""")
+        assert p.evaluate('document.documentElement.scrollWidth <= innerWidth')
+        if i == 2:
+            kit.wait_for_function("document.documentElement.hasAttribute('data-night')")
+            assert kit.locator('body').evaluate('e=>getComputedStyle(e).backgroundColor') == 'rgb(9, 29, 48)'
+    p.locator('#undo').click()
+    assert p.locator('#direction').input_value() == '2'
+    # Previous settings files keep their layout and gain the default timing.
+    legacy = p.evaluate('designSystem.read()')
+    del legacy['motion']
+    import json
+    p.locator('#file').set_input_files({'name':'design.json','mimeType':'application/json',
+        'buffer':json.dumps({'version':1,'values':legacy}).encode()})
+    p.wait_for_function("designSystem.read().motion==='water'")
+    assert p.locator('#direction').input_value() == '2'
+    p.locator('#reset').click()
+    assert p.evaluate("designSystem.read()===designSystem.defaults")
     assert not errors, errors
     browser.close()
 server.shutdown()

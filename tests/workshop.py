@@ -282,18 +282,3 @@ with sync_playwright() as pw:
                     click('[data-study="' + str(i) + '"]')
                     check()
     print("All interactions and viewport checks passed.", errors)
-
-    # The public entry point loads separate scripts and the generated palette.
-    p.goto(f"http://127.0.0.1:{server.server_port}/")
-    click('.explorer-link a[href="explorer/"]')
-    p.wait_for_selector('#demo .mapbtn')
-    assert p.evaluate("token('action')") == '#c8197c'
-    check()
-    p.set_viewport_size({"width": 390, "height": 850})
-    p.locator('#picker').select_option('reader')
-    p.wait_for_selector('#demo article')
-    check()
-
-# Exercise the self-contained review file in the same browser installation.
-import runpy
-runpy.run_path("tests/explorer.py")

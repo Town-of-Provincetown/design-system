@@ -1,33 +1,5 @@
-@font-face {
-  font-family: Inter;
-  src: url(assets/inter.woff2);
-  font-weight: 100 900;
-}
-@font-face {
-  font-family: DM Sans;
-  src: url(assets/dm-sans.woff2);
-  font-weight: 100 900;
-}
-@font-face {
-  font-family: Newsreader;
-  src: url(assets/newsreader.woff2);
-  font-weight: 200 800;
-}
-@font-face {
-  font-family: Archivo;
-  src: url(assets/archivo.woff2);
-  font-weight: 100 900;
-}
-@font-face {
-  font-family: Space Grotesk;
-  src: url(assets/space-grotesk.woff2);
-  font-weight: 300 700;
-}
-@font-face {
-  font-family: IBM Plex Mono;
-  src: url(assets/mono.woff2);
-  font-weight: 500;
-}
+@import url("fonts.css");
+@import url("tokens.css");
 :root {
   --fg: #202220;
   --muted: #636561;
@@ -1200,7 +1172,7 @@ td:last-child {
 .glyph {
   display: block;
   width: clamp(146px, 16vw, 255px);
-  transition: transform 0.28s cubic-bezier(0.2, 0.72, 0.16, 1);
+  transition: transform var(--wb-interaction) var(--wb-ease);
 }
 .lockup:hover .glyph {
   transform: translateY(-4px);
@@ -1430,7 +1402,7 @@ td:last-child {
   background: white;
   box-shadow: 0 2px 4px #12171519;
   border-radius: 10px;
-  transition: transform 280ms cubic-bezier(0.2, 0.72, 0.16, 1);
+  transition: transform var(--ppc-land-duration) var(--ppc-ease);
 }
 .confirm {
   font-weight: 620;
@@ -1460,7 +1432,7 @@ td:last-child {
 }
 .confirm[aria-pressed='true'] svg {
   stroke-dashoffset: 0;
-  transition: stroke-dashoffset 360ms cubic-bezier(0.2, 0.72, 0.16, 1);
+  transition: stroke-dashoffset var(--ppc-services-duration) var(--ppc-ease);
 }
 .footnote {
   margin-top: 19px;
@@ -1691,8 +1663,6 @@ td:last-child {
   cursor: default;
 }
 
-.explorer-link { padding-block: 12px; font-size: 14px; }
-.explorer-link a { color: #1647cb; font-weight: 650; text-underline-offset: 4px; }
 
 .workshop-home{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 .workshop-home a,.home-links>*{text-decoration:none;color:inherit;text-align:left}

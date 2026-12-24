@@ -1,20 +1,21 @@
+@import url("fonts.css");
 /* The shell provides the outer page box. This stylesheet describes the
    shared visual language and how embedded tools lay out named slots. */
 :root {--page-gap:var(--wb-gap,32px);--page-radius:var(--wb-radius,8px)}
 header details summary,#query,.menu,#results,.square,.project details {border-radius:var(--page-radius)}
-body {font-family:var(--wb-font,Inter,system-ui,sans-serif);--blue:var(--wb-accent,#1d3fb8)}
+body {font-family:var(--wb-font,Inter,system-ui,sans-serif);--blue:var(--wb-navigation,#1d3fb8)}
 /* Inside an enrolled frame the outer box already belongs to the host. */
-html[data-embed] body {
+html[data-embed] body:not(.wb) {
   padding:0;margin:0;background:white;--sans:var(--wb-font,Inter,system-ui,sans-serif);
-  --sea:var(--wb-accent);--ppc-focus:var(--wb-accent);--ppc-action:var(--wb-accent);
+  --sea:var(--wb-navigation);--ppc-focus:var(--wb-navigation);--ppc-action:var(--wb-navigation);
 }
 html[data-embed] main.wrap,html[data-embed] [data-slot=workspace] {
   width:100%;max-width:none;margin:0;padding:0;display:flow-root
 }
 html[data-embed] [data-slot=heading] {margin:0 0 var(--page-gap)}
 html[data-embed] :is([data-slot=features] a,.sheet,button,input,select,textarea,.quiet,[data-slot=rail] a):not(#demo *, .theme *, .home-links>*) {border-radius:var(--page-radius)}
-html[data-embed] :focus-visible {outline-color:var(--wb-accent)}
-html[data-embed] [data-slot=features] a:hover,html[data-embed] .home-links>*:hover {color:var(--wb-accent)}
+html[data-embed] :focus-visible {outline-color:var(--wb-navigation)}
+html[data-embed] [data-slot=features] a:hover,html[data-embed] .home-links>*:hover {color:var(--wb-navigation)}
 html[data-embed] .home-links {margin-top:var(--page-gap)}
 html[data-embed] [data-slot=features] {display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(8px,calc(var(--page-gap) / 2),24px)}
 @media(min-width:651px) and (max-width:990px){
@@ -32,3 +33,9 @@ html[data-embed] [data-slot=workspace] main {width:100%;max-width:none;margin:0;
 html[data-embed] [data-slot=heading] p {max-width:var(--wb-measure,82ch)}
 /* Earlier shells leave the inset to the tool during a staged rollout. */
 html[data-embed][data-legacy-shell] body {padding:clamp(16px,3vw,80px) clamp(16px,4vw,96px)}
+
+body:not(.wb) :is(main[data-template],.workshop-home) :is(h1,h2,h3) {
+  font-family:var(--wb-head,inherit);
+  font-weight:var(--wb-weight,inherit);
+  letter-spacing:var(--wb-tracking,inherit);
+}

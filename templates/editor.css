@@ -1,6 +1,6 @@
-@font-face{font-family:Inter;src:url(../assets/inter.woff2);font-weight:100 900}
+@import url("../fonts.css");
 *{box-sizing:border-box}
-body{margin:0;padding:4vw;font:15px/1.45 var(--wb-font,Inter,sans-serif);color:#14181f;--line:#dfe4ec;--accent:var(--wb-accent,#1d3fb8)}
+body{margin:0;padding:4vw;font:15px/1.45 var(--wb-font,Inter,sans-serif);color:#14181f;--line:#dfe4ec;--accent:var(--wb-navigation,#1d3fb8)}
 header{margin-bottom:20px}
 h1,h2,p{margin:0}
 h1{font-weight:690;font-size:clamp(36px,4vw,64px);line-height:1.08;letter-spacing:-.055em}
@@ -45,3 +45,7 @@ iframe{position:absolute;inset:0;width:1280px;height:880px;transform-origin:0 0;
 #changes :is(td,th){padding:7px 4px;border-top:1px solid var(--line)}
 #changes th{font-size:13px;color:#566274}
 @media(max-width:460px){#changes summary span{display:none}}
+h1,h2{font-family:var(--wb-head);font-weight:var(--wb-weight);letter-spacing:var(--wb-tracking)}
+.controls select{max-width:100%;min-width:0}
+#visual label,.controls label:has(#direction){grid-template-columns:auto minmax(0,1fr)}
+.controls :is(output,select){justify-self:end}

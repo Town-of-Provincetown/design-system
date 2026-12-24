@@ -1,49 +1,7 @@
-// Color roles are hand-picked. Only "action" carries small text on white.
-const families = [
-  {
-    id: 'water',
-    name: 'Water',
-    icon: 'water',
-    example: 'Water level',
-    motion: 'change',
-    ms: 180,
-    action: '#1647CB',
-    core: '#1955FF',
-    light: '#50ECFF',
-    spark: '#7664FF',
-    note: 'One swell travels across the surface. Its movement fades with depth, from cyan to cobalt.',
-  },
-  {
-    id: 'land',
-    name: 'Land',
-    icon: 'pier',
-    example: 'Pier map',
-    motion: 'slide',
-    ms: 280,
-    action: '#007351',
-    core: '#00AB78',
-    light: '#C8F952',
-    spark: '#00DBCD',
-    note: 'Two folds open around the pier. The pin lands where sea green meets chartreuse.',
-  },
-  {
-    id: 'services',
-    name: 'Services',
-    icon: 'parking',
-    example: 'Parking permit',
-    motion: 'check',
-    ms: 360,
-    action: '#B2174B',
-    core: '#F02665',
-    light: '#FFBC39',
-    spark: '#FF6346',
-    note: 'Two tickets turn apart. A white P appears across the overlap of rose and tangerine.',
-  },
-];
+const {families, duration, ease} = typeof module === 'undefined'
+  ? window.designSystem
+  : require('./foundations.js')
 const modes = ['Luminous', 'Flat', 'One ink'];
-const duration = 1200;
-
-const ease = 'cubic-bezier(.2,.72,.16,1)';
 function colorVars(i, m) {
   const c = families[i],
     mono = m === 2;

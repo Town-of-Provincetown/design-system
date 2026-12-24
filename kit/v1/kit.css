@@ -2,12 +2,12 @@
    Every class starts with wb- so an existing tool can adopt one piece at a
    time. Spacing, type and accent come from /design-system/system.js. The
    values after each comma apply if that file is unavailable. */
-@font-face{font-family:Inter;src:url(../../assets/inter.woff2);font-weight:100 900;font-display:swap}
+@import url("../../fonts.css");
 :root{
   --wb-ink:#14181f;--wb-muted:#5b6472;--wb-line:#dfe4ec;--wb-edge:#838d9c;
   --wb-surface:#fff;--wb-soft:#f5f7fb;
   --wb-action:var(--wb-accent,#1d3fb8);
-  --wb-tint:color-mix(in srgb,var(--wb-action) 8%,white);
+  --wb-tint:color-mix(in srgb,var(--wb-action) 8%,var(--wb-surface));
   --wb-ok:#17633f;--wb-ok-soft:#e8f5ee;
   --wb-warn:#7a4a00;--wb-warn-soft:#fff3d9;
   --wb-stop:#a3271c;--wb-stop-soft:#fdecea;
@@ -18,7 +18,7 @@
   font:14px/1.5 var(--wb-font,Inter,system-ui,sans-serif);letter-spacing:-.008em}
 .wb *,.wb *::before,.wb *::after{box-sizing:border-box}
 .wb :where(h1,h2,h3,p,dl,dd,ul){margin:0}
-.wb :where(h1,h2,h3){line-height:1.24;letter-spacing:-.028em;font-weight:660}
+.wb :where(h1,h2,h3){line-height:1.24;font-family:var(--wb-head,inherit);letter-spacing:var(--wb-tracking,-.028em);font-weight:var(--wb-weight,660)}
 .wb :where(h1){font-size:30px}
 .wb :where(h2){font-size:20px}
 .wb :where(h3){font-size:16px}
@@ -61,8 +61,8 @@ html[data-embed]:not([data-legacy-shell]) :is(.wb-page,.wb-workspace){padding:0}
   font:inherit;font-weight:600;color:var(--wb-ink);text-decoration:none;cursor:pointer;
   background:var(--wb-surface);border:1px solid var(--wb-edge);border-radius:var(--wb-round)}
 .wb-button:hover{background:var(--wb-tint);border-color:var(--wb-action);color:var(--wb-action)}
-.wb-button[data-kind=primary]{background:var(--wb-action);border-color:var(--wb-action);color:white}
-.wb-button[data-kind=primary]:hover{background:color-mix(in srgb,var(--wb-action) 84%,black)}
+.wb-button[data-kind=primary]{background:var(--wb-action);border-color:var(--wb-action);color:var(--wb-on-action,white)}
+.wb-button[data-kind=primary]:hover{background:color-mix(in srgb,var(--wb-action) 88%,var(--wb-ink))}
 .wb-button[data-kind=quiet]{border-color:transparent;color:var(--wb-action)}
 .wb-button[data-kind=danger]{border-color:var(--wb-stop);color:var(--wb-stop)}
 .wb-button[data-kind=danger]:hover{background:var(--wb-stop-soft)}
@@ -135,3 +135,21 @@ a.wb-card:hover{border-color:var(--wb-action);background:var(--wb-tint)}
   border:1px solid var(--wb-line);border-radius:calc(var(--wb-round) + 4px);box-shadow:0 16px 48px #0a253640}
 .wb-dialog::backdrop{background:#0d1b2a80}
 @media print{.wb-toolbar,.wb-button{display:none}}
+
+.wb :where(label,th){font-family:var(--wb-label,inherit)}
+:root[data-night]{
+  --wb-muted:color-mix(in srgb,var(--wb-ink) 75%,var(--wb-surface));
+  --wb-line:color-mix(in srgb,var(--wb-ink) 24%,var(--wb-surface));
+  --wb-edge:var(--wb-muted);
+  --wb-soft:color-mix(in srgb,var(--wb-ink) 9%,var(--wb-surface));
+  --wb-stop:#ffafa6;--wb-stop-soft:#451c22;
+  --wb-warn:#ffda91;--wb-warn-soft:#402c18;
+  --wb-ok:#94efc8;--wb-ok-soft:#123831;
+}
+@media(prefers-reduced-motion:no-preference){
+  .wb-button,.wb-choices>*,a.wb-card{
+    transition-property:color,background-color,border-color;
+    transition-duration:var(--wb-interaction,0ms);
+    transition-timing-function:var(--wb-ease,ease);
+  }
+}
