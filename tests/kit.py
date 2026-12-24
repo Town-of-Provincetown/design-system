@@ -48,6 +48,8 @@ with sync_playwright() as pw:
         p.evaluate('window.effects = {}')
         p.locator('#update-level').click()
         p.locator('.family-examples [aria-pressed=false]').first.click()
+        selected = p.locator('.family-examples [aria-pressed=true]')
+        assert selected.evaluate("e=>getComputedStyle(e,'::after').content") == 'none'
         box = p.locator('.family-examples input')
         box.uncheck()
         box.check()
