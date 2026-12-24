@@ -13,7 +13,7 @@ html[data-embed] main.wrap,html[data-embed] [data-slot=workspace] {
   width:100%;max-width:none;margin:0;padding:0;display:flow-root
 }
 html[data-embed] [data-slot=heading] {margin:0 0 var(--page-gap)}
-html[data-embed] :is([data-slot=features] a,.sheet,button,input,select,textarea,.quiet,[data-slot=rail] a):not(#demo *, .theme *, .home-links>*) {border-radius:var(--page-radius)}
+html[data-embed] :is([data-slot=features] a,.sheet,button,input,select,textarea,.quiet,[data-slot=rail] a):not([data-wb-check], #demo *, .theme *, .home-links>*) {border-radius:var(--page-radius)}
 html[data-embed] :focus-visible {outline-color:var(--wb-navigation)}
 html[data-embed] [data-slot=features] a:hover,html[data-embed] .home-links>*:hover {color:var(--wb-navigation)}
 html[data-embed] .home-links {margin-top:var(--page-gap)}

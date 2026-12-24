@@ -38,6 +38,26 @@ with sync_playwright() as pw:
     # Text and control colors meet 4.5:1 and 3:1 against their backgrounds.
     p = browser.new_page()
     p.goto(origin)
+    # Exercise actual changes, including the pseudo-elements on native controls.
+    p.evaluate("""() => {
+      window.effects = {}
+      document.addEventListener('animationstart', e => effects[e.animationName] = e.elapsedTime)
+    }""")
+    for preference in ('no-preference', 'reduce'):
+        p.emulate_media(reduced_motion=preference)
+        p.evaluate('window.effects = {}')
+        p.locator('#update-level').click()
+        p.locator('.family-examples [aria-pressed=false]').first.click()
+        box = p.locator('.family-examples input')
+        box.uncheck()
+        box.check()
+        assert box.is_checked()
+        if preference == 'reduce':
+            p.wait_for_timeout(100)
+            assert p.evaluate('Object.keys(effects)') == []
+        else:
+            p.wait_for_function("['wb-out','wb-in','wb-slide','wb-draw'].every(k=>k in effects)", timeout=4000)
+            assert p.locator('#level').inner_text() == '8.47'
     contrast = """() => {
       const rgb = c => { const x = document.createElement('canvas').getContext('2d', {willReadFrequently:true})
         x.fillStyle = c; x.fillRect(0,0,1,1); return [...x.getImageData(0,0,1,1).data].slice(0,3) }

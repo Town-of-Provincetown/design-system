@@ -4,3 +4,15 @@
 .specimen+ .specimen{margin-top:4px}
 pre{margin:0;padding:14px;overflow:auto;background:var(--wb-soft);border:1px solid var(--wb-line);border-radius:var(--wb-round);font:12.5px/1.6 ui-monospace,monospace}
 .specimen.wb-workspace{padding:20px 0 0;align-items:start}
+.family-examples .wb-card {border-top:4px solid var(--family);background:linear-gradient(115deg,color-mix(in srgb,var(--glow) 14%,white),white) white;color:#14181f}
+.family-examples .wb-card:nth-child(1){--family:var(--ppc-water-action);--glow:var(--ppc-water-light)}
+.family-examples .wb-card:nth-child(2){--family:var(--ppc-land-action);--glow:var(--ppc-land-light)}
+.family-examples .wb-card:nth-child(3){--family:var(--ppc-services-action);--glow:var(--ppc-services-light)}
+.family-examples h2 {color:var(--family)}
+.family-examples p {margin:3px 0 16px}
+.family-examples strong {font-size:23px;font-variant-numeric:tabular-nums}
+.family-examples .wb-choices button {padding-inline:8px}
+.family-examples.wb-grid {grid-template-columns:repeat(3,minmax(0,1fr))}
+.family-examples img {float:right;margin:0 0 10px 4px}
+.family-examples :is(.wb-choices,.wb-row,.wb-check) {clear:both}
+@media(max-width:960px){.family-examples.wb-grid{grid-template-columns:minmax(0,1fr)}}

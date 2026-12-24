@@ -4,6 +4,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Templates · Design System</title>
 <link rel="stylesheet" href="editor.css">
+<link rel="stylesheet" href="../kit/v1/motion.css">
+<script defer src="../kit/v1/motion.js"></script>
 <script src="../system.js"></script>
 <script src="../kit/v1/tool.js"></script>
 <script src="../embed.js" data-page="templates"></script>
@@ -18,7 +20,7 @@
     </div>
   </div>
   <details id="changes">
-    <summary><strong id="diff-title">Shared defaults</strong><span>Review settings</span></summary>
+    <summary><strong id="diff-title" data-wb-reading>Shared defaults</strong><span>Review settings</span></summary>
     <p>Compare this browser’s draft with the Design System defaults. Export JSON saves a proposal for review. Reset clears the draft.</p>
     <table><thead><tr><th>Setting</th><th>Default</th><th>Draft</th></tr></thead><tbody id="comparison"></tbody></table>
   </details>
@@ -33,7 +35,7 @@
       <p role="status" id="status">Browser draft</p>
     </div>
     <section class="example" aria-label="Live preview">
-      <div id="types" role="group" aria-label="Page template"></div>
+      <div id="types" data-wb-slide role="group" aria-label="Page template"></div>
       <div class="stage"><div id="screen"><iframe title="Scaled page preview" inert tabindex="-1"></iframe></div></div>
       <div class="caption"><p id="description"></p><a id="visit" target="_blank" rel="noopener">Open page ↗</a></div>
     </section>

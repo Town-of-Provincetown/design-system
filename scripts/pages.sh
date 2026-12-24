@@ -12,6 +12,7 @@ verify() {
     files+=(system.js design-system.json shared.css templates/index.html templates/editor.js templates/editor.css)
   fi
   if [[ -f "$dir/woodblock.json" ]]; then files+=(woodblock.json embed.js embed.css); fi
+  if [[ -f "$dir/kit/v1/motion.js" ]]; then files+=(kit/v1/motion.js kit/v1/motion.css); fi
   if [[ -f "$dir/kit/state/v1.js" ]]; then files+=(kit/state/v1.js); fi
   if [[ -f "$dir/kit/index.html" ]]; then
     files+=(kit/index.html kit/page.css kit/v1/tool.js kit/v1/kit.css kit/starter/index.html kit/starter/app.js kit/starter/woodblock.json)

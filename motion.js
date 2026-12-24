@@ -56,10 +56,8 @@ function compareWater() {
 }
 document.querySelector('#modal').addEventListener('close', stopComparison);
 
-function drawFrame(ms) {
-  time = ms;
-  const root = document.querySelector('.motion-stage');
-  if (!root) return;
+// Home and the study render the same three marks on the same timeline.
+function paintMarks(root, ms, cloud) {
   const pct = (start, length) =>
     Math.min(1, Math.max(0, (ms - start) / length));
   const enter = (a, b) => 1 - (1 - pct(a, b)) ** 3;
@@ -73,7 +71,7 @@ function drawFrame(ms) {
     );
     g.setAttribute('opacity', Math.min(1, u * 1.7));
   }
-  drawWater(root, ms / duration, withCloud);
+  drawWater(root, ms / duration, cloud);
   const fold = enter(125, 650);
   part('fold').setAttribute(
     'transform',
@@ -90,6 +88,30 @@ function drawFrame(ms) {
   move('ticket', enter(355, 670), -15, 58, -24, 0.24);
   part('letter').setAttribute('stroke-dasharray', pct(705, 495) + ' 2');
   part('letter').setAttribute('opacity', pct(705, 90));
+}
+
+let homeFrame;
+function replayHome() {
+  cancelAnimationFrame(homeFrame);
+  const root = document.querySelector('.home-marks');
+  if (!root) return;
+  const replay = root.querySelector('button');
+  replay.disabled = still;
+  const start = performance.now();
+  function tick(now) {
+    if (!root.isConnected) return;
+    const ms = still ? duration : Math.min(duration, Math.max(0, now - start));
+    paintMarks(root, ms, true);
+    if (ms < duration) homeFrame = requestAnimationFrame(tick);
+  }
+  tick(start);
+}
+
+function drawFrame(ms) {
+  time = ms;
+  const root = document.querySelector('.motion-stage');
+  if (!root) return;
+  paintMarks(root, ms, withCloud);
   $('#seek').value = ms;
   $('#seek').style.setProperty('--pos', (ms / duration) * 100 + '%');
   $('#time').textContent = (ms / 1000).toFixed(2) + ' s';
@@ -237,7 +259,7 @@ function setReduced(next) {
       .querySelectorAll('[data-cloud]')
       .forEach((b) => drawWater(b, 1, b.dataset.cloud === 'true'));
   }
-  if (!$('#seek')) return;
+  if (!$('#seek')) return replayHome();
   stopPlayer();
   drawFrame(duration);
   updateControls();

@@ -14,6 +14,7 @@ These are exploratory designs. All readings, map stops, permit requirements, and
 
 | View | What to try |
 | --- | --- |
+| Home | Follow the path from the WoodBlock directory to a tool and section. See how a shared design choice reaches an app and open any of the six sections. |
 | Color & motion | Replay the icon sequence, scrub the timeline, and compare Luminous, Flat, and One ink. Select an icon to inspect its palette or save an SVG. |
 | Directions | Compare Town Press, Signal, Soundings, and Town Tools. Save a direction with the heart. |
 | App studies | Try the same task in four designs side by side. Switch units, choose a pier stop, or inspect the example permit requirements. |
@@ -23,10 +24,12 @@ Use **Saved → Workshop notes** to export a record of the discussion. Notes, pi
 
 ## Tool Kit
 
-[Tool Kit](https://town-of-provincetown.github.io/design-system/kit/) holds the shared layouts and controls for new Town tools, plus a [starter](kit/starter/) to copy. A tool loads three files:
+[Tool Kit](https://town-of-provincetown.github.io/design-system/kit/) holds the shared layouts and controls for new Town tools, plus a [starter](kit/starter/) to copy. Load the shared styles and scripts before the tool starts.
 
 ```html
 <link rel="stylesheet" href="/design-system/kit/v1/kit.css">
+<link rel="stylesheet" href="/design-system/kit/v1/motion.css">
+<script defer src="/design-system/kit/v1/motion.js"></script>
 <script src="/design-system/system.js"></script>
 <script src="/design-system/kit/v1/tool.js" data-tool="my-tool"></script>
 ```
@@ -41,6 +44,8 @@ tool.js connects any tool to WoodBlock and does nothing elsewhere. Its opening c
 - **Templates** applies the same presets, edits individual values, and controls page layout. **Workspace** previews the Tool Kit action row and its sidebar. The Tool Kit uses the full palette. Shell navigation stays on white and uses the dark chart color for Soundings.
 - Drafts update same-origin tabs in the same environment. Favorites do not apply a draft. Reset restores published settings. Export JSON stores a complete snapshot. When adopting a mix, keep the direction and only intentional overrides if it should continue inheriting changes.
 - Run `node scripts/design.cjs` and `node export.cjs` after editing foundations. Commit the generated files. CI checks the runtime and motion stylesheet. Run `python3 tests/kit.py` to check consumers.
+
+The optional motion files use [the study’s palette and timing](tokens.css). Put `data-wb-reading` on a changing text value and leave the unit outside it. Put `data-wb-slide` on a group of direct child buttons with one pressed choice. Put `data-wb-check` on a native checkbox. The script observes existing controls and never sets a value. Use text or shape to communicate state even when motion is off.
 
 The optional [public view state protocol](kit/state/README.md) adds share links and history for tools that opt in with WoodBlock.
 

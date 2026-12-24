@@ -15,6 +15,11 @@ with sync_playwright() as pw:
     p.set_default_timeout(4000)
     p.goto(origin)
     assert p.locator('header').is_visible()
+    assert p.locator("h1").inner_text() == "Design System"
+    assert p.locator(".home-path dd").all_text_contents() == ["WoodBlock", "Design System", "Color and Motion"]
+    assert p.locator(".home-links a").evaluate_all("links=>links.map(a=>a.getAttribute('href'))") == [
+        "#motion", "#directions", "#mix", "kit/", "templates/", "#studies"
+    ]
     p.set_content("""<script>window.events=[];onmessage=e=>events.push(e.data)</script>
     <iframe style="width:350px;height:720px" src="/?embed=woodblock"></iframe>""")
     frame = p.frame_locator('iframe')
