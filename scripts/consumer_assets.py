@@ -23,7 +23,7 @@ def assets():
     yield 'tools', 'lex-lean/town.css', roles + between('.wb-table{', ':root[data-night]')
     yield 'water', 'water-level/town.css', (roles + between('/* One choice', '/* Forms')
                                             + between('/* Time presets', '.wb-table td {'))
-    yield 'data-catalog', 'browser/town.css', roles + between('/* One choice', '/* Forms')
+    yield 'data-catalog', 'browser/town.css', (roles + between('/* One choice', '/* Forms')).rstrip() + '\n'
     yield 'tools', 'bid-manager/src/styles/town.css', NOTICE + TOKENS + roles[len(NOTICE):]
     yield 'macmillan', 'src/styles/town.css', base + """:root {
   --wb-overlay-bg:#07111e;
