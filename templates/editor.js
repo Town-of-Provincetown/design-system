@@ -64,6 +64,7 @@
     const field=document.createElement(options?'select':'input')
     field.dataset.key=id
     field.setAttribute('aria-label',name)
+    if(options)label.classList.add('wb-field')
     if(options)for(const value of min)field.add(new Option(names[value]||value,value))
     else{
       Object.assign(field,{type:'range',min,max,step})
@@ -81,6 +82,7 @@
   $('visual').append(...['accent','font','radius','motion','speed'].map(control))
   for(const [name,key,path,description] of types){
     const button=document.createElement('button')
+    button.className='wb-button'
     button.textContent=name
     button.onclick=()=>{
       for(const el of $('types').children)el.setAttribute('aria-pressed',String(el===button))

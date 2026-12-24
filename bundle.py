@@ -38,6 +38,7 @@ def data(path, mime):
 css = (folder / "styles.css").read_text()
 css = css.replace('@import url("fonts.css");', (folder / "fonts.css").read_text())
 css = css.replace('@import url("tokens.css");', (folder / "tokens.css").read_text())
+css = css.replace('@import url("kit/v1/controls.css");', (folder / "kit/v1/controls.css").read_text())
 for f in assets.glob("*.woff2"):
     css = css.replace("assets/" + f.name, data(f, "font/woff2"))
 art = {p.stem: data(p, "image/svg+xml") for p in sorted(assets.glob("*.svg"))}

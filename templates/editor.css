@@ -1,4 +1,5 @@
 @import url("../fonts.css");
+@import url("../kit/v1/controls.css");
 *{box-sizing:border-box}
 body{margin:0;padding:4vw;font:15px/1.45 var(--wb-font,Inter,sans-serif);color:#14181f;--line:#dfe4ec;--accent:var(--wb-navigation,#1d3fb8)}
 header{margin-bottom:20px}
@@ -11,10 +12,7 @@ p{color:#566274}
 .heading{margin-bottom:var(--wb-gap);align-items:flex-end}
 .heading p{margin-top:10px;font-size:16px}
 a{color:var(--accent);text-decoration:none;font-weight:600}
-button,select{font:inherit;font-weight:550;padding:8px 13px;border-radius:var(--wb-radius);border:1px solid var(--line);background:white;cursor:pointer;color:inherit;min-height:40px}
-button:disabled{opacity:.48;cursor:default}
-button:enabled:hover,select:hover{border-color:var(--accent)}
-button[aria-pressed=true],#export{background:var(--accent);border-color:transparent;color:white}
+select{font:inherit;min-height:40px}
 :focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 .studio{display:grid;grid-template-columns:clamp(288px,27%,410px) minmax(0,1fr);gap:clamp(28px,4vw,76px);align-items:start}
 .controls section{padding:20px 0;border-top:1px solid var(--line)}

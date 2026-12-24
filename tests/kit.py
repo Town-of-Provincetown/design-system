@@ -76,6 +76,37 @@ with sync_playwright() as pw:
         p.evaluate('accent=>designSystem.save({...designSystem.defaults,accent})', accent)
         low = p.evaluate(contrast)
         assert not low, (accent,low)
+    # Use the same control in both contexts. The shell must not flatten the inset.
+    for suffix in ('', '?embed=woodblock&layout=v1'):
+        sample = browser.new_page()
+        if suffix:
+            sample.goto(origin)
+            sample.set_content(f'<iframe src="{origin}{suffix}"></iframe>')
+            surface = sample.frame_locator('iframe')
+            surface.locator('html[data-embed]').wait_for(state='attached', timeout=5000)
+        else:
+            sample.goto(origin)
+            surface = sample
+        group = surface.locator('.family-examples .wb-choices')
+        for radius in (0, 8, 18):
+            group.evaluate('(el,r)=>el.ownerDocument.defaultView.designSystem.save({...el.ownerDocument.defaultView.designSystem.defaults,radius:r})',radius)
+            assert group.evaluate('el=>getComputedStyle(el).borderRadius') == f'{radius}px'
+            assert group.evaluate('el=>getComputedStyle(el.firstElementChild).borderRadius') == f'{max(0,radius-2)}px'
+        sample.close()
+    for path, selector in (('../', '.btn'), ('../templates/', '#export'), ('../templates/browse/', '.intro input')):
+        sample = browser.new_page()
+        sample.goto(origin + path)
+        for r in (0, 8, 18):
+            sample.evaluate('radius=>designSystem.save({...designSystem.defaults,radius})',r)
+            control = sample.locator(selector).first
+            assert control.evaluate('el=>getComputedStyle(el).borderTopLeftRadius') == f'{r}px'
+            if 'browse' in path:
+                assert control.evaluate('el=>getComputedStyle(el).borderTopRightRadius') == f'{r}px'
+                control.evaluate("el=>el.closest('.finder').insertAdjacentHTML('afterend','<button>Find</button>')")
+                assert control.evaluate('el=>getComputedStyle(el).borderTopRightRadius') == '0px'
+                assert sample.locator('.intro button').evaluate('el=>getComputedStyle(el).borderTopRightRadius') == f'{r}px'
+                sample.locator('.intro button').evaluate('el=>el.remove()')
+        sample.close()
     from directory import check_directory
     check_directory(browser, origin)
     from state import check_state

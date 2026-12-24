@@ -15,6 +15,7 @@ verify() {
   if grep -qs 'templates/home.css' "$dir/shared.css"; then
     files+=(templates/home.css kit/v1/directory.css)
   fi
+  if grep -qs 'controls.css' "$dir/shared.css"; then files+=(kit/v1/controls.css); fi
   if [[ -f "$dir/kit/v1/browse.js" ]]; then
     files+=(kit/v1/browse.js kit/v1/browse.css templates/browse/index.html templates/browse/demo.js)
   fi
