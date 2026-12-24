@@ -35,9 +35,7 @@
       const b = current.getBoundingClientRect()
       // Wrapped choices change immediately instead of crossing another row.
       if (!a.width || !b.width || Math.abs(a.top-b.top) > 2) return
-      current.style.setProperty('--wb-from', (a.left-b.left+(a.width-b.width)/2)+'px')
-      current.style.setProperty('--wb-scale', a.width/b.width)
-      current.setAttribute('data-wb-from','')
+      current.dataset.wbFrom = a.left < b.left ? 'left' : 'right'
     }).observe(group, {attributes:true, attributeFilter:['aria-pressed'], subtree:true})
   }
 })()
