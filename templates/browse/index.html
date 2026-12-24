@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Browse example · Town services</title>
+  <link rel="stylesheet" href="../../fonts.css" />
+  <link rel="stylesheet" href="../../tokens.css" />
+  <link rel="stylesheet" href="../../kit/v1/browse.css" />
+  <script src="../../system.js"></script>
+  <style>
+    body {
+      margin: 0;
+      color: #172233;
+      font: 15px/1.5 var(--wb-font, system-ui);
+    }
+    header {
+      padding: 12px var(--wb-sides, 4%);
+      background: #f2f6f8;
+      font-weight: 650;
+    }
+    header small {
+      float: right;
+      font-weight: 400;
+    }
+    h2 {
+      margin: 0;
+      font: 650 20px/1.3 var(--wb-head, system-ui);
+    }
+    .type-list [aria-current="true"] {
+      color: var(--blue);
+    }
+    .type-list a::after {
+      content: "›";
+      margin-left: auto;
+    }
+    #example article {
+      border: 1px solid var(--line);
+      border-radius: var(--wb-radius);
+      overflow: hidden;
+    }
+    article summary {
+      cursor: pointer;
+      padding: 18px;
+      font-weight: 600;
+      font-size: 17px;
+    }
+    article small {
+      display: block;
+      color: var(--muted);
+      font-weight: 400;
+      margin-top: 6px;
+    }
+    article p {
+      margin: 0;
+      padding: 0 18px 18px;
+    }
+    #example .tiles article {
+      border-top: 6px solid var(--stripe);
+    }
+    .results section h2 {
+      margin: 24px 0 16px;
+    }
+    .list {
+      display: grid;
+      gap: 10px;
+    }
+    #example .intro {
+      margin-block: var(--wb-vertical);
+    }
+    #example {
+      --ppc-land-duration: var(--wb-interaction);
+      --ppc-ease: var(--wb-ease);
+    }
+  </style>
+  <header>Town services <small>Browse example</small></header>
+  <main id="example"></main>
+  <script type="module" src="demo.js"></script>
+</html>

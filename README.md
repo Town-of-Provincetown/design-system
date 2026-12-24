@@ -93,6 +93,35 @@ The standalone workshop keeps its own navigation. WoodBlock embeds it with `?emb
 
 ## WoodBlock templates
 
-[Templates](https://town-of-provincetown.github.io/woodblock/#/design-system/templates) previews the four page types. Browser drafts are shared by WoodBlock and its embedded Design System on the same origin and environment. Reset clears the draft. Export JSON produces a proposal without changing the published defaults.
+[Templates](https://town-of-provincetown.github.io/woodblock/#/design-system/templates) previews the five page types. Browser drafts are shared by WoodBlock and its embedded Design System on the same origin and environment. Reset clears the draft. Export JSON produces a proposal without changing the published defaults.
 
 Review an export against design-system.json. To pin all approved settings replace that file and run `node scripts/design.cjs`. Commit the source and generated system.js together. The release checks reject invalid settings or a stale runtime. shared.css defines the visual rules for embedded page slots. The WoodBlock shell owns the outer page box and selects the template. Integrated previews need both sites mounted at their public paths.
+
+### Browse
+
+Choose **Browse** in Templates to adjust the sidebar and card columns. Open the
+[town services example](templates/browse/) to try search, category filters and
+both layouts with sample data.
+
+Load [browse.css](kit/v1/browse.css) and import the ES module alongside it.
+The host handles lowercase hash routes, data and events. Mount once to keep
+the same navigation during transitions.
+
+```js
+import {createBrowse, browseLayout, searchBox} from './kit/v1/browse.js'
+const page = createBrowse(document.querySelector('main'), {
+  label: 'Library', tabs: ['Explore', 'Books']
+})
+page.show('Explore', searchBox('Find a book') + browseLayout({
+  rail: '<div class="type-list"><a href="#books">Books</a></div>',
+  railLabel: 'By format', cards: true,
+  content: '<div class="tiles">…</div>'
+}))
+```
+
+Pass only trusted HTML to the layout and show functions. Escape record values
+before interpolation. Omit `cards` for a results list with a filter sidebar.
+Call `page.collapseRail()` after a mobile filter selection. The active tab is
+the page heading unless you pass `{ownHeading:true}` as the third argument
+to `show` for a detail page that provides its own heading. Call
+`page.destroy()` when unmounting. The template respects reduced motion.
