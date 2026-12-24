@@ -7,6 +7,7 @@ from playwright.sync_api import sync_playwright, expect
 
 BASE = os.environ.get('TOWN_URL','https://town-of-provincetown.github.io').rstrip('/')
 # The joined field owns its outer corner. The inset choice is two pixels smaller.
+FIXTURES = os.getenv('PINNED_CONSUMERS') == '1'
 EMBEDDED = [
     ('bigboard', '#refresh', 0),
     ('data-catalog', '.intro .finder input', 0),
@@ -22,6 +23,8 @@ def check_frames(context):
     editor = context.new_page()
     editor.goto(BASE+'/design-system/templates/',wait_until='domcontentloaded')
     for tool,selector,inset in EMBEDDED:
+        if FIXTURES and tool in ('data-catalog', 'lex/catalog'):
+            continue
         page = context.new_page()
         page.goto(BASE+'/woodblock/#/'+tool,wait_until='domcontentloaded')
         frame = page.frame_locator('main iframe')
@@ -36,6 +39,10 @@ def check_frames(context):
                 expect(frame.locator('.panel').first).to_have_css('border-top-left-radius', f'{r}px')
             if tool=='bigboard':
                 expect(frame.locator('#views button').first).to_have_css('border-top-left-radius', f'{max(0,r-2)}px')
+        editor.evaluate('''() => designSystem.save({...designSystem.defaults,
+            gap:40,accent:'#08716c',font:'Georgia',motion:'land'})''')
+        for role,value in [('gap','40px'),('accent','#08716c'),('interaction','280ms'),('font','Georgia,serif')]:
+            expect(frame.locator('html')).to_have_css('--wb-'+role,value)
         print('Draft propagation passed',tool,flush=True)
         page.close()
     editor.close()
@@ -65,6 +72,8 @@ def check_standalone(context):
                           ('design-system/templates/browse/', '.intro input'),
                           ('woodblock/', '.wb-tool-grid > a'),
                           ('macmillan/', '#public-modes')]:
+        if FIXTURES and path in ('tools/', 'tools/bid-manager/', 'macmillan/', 'data-catalog/'):
+            continue
         page.goto(BASE+'/'+path,wait_until='domcontentloaded')
         expect(page.locator(selector).first).to_be_attached(timeout=15000)
         assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),path

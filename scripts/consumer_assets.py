@@ -25,18 +25,7 @@ def assets():
                                             + between('/* Time presets', '.wb-table td {'))
     yield 'data-catalog', 'browser/town.css', (roles + between('/* One choice', '/* Forms')).rstrip() + '\n'
     yield 'tools', 'bid-manager/src/styles/town.css', NOTICE + TOKENS + roles[len(NOTICE):]
-    yield 'macmillan', 'src/styles/town.css', base + """:root {
-  --wb-overlay-bg:#07111e;
-  --wb-overlay-panel:rgba(9,20,36,.88);
-  --wb-overlay-solid:#0a1628;
-  --wb-overlay-text:#e6f0fb;
-  --wb-overlay-muted:#8ca6c4;
-  --wb-overlay-action:#38bdf8;
-  --wb-overlay-focus:#fde68a;
-  --wb-overlay-font:system-ui,-apple-system,"Segoe UI",sans-serif;
-  --wb-overlay-inner:max(0px,calc(var(--wb-radius) - 2px));
-}
-"""
+    yield 'macmillan', 'src/styles/town.css', base + between('/* Dark viewer roles */', '/* Dark viewer example */').split('\n', 1)[1]
     names = dict(abyss='text-primary', magenta='action', magentaHover='action-hover',
                  slate='text-secondary', muted='text-muted', paper='surface-card',
                  fog='surface-page', line='border-default')

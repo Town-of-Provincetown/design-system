@@ -162,3 +162,26 @@
   @media (max-width: 520px) {
     .wb-launcher { margin: 20px auto; }
   }
+
+/* Dark viewer roles */
+:root {
+  --wb-overlay-bg:#07111e;
+  --wb-overlay-panel:rgba(9,20,36,.88);
+  --wb-overlay-solid:#0a1628;
+  --wb-overlay-text:#e6f0fb;
+  --wb-overlay-muted:#8ca6c4;
+  --wb-overlay-action:#38bdf8;
+  --wb-overlay-focus:#fde68a;
+  --wb-overlay-font:system-ui,-apple-system,"Segoe UI",sans-serif;
+  --wb-overlay-inner:max(0px,calc(var(--wb-radius) - 2px));
+}
+/* Dark viewer example */
+.wb-overlay {
+  background:var(--wb-overlay-bg);color:var(--wb-overlay-text);
+  padding:16px;border-radius:var(--wb-round);font-family:var(--wb-overlay-font);
+}
+.wb-overlay .wb-button {
+  background:var(--wb-overlay-solid);color:var(--wb-overlay-action);
+  border-color:var(--wb-overlay-muted);border-radius:var(--wb-overlay-inner);
+}
+.wb-overlay .wb-button:focus-visible {outline:3px solid var(--wb-overlay-focus)}

@@ -72,6 +72,14 @@ with sync_playwright() as pw:
           return [e.className || e.tagName, (Math.max(a,b)+.05)/(Math.min(a,b)+.05)] }).filter(x => x[1] < 4.5)
     }"""
     p.emulate_media(reduced_motion='reduce')
+    disabled = p.locator('.wb-button:disabled').first
+    assert disabled.is_disabled()
+    assert disabled.evaluate('el=>getComputedStyle(el).cursor') == 'not-allowed'
+    overlay = p.locator('.wb-overlay a')
+    p.keyboard.press('Tab')
+    overlay.focus()
+    assert overlay.evaluate('el=>getComputedStyle(el).outlineColor') == 'rgb(253, 230, 138)'
+    assert overlay.evaluate('el=>getComputedStyle(el).transitionDuration') == '0s'
     for accent in p.evaluate('designSystem.schema.accent[2]'):
         p.evaluate('accent=>designSystem.save({...designSystem.defaults,accent})', accent)
         low = p.evaluate(contrast)

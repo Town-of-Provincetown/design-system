@@ -140,7 +140,7 @@ Run `python3 tests/kit.py` to compare both entry points and exercise the Home la
 
 Change control treatments in [Tool Kit controls](kit/v1/controls.css), palette roles in [tokens](tokens.css) and defaults in [design-system.json](design-system.json). Templates compose these controls. WoodBlock and embedded tools consume them and respond to local drafts. Keep chart scales, map symbols, 3D rendering and operational status meanings with the tool.
 
-For offline or independently released tools, run the following from this checkout. Omit `--check` to regenerate, review the resulting consumer diff and run that tool’s tests. The generator owns the dark overlay and Tideline mappings. Data Catalog also pins Browse with its own `scripts/sync_browse.py`.
+For offline or independently released tools, run the following from this checkout. Omit `--check` to regenerate, review the resulting consumer diff and run that tool’s tests. The generator exports the Tool Kit dark overlay roles and owns the Tideline mappings. Data Catalog also pins Browse with its own `scripts/sync_browse.py`.
 
 ```sh
 python3 scripts/consumer_assets.py tools ../tools --check
@@ -151,3 +151,7 @@ python3 scripts/consumer_assets.py pierkeeper ../pierkeeper --check
 ```
 
 Publish shared assets first, then update consumer pins and promote each application through its own release process. The Published design inheritance workflow compares production copies weekly and on demand. It reports outstanding releases until all copies land. It also runs Playwright against the public site. Set `TOWN_URL` to a sibling-site server to run `python3 tests/consumers.py` before publishing. It uses isolated browser contexts and synthetic gauge data.
+
+Pull requests also run the candidate styles against pinned WoodBlock, Bigboard, Forecast, Lex Lean and Water Level pages. Refresh the checkout revisions in `.github/workflows/alpha.yml` when consumer markup changes. The weekly run covers the complete deployed suite, including the tools that need a production build.
+
+The Design System owns palette, type, spacing, corners and interaction timing. The Tool Kit owns control states and variants. Templates choose the layout. A selected choice uses the inset radius, while joined fields keep the interior seam square. Water Level provides chart contrast colors for the shared range variant. MacMillan uses the dark viewer roles. Test both examples when changing colors or focus. Preserve reduced motion and native keyboard operation.
