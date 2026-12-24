@@ -5,7 +5,8 @@
     ['Home','split','','WoodBlock introduction, updates, and tool tiles.'],
     ['Tool home','columns','#/design-system','A tool’s introduction and feature tiles.'],
     ['Content','measure','about.html','Reading pages with sections and supporting navigation.'],
-    ['Workspace','rail','#/design-system/kit','Interactive tools with an optional sidebar.']
+    ['Workspace','rail','#/design-system/kit','Interactive tools with an optional sidebar.'],
+    ['Browse','rail','./browse/','Search a collection, narrow it with filters, and switch between cards and lists.']
   ]
   const names={'#08716c':'Teal','#864020':'Rust','#633795':'Violet'}
   for(const t of ds.palettes) names[ds.accentOf(t)] = t.name
@@ -86,7 +87,8 @@
       $('custom').textContent=name+' layout'
       $('layout').replaceChildren(control(key))
       $('description').textContent=description
-      const url=new URL('/woodblock/'+(ds.stage==='production'?'':ds.stage+'/')+path,location.origin)
+      if(path==='./browse/')$('layout').append(control('columns'))
+      const url=path.startsWith('./') ? new URL(path,location.href) : new URL('/woodblock/'+(ds.stage==='production'?'':ds.stage+'/')+path,location.origin)
       $('visit').href=url
       // Replace the example so switching previews never adds browser history.
       const next=frame.cloneNode(false)

@@ -40,6 +40,24 @@ with sync_playwright() as pw:
     assert p.evaluate('history.length') == length
     assert p.evaluate("events.filter(m=>m.mode==='push').length") == 1
     p.goto(origin+'/templates/?embed=woodblock&layout=v1')
+    p.get_by_role("button", name="Browse", exact=True).click()
+    p.frame_locator("iframe").locator(".tiles").wait_for()
+    example = p.context.new_page()
+    example.set_default_timeout(4000)
+    example.goto(p.locator("#visit").get_attribute("href"))
+    example.locator(".drawer summary").click()
+    example.locator('[data-type="Harbor"]').click()
+    example.locator(".list").wait_for()
+    assert example.locator("article").count() == 2
+    assert example.locator("h1").inner_text() == "Services"
+    example.locator("input").fill("boat")
+    assert example.locator("article").count() == 1
+    example.set_viewport_size({"width":1280,"height":800})
+    example.locator(".facets").wait_for()
+    example.locator('[data-type="Parking"]').click()
+    assert example.locator("article").count() == 0
+    example.close()
+    p.locator("#types button").first.click()
     sides = p.locator('[data-key=sides]')
     start = sides.input_value()
     sides.press('ArrowRight' if start != '7' else 'ArrowLeft')
