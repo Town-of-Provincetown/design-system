@@ -62,7 +62,7 @@ def water_fixture(route):
 
 def check_standalone(context):
     page = context.new_page()
-    for path,selector in [('tools/', '.wb-launcher #launch-links a'),
+    for path,selector in [('tools/harbor-tools.html', '.wb-launcher #launch-links a'),
                           ('tools/lex-lean/', 'td[data-label]'),
                           ('tools/bid-manager/', 'button'),
                           ('tools/bigboard/', '#refresh'),
@@ -72,7 +72,7 @@ def check_standalone(context):
                           ('design-system/templates/browse/', '.intro input'),
                           ('woodblock/', '.wb-tool-grid > a'),
                           ('macmillan/', '#public-modes')]:
-        if FIXTURES and path in ('tools/', 'tools/bid-manager/', 'macmillan/', 'data-catalog/'):
+        if FIXTURES and path in ('tools/harbor-tools.html', 'tools/bid-manager/', 'macmillan/', 'data-catalog/'):
             continue
         page.goto(BASE+'/'+path,wait_until='domcontentloaded')
         expect(page.locator(selector).first).to_be_attached(timeout=15000)
@@ -118,4 +118,12 @@ if __name__ == '__main__':
             ctx = browser.new_context(viewport={'width':width,'height':850},reduced_motion='reduce')
             check_standalone(ctx)
             ctx.close()
+            if not FIXTURES:
+                ctx = browser.new_context(viewport={'width':width,'height':850}, java_script_enabled=False)
+                page = ctx.new_page()
+                page.goto(BASE+'/tools/harbor-tools.html')
+                expect(page.locator('#launch-links a[href="water-level/"]')).to_be_visible()
+                expect(page.locator('#launch-links a[href="harbormaster-forecast/"]')).to_be_visible()
+                expect(page.locator('#saved-views a')).to_have_count(3)
+                ctx.close()
         browser.close()
