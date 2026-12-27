@@ -7,9 +7,8 @@
 <link rel="stylesheet" href="../kit/v1/motion.css">
 <script defer src="../kit/v1/motion.js"></script>
 <script src="../system.js"></script>
-<script src="../kit/v1/tool.js"></script>
-<script src="../embed.js" data-page="templates"></script>
-<header><a href="../#home">← Design System</a></header>
+<script src="../kit/v1/tool.js" data-tool="design-system" data-section="templates"></script>
+<header data-standalone><a href="../#home">← Design System</a></header>
 <main class="wrap">
   <div class="heading" data-slot="heading">
     <div><h1>Templates</h1><p>Preview changes across WoodBlock. Drafts stay in this browser.</p></div>
@@ -29,8 +28,7 @@
       <section><h2>Page padding</h2><div id="spacing"></div>
       <p>Relative to window width, with a 16 px minimum. On short screens, vertical padding is capped.</p></section>
       <section><h2>Visual style</h2>
-        <label>Direction<select id="direction"><option value="-1" disabled>Custom</option></select></label>
-        <p>Choose a direction or apply a mix from the workshop. Layout stays in place.</p><div id="visual"></div></section>
+        <div id="visual"></div></section>
       <section><h2 id="custom"></h2><div id="layout"></div></section>
       <p role="status" id="status">Browser draft</p>
     </div>

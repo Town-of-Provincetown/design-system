@@ -1,26 +1,32 @@
 # Provincetown Design System
 
-A public workshop for the Town of Provincetown’s civic apps. Compare visual directions, try a task, and take a mix of colors, type, and controls into a design review.
+The shared look and controls of the Town of Provincetown's tools. [Open it in WoodBlock](https://town-of-provincetown.github.io/woodblock/#/design-system).
 
-![Water, Land, and Services above their example interactions](preview.png)
+**The rule:** the Design System holds only what drives real pages. Every component on every page of every tool in WoodBlock comes from here. PierKeeper keeps its own design system and takes only the shared controls.
 
-[Watch the 8-second motion study](preview.mp4) to compare the three icon treatments and interactions.
-
-These are exploratory designs. All readings, map stops, permit requirements, and chart contours are examples. The workshop makes no service calls and collects no resident information.
-
-## Try the workshop
-
-[Open the public workshop](https://town-of-provincetown.github.io/design-system/) or serve this directory locally with `python3 -m http.server 4173 --bind 127.0.0.1` and visit [localhost](http://127.0.0.1:4173/). No build step is required.
-
-| View | What to try |
+| Section | What it holds |
 | --- | --- |
-| Home | Follow the path from the WoodBlock directory to a tool and section. See how a shared design choice reaches an app and open any of the six sections. |
-| Color & motion | Replay the icon sequence, scrub the timeline, and compare Luminous, Flat, and One ink. Select an icon to inspect its palette or save an SVG. |
-| Directions | Compare Town Press, Signal, Soundings, and Town Tools. Save a direction with the heart. |
-| App studies | Try the same task in four designs side by side. Switch units, choose a pier stop, or inspect the example permit requirements. |
-| Mix & match | Choose **Auto** to follow the app, or keep **Water**, **Land**, or **Services** selected across apps. Change the type or control shape independently. Export CSS for the selected combination. |
+| Home | How much of each tool the Design System drives |
+| Tool Kit | Every shared control and layout, with the tools that use it |
+| Templates | The shared settings, with a live preview of real pages |
+| Color and Motion | The colors and the interactions that tools use |
 
-Use **Saved → Workshop notes** to export a record of the discussion. Notes, picks, and the mix stay in the current browser when local storage is available. Export before closing a private window.
+To work on it, serve the parent folder with `python3 -m http.server 4173 --bind 127.0.0.1` and open this folder. There is no build step.
+
+## The two checks
+
+Both checks take a folder that holds the released source of each tool. `bash scripts/consumers.sh` makes one and prints its path.
+
+```sh
+checkouts=$(bash scripts/consumers.sh)
+python3 scripts/live_parts.py "$checkouts" --write
+python3 scripts/coverage.py "$checkouts" --write
+```
+
+- [live_parts.py](scripts/live_parts.py) finds orphans. It fails when a shared part has no user in any tool. A part that waits for a tool to release its copy is named in the script with the reason. Every pull request runs this check. It writes [live.json](live.json), which fills in the "Used by" lines.
+- [coverage.py](scripts/coverage.py) opens the live pages and measures two shares for each tool: the controls that use a shared style, and the parts of the look that shared styles set. It writes [coverage.json](coverage.json), which fills in the table on Home. The weekly check fails when a tool falls below its recorded share. Write a new record after a release that raises one.
+
+**Add a part with its first user.** Do not add a part as an idea. Put a mock-up in the pull request of the tool that needs it. When the last user goes, remove the part.
 
 ## Tool Kit
 
@@ -36,50 +42,17 @@ Use **Saved → Workshop notes** to export a record of the discussion. Notes, pi
 
 tool.js connects any tool to WoodBlock and does nothing elsewhere. Its opening comment lists the options. Published tools depend on kit/v1, so keep its class names, attributes and messages compatible. Put a breaking change in a new folder. Primary actions use the shared palette and its matching foreground.
 
-## Shared design decisions
+## Shared settings
 
-[Foundations](foundations.js) defines the Directions, type, control shapes and motion families. [Published settings](design-system.json) selects a direction by its art ID. Explicit values take precedence, including the existing 8 px corner radius. The default interaction is Water. Header transitions are independent.
+[design-system.json](design-system.json) holds the published settings. [foundations.js](foundations.js) defines the palettes and the motion families. [rules.js](rules.js) sets the range of each setting.
 
-- Choose **Directions → Remix → Apply to draft** or use **Mix & Match** directly. Auto resolves to the current app. A family palette selects its timing. Other palettes use the current study’s timing.
-- **Templates** applies the same presets, edits individual values, and controls page layout. **Workspace** previews the Tool Kit action row and its sidebar. The Tool Kit uses the full palette. Shell navigation stays on white and uses the dark chart color for Soundings.
-- Drafts update same-origin tabs in the same environment. Favorites do not apply a draft. Reset restores published settings. Export JSON stores a complete snapshot. When adopting a mix, keep the direction and only intentional overrides if it should continue inheriting changes.
-- Run `node scripts/design.cjs` and `node export.cjs` after editing foundations. Commit the generated files. CI checks the runtime and motion stylesheet. Run `python3 tests/kit.py` to check consumers.
+- **Templates** changes a draft. The draft updates every open page of WoodBlock in the same browser. Nobody else sees it. Reset returns to the published settings. Export JSON makes a proposal.
+- To adopt an export, replace design-system.json and run `node scripts/design.cjs`. Commit the generated system.js and tokens.css with it. The release checks reject invalid settings and stale files.
+- [shared.css](shared.css) sets the look of embedded pages. The WoodBlock shell owns the outer page box and selects the template.
 
-The optional motion files use [the study’s palette and timing](tokens.css). Put `data-wb-reading` on a changing text value and leave the unit outside it. Put `data-wb-slide` on a group of direct child buttons with one pressed choice. Put `data-wb-check` on a native checkbox. The script observes existing controls and never sets a value. Use text or shape to communicate state even when motion is off.
+Put `data-wb-reading` on a changing text value and leave the unit outside it. Put `data-wb-slide` on a group of direct child buttons with one pressed choice. The script observes existing controls and never sets a value. Use text or shape to communicate state even when motion is off. All motion follows the reduced-motion setting of the device.
 
 The optional [public view state protocol](kit/state/README.md) adds share links and history for tools that opt in with WoodBlock.
-
-## Color and motion
-
-Choose a family for the task at hand. The same app can use Land on a map and Services when someone applies for a permit. Each example has a distinct silhouette. Use one dark action color on white. Keep the lighter colors in artwork. The marks should stay recognizable when printed in one ink.
-
-| Family | Palette | Example interaction | Time |
-| --- | --- | --- | --- |
-| [Water](https://town-of-provincetown.github.io/design-system/#water) | Cobalt to cyan | Crossfade the changed digit in a water level reading. Keep the unit in place. | 180 ms |
-| [Land](https://town-of-provincetown.github.io/design-system/#land) | Sea green to lime | Slide the selection between stops on a pier map. | 280 ms |
-| [Services](https://town-of-provincetown.github.io/design-system/#services) | Rose to amber | Draw a check on a parking permit checklist. | 360 ms |
-
-[Compare the water level icons](https://town-of-provincetown.github.io/design-system/#water) or [watch both at normal and half speed](water-level.mp4). In the workshop, select **Replay both** to see a swell travel across the water with and without a cloud. The cloud stays still. All three contours share the same crest position and the motion diminishes with depth. Choose a version to update the main preview and SVG download. The choice lasts until the page reloads.
-
-The 1.2-second icon sequence plays on request. The workshop respects the system reduced-motion preference and offers a manual switch. The timeline still works for frame-by-frame inspection. Before deployment, check the designs in sunlight, at high zoom, and with people who use assistive technology. The two contrast ratios in the mixer cover only the displayed foreground and background pairs.
-
-## Reuse and development
-
-- [icons](icons/) contains the twelve SVGs, including the waves-only variant. [tokens.css](tokens.css) defines colors and interaction durations under `--ppc-water-*`, `--ppc-land-*`, and `--ppc-services-*`. It also provides easing and reduced-motion overrides. The original `--ppc-pier-*` and `--ppc-parking-*` colors remain available as aliases.
-- Edit [identity.js](identity.js) to change the marks and [foundations.js](foundations.js) to change their palettes. Run `node export.cjs` to regenerate the icons and CSS with Node.js. No npm packages are required.
-- [motion.js](motion.js) drives playback and interaction studies. [workshop.js](workshop.js) contains the comparison views, mixer, notes, and exports. [styles.css](styles.css) defines the shared layout.
-- Run `python3 bundle.py` for a single shareable HTML file in `dist/Provincetown.html`. The script embeds the local artwork, fonts, and font licenses. It uses the Python standard library.
-- After bundling, run `python3 tests/workshop.py` with Python Playwright and Chromium installed. It checks downloads, interactions, storage, reduced motion, and layouts from 320 to 1920 pixels wide.
-- Run `python3 preview.py` after bundling to regenerate the poster and video with Python Playwright, Chromium, and FFmpeg with libx264.
-- The first charrette’s artwork is in [assets](assets/). To regenerate it, run `python3 artwork.py` from the project root with NumPy, SciPy, Pillow, and contourpy installed.
-
-## References and licensing
-
-[Google in the AI Era](https://design.google/library/google-ai-era-visual-identity) inspired the hue shifts, luminous intersections, and silhouette studies. [Transitions.dev](https://transitions.dev/) informed the number, tab, and checkbox interactions. The SVGs and motion code were developed for this workshop.
-
-The [Harbormaster tools](https://github.com/Town-of-Provincetown/tools) and [MacMillan Pier model](https://github.com/Town-of-Provincetown/macmillan) informed the first two tasks. Parking tests how the system works away from the harbor.
-
-Project code and original artwork are covered by the [MIT license](LICENSE). Town Tools adapts the harbor illustration, Inter font, colors, and controls from [Lex](https://github.com/Town-of-Provincetown/lex/tree/main/prototype/src). The other bundled fonts came from Fontsource. Their separate Open Font Licenses are included alongside each WOFF2 file.
 
 ## Release policy
 
@@ -89,19 +62,15 @@ The publisher archives the prior verified site before upload and checks the new 
 
 ## WoodBlock integration
 
-The standalone workshop keeps its own navigation. WoodBlock embeds it with `?embed=woodblock`. See [manifest](woodblock.json) and [adapter](embed.js). Run `python3 tests/embedded.py` alongside the standalone suites.
+WoodBlock opens each section with `?embed=woodblock`. See the [manifest](woodblock.json). Run `python3 tests/embedded.py` and `python3 tests/kit.py` before a pull request.
 
-## WoodBlock templates
-
-[Templates](https://town-of-provincetown.github.io/woodblock/#/design-system/templates) previews the five page types. Browser drafts are shared by WoodBlock and its embedded Design System on the same origin and environment. Reset clears the draft. Export JSON produces a proposal without changing the published defaults.
-
-Review an export against design-system.json. To pin all approved settings replace that file and run `node scripts/design.cjs`. Commit the source and generated system.js together. The release checks reject invalid settings or a stale runtime. shared.css defines the visual rules for embedded page slots. The WoodBlock shell owns the outer page box and selects the template. Integrated previews need both sites mounted at their public paths.
+## Templates
 
 ### Browse
 
-Choose **Browse** in Templates to adjust the sidebar and card columns. Open the
-[town services example](templates/browse/) to try search, category filters and
-both layouts with sample data.
+Data Catalog uses this layout. Choose **Browse** in Templates to adjust the
+sidebar and card columns on its live pages. The release checks use
+[a page with sample data](tests/browse/).
 
 Load [browse.css](kit/v1/browse.css) and import the ES module alongside it.
 The host handles lowercase hash routes, data and events. Mount once to keep
@@ -138,7 +107,7 @@ Run `python3 tests/kit.py` to compare both entry points and exercise the Home la
 
 ## Shared controls and portable tools
 
-Change control treatments in [Tool Kit controls](kit/v1/controls.css), palette roles in [tokens](tokens.css) and defaults in [design-system.json](design-system.json). Templates compose these controls. WoodBlock and embedded tools consume them and respond to local drafts. Keep chart scales, map symbols, 3D rendering and operational status meanings with the tool.
+Change control treatments in [Tool Kit controls](kit/v1/controls.css), palette roles in [tokens](tokens.css) and defaults in [design-system.json](design-system.json). The [Tool Kit](kit/) shows each one. WoodBlock and embedded tools consume them and respond to local drafts. Keep chart scales, map symbols, 3D rendering and operational status meanings with the tool.
 
 For offline or independently released tools, run the following from this checkout. Omit `--check` to regenerate, review the resulting consumer diff and run that tool’s tests. The generator exports the Tool Kit dark overlay roles and owns the Tideline mappings. Data Catalog also pins Browse with its own `scripts/sync_browse.py`.
 
@@ -155,3 +124,7 @@ Publish shared assets first, then update consumer pins and promote each applicat
 Pull requests also run the candidate styles against pinned WoodBlock, Bigboard, Lex Lean and Water Level pages. Refresh the checkout revisions in `.github/workflows/alpha.yml` when consumer markup changes. The weekly run covers the complete deployed suite, including the tools that need a production build.
 
 The Design System owns palette, type, spacing, corners and interaction timing. The Tool Kit owns control states and variants. Templates choose the layout. A selected choice uses the inset radius, while joined fields keep the interior seam square. Water Level provides chart contrast colors for the shared range variant. MacMillan uses the dark viewer roles. Test both examples when changing colors or focus. Preserve reduced motion and native keyboard operation.
+
+## License
+
+Project code and original artwork are covered by the [MIT license](LICENSE). The Inter font has its own Open Font License beside its WOFF2 file.

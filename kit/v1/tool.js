@@ -19,7 +19,6 @@
 
   if (embedded) {
     const root = document.documentElement
-    if (params.get('layout') !== 'v1') root.dataset.legacyShell = ''
     root.dataset.embed = 'woodblock'
     root.style.colorScheme = 'only light'
     const hide = document.createElement('style')

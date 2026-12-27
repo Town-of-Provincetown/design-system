@@ -3,20 +3,12 @@
   const $=id=>document.getElementById(id)
   const types=[
     ['Home','split','','Tool cards size independently of the introduction and updates. On phones the directory uses two columns.'],
-    ['Tool home','columns','#/design-system','A tool’s introduction and feature tiles.'],
     ['Content','measure','about.html','Reading pages with sections and supporting navigation.'],
-    ['Workspace','rail','#/design-system/kit','Interactive tools with an optional sidebar.'],
-    ['Browse','rail','./browse/','Search a collection, narrow it with filters, and switch between cards and lists.']
+    ['Browse','rail','#/data-catalog/datasets','The Data Catalog. Search a collection and narrow it with filters.']
   ]
-  const names={'#08716c':'Teal','#864020':'Rust','#633795':'Violet'}
-  for(const t of ds.palettes) names[ds.accentOf(t)] = t.name
+  const names={}
+  for(const t of ds.palettes) names[t.action.toLowerCase()] = t.name
   for(const t of ds.families) names[t.id] = t.name+' · '+t.ms+' ms'
-  const direction = $('direction')
-  ds.themes.forEach((t,i)=>direction.add(new Option(t.name,i)))
-  direction.onchange=()=>{
-    const i=Number(direction.value)
-    commit({...ds.read(), ...ds.selection(i,i,i)})
-  }
   const history=[]
   let frame=document.querySelector('iframe')
   new ResizeObserver(()=>{frame.style.transform='scale('+ $('screen').clientWidth/1280 +')'}).observe($('screen'))
@@ -32,8 +24,6 @@
   }
   function sync(){
     const values=ds.read()
-    direction.value=ds.themes.findIndex((t,i)=>
-      Object.entries(ds.selection(i,i,i)).every(([k,v])=>values[k]===v))
     for(const el of document.querySelectorAll('[data-key]')){
       const key=el.dataset.key
       el.value=values[key]
@@ -89,8 +79,8 @@
       $('custom').textContent=name+' layout'
       $('layout').replaceChildren(control(key))
       $('description').textContent=description
-      if(key==='split' || path==='./browse/')$('layout').append(control('columns'))
-      const url=path.startsWith('./') ? new URL(path,location.href) : new URL('/woodblock/'+(ds.stage==='production'?'':ds.stage+'/')+path,location.origin)
+      if(key!=='measure')$('layout').append(control('columns'))
+      const url=new URL('/woodblock/'+(ds.stage==='production'?'':ds.stage+'/')+path,location.origin)
       $('visit').href=url
       // Replace the example so switching previews never adds browser history.
       const next=frame.cloneNode(false)

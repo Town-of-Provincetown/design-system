@@ -43,7 +43,7 @@ iframe{position:absolute;inset:0;width:1280px;height:880px;transform-origin:0 0;
 #changes :is(td,th){padding:7px 4px;border-top:1px solid var(--line)}
 #changes th{font-size:13px;color:#566274}
 @media(max-width:460px){#changes summary span{display:none}}
-h1,h2{font-family:var(--wb-head);font-weight:var(--wb-weight);letter-spacing:var(--wb-tracking)}
+h1,h2{font-weight:var(--wb-weight);letter-spacing:var(--wb-tracking)}
 .controls select{max-width:100%;min-width:0}
-#visual label,.controls label:has(#direction){grid-template-columns:auto minmax(0,1fr)}
+#visual label{grid-template-columns:auto minmax(0,1fr)}
 .controls :is(output,select){justify-self:end}

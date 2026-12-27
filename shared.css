@@ -11,33 +11,18 @@ html[data-embed] body:not(.wb) {
   padding:0;margin:0;background:white;--sans:var(--wb-font,Inter,system-ui,sans-serif);
   --sea:var(--wb-navigation);--ppc-focus:var(--wb-navigation);--ppc-action:var(--wb-navigation);
 }
-html[data-embed] main.wrap,html[data-embed] [data-slot=workspace] {
+html[data-embed] main.wrap {
   width:100%;max-width:none;margin:0;padding:0;display:flow-root
 }
 html[data-embed] [data-slot=heading] {margin:0 0 var(--page-gap)}
-html[data-embed] :is([data-slot=features] a,.sheet,button,input,select,textarea,.quiet,[data-slot=rail] a):not(.wb-choices > *, .wb-button, .wb-field *, [data-wb-check], #demo *, .theme *, .home-links>*) {border-radius:var(--page-radius)}
+/* The unused id keeps this rule stronger than a tool's own corner rules. */
+html[data-embed] :is(.sheet,button,input,select,textarea):not(.wb-choices > *, .wb-button, .wb-field *, .home-links>*, #wb-none) {border-radius:var(--page-radius)}
 html[data-embed] :focus-visible {outline-color:var(--wb-navigation)}
-html[data-embed] [data-slot=features] a:hover,html[data-embed] .home-links>*:hover {color:var(--wb-navigation)}
 html[data-embed] .home-links {margin-top:var(--page-gap)}
-html[data-embed] [data-slot=features] {display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(8px,calc(var(--page-gap) / 2),24px)}
-@media(min-width:651px) and (max-width:990px){
-  html[data-embed] [data-slot=features] {grid-template-columns:repeat(2,minmax(0,1fr))}
-}
-@media(min-width:991px){
-  html[data-embed] [data-slot=features] {grid-template-columns:repeat(var(--wb-columns,3),minmax(0,1fr))}
-  html[data-embed] [data-slot=features] h2 {overflow-wrap:anywhere}
-}
-html[data-embed] [data-slot=workspace] main {width:100%;max-width:none;margin:0;padding:0}
-@media(min-width:961px){
-  html[data-embed] [data-slot=workspace] {display:grid;grid-template-columns:min(var(--wb-rail,248px),26%) minmax(0,1fr);gap:var(--page-gap)}
-  html[data-embed] [data-slot=rail] {height:100dvh;padding:0 16px 0 0}
-}
+html[data-embed] .home-links>*:hover {color:var(--wb-navigation)}
 html[data-embed] [data-slot=heading] p {max-width:var(--wb-measure,82ch)}
-/* Earlier shells leave the inset to the tool during a staged rollout. */
-html[data-embed][data-legacy-shell] body {padding:clamp(16px,3vw,80px) clamp(16px,4vw,96px)}
 
-body:not(.wb) :is(main[data-template],.workshop-home) :is(h1,h2,h3) {
-  font-family:var(--wb-head,inherit);
+body:not(.wb) main[data-template] :is(h1,h2,h3) {
   font-weight:var(--wb-weight,inherit);
   letter-spacing:var(--wb-tracking,inherit);
 }

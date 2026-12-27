@@ -1,0 +1,165 @@
+{
+ "families": {
+  "services": [
+   "Bigboard",
+   "Lex",
+   "Bid Manager"
+  ],
+  "land": [
+   "Data Catalog",
+   "Agents",
+   "MacMillan Pier"
+  ],
+  "water": [
+   "Weather Station",
+   "Water Level"
+  ]
+ },
+ "parts": {
+  ".home-links": [
+   "Lex"
+  ],
+  ".project": [
+   "Bid Manager",
+   "Bigboard",
+   "Data Catalog",
+   "Lex",
+   "MacMillan Pier",
+   "WoodBlock"
+  ],
+  ".sheet": [
+   "Lex"
+  ],
+  ".wb-button": [
+   "Agents",
+   "Lex",
+   "Weather Station"
+  ],
+  ".wb-card": [
+   "Lex"
+  ],
+  ".wb-choices": [
+   "Agents",
+   "Bigboard",
+   "Data Catalog",
+   "Lex",
+   "Water Level",
+   "Weather Station"
+  ],
+  ".wb-dialog": [
+   "Lex"
+  ],
+  ".wb-facts": [
+   "Agents"
+  ],
+  ".wb-feedback": [
+   "Lex"
+  ],
+  ".wb-field": [
+   "Lex"
+  ],
+  ".wb-grid": [
+   "Lex"
+  ],
+  ".wb-heading": [
+   "Agents",
+   "Lex",
+   "Weather Station"
+  ],
+  ".wb-key": [
+   "WoodBlock"
+  ],
+  ".wb-link": [
+   "Agents",
+   "Lex"
+  ],
+  ".wb-muted": [
+   "Agents"
+  ],
+  ".wb-notice": [
+   "Lex"
+  ],
+  ".wb-page": [
+   "Agents"
+  ],
+  ".wb-page-title": [
+   "WoodBlock"
+  ],
+  ".wb-popover": [
+   "WoodBlock"
+  ],
+  ".wb-result": [
+   "Lex"
+  ],
+  ".wb-row": [
+   "Agents"
+  ],
+  ".wb-split": [
+   "Agents"
+  ],
+  ".wb-stack": [
+   "Agents"
+  ],
+  ".wb-standalone": [
+   "Agents"
+  ],
+  ".wb-status": [
+   "Lex"
+  ],
+  ".wb-table": [
+   "Agents",
+   "Lex Lean"
+  ],
+  ".wb-tool-grid": [
+   "WoodBlock"
+  ],
+  ".wb-toolbar": [
+   "Lex"
+  ],
+  ".wrap": [
+   "Bigboard",
+   "Data Catalog",
+   "Lex",
+   "MacMillan Pier",
+   "Water Level",
+   "Weather Station",
+   "WoodBlock"
+  ],
+  "[data-slot=heading]": [
+   "Lex"
+  ],
+  "[data-slot=home]": [
+   "WoodBlock"
+  ],
+  "[data-slot=tools]": [
+   "WoodBlock"
+  ],
+  "[data-slot=why]": [
+   "WoodBlock"
+  ],
+  "[data-wb-reading]": [
+   "Bigboard"
+  ],
+  "[data-wb-slide]": [
+   "Agents",
+   "Bigboard",
+   "Weather Station"
+  ]
+ },
+ "waiting": {
+  "--ppc-ident": "Bid Manager holds a full copy of tokens.css. It goes when Bid Manager loads the shared file.",
+  "--ppc-on-town": "Bid Manager holds a full copy of tokens.css. It goes when Bid Manager loads the shared file.",
+  "--ppc-services-duration": "Bid Manager holds a full copy of tokens.css. It goes when Bid Manager loads the shared file.",
+  "--ppc-text-muted": "Bid Manager holds a full copy of tokens.css. It goes when Bid Manager loads the shared file.",
+  "--ppc-water-spark": "Bid Manager holds a full copy of tokens.css. It goes when Bid Manager loads the shared file.",
+  "--ppc-pier-action": "Bid Manager holds a full copy of tokens.css. It goes when Bid Manager loads the shared file.",
+  "--ppc-pier-core": "Bid Manager holds a full copy of tokens.css. It goes when Bid Manager loads the shared file.",
+  "--ppc-pier-light": "Bid Manager holds a full copy of tokens.css. It goes when Bid Manager loads the shared file.",
+  "--ppc-pier-spark": "Bid Manager holds a full copy of tokens.css. It goes when Bid Manager loads the shared file.",
+  "--ppc-parking-action": "Bid Manager holds a full copy of tokens.css. It goes when Bid Manager loads the shared file.",
+  "--ppc-parking-core": "Bid Manager holds a full copy of tokens.css. It goes when Bid Manager loads the shared file.",
+  "--ppc-parking-light": "Bid Manager holds a full copy of tokens.css. It goes when Bid Manager loads the shared file.",
+  "--ppc-parking-spark": "Bid Manager holds a full copy of tokens.css. It goes when Bid Manager loads the shared file.",
+  ".wb-number": "Lex Lean holds a copy of the table styles. It goes when Lex Lean copies them again."
+ }
+}

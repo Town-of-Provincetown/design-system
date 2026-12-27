@@ -17,10 +17,8 @@ jobs:
         with:
           persist-credentials: false
       - run: |
-          python3 -m pip install playwright Pillow
-          python3 bundle.py
+          python3 -m pip install playwright
           export CHROMIUM_EXECUTABLE="$(which google-chrome)"
-          python3 tests/workshop.py
           python3 tests/embedded.py
           python3 tests/kit.py
           bash scripts/pages.sh test
@@ -60,6 +58,9 @@ jobs:
           trap 'kill "$server"' EXIT
           export TOWN_URL=http://127.0.0.1:8792 CHROMIUM_EXECUTABLE="$(which google-chrome)"
           PINNED_CONSUMERS=1 python3 tests/consumers.py
+      - name: Find shared parts that no live page uses
+        run: |
+          python3 scripts/live_parts.py "$(bash scripts/consumers.sh)"
   publish:
     if: github.event_name == 'push' && github.ref == 'refs/heads/production'
     runs-on: ubuntu-latest

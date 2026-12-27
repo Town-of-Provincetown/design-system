@@ -20,12 +20,12 @@ def assets():
     # into an offline download, a tenant application or an operational gauge.
     base = NOTICE + ':root { --wb-radius: %dpx; }\n' % SETTINGS['radius']
     roles = base + between(':root{', '/* Actions')
-    yield 'tools', 'lex-lean/town.css', roles + between('.wb-table{', ':root[data-night]')
+    yield 'tools', 'lex-lean/town.css', roles + between('.wb-table{', '@media(prefers-reduced-motion')
     yield 'water', 'water-level/town.css', (roles + between('/* One choice', '/* Forms')
                                             + between('/* Time presets', '.wb-table td {'))
     yield 'data-catalog', 'browser/town.css', (roles + between('/* One choice', '/* Forms')).rstrip() + '\n'
     yield 'tools', 'bid-manager/src/styles/town.css', NOTICE + TOKENS + roles[len(NOTICE):]
-    yield 'macmillan', 'src/styles/town.css', base + between('/* Dark viewer roles */', '/* Dark viewer example */').split('\n', 1)[1]
+    yield 'macmillan', 'src/styles/town.css', base + KIT[KIT.index('/* Dark viewer roles */'):].split('\n', 1)[1]
     names = dict(abyss='text-primary', magenta='action', magentaHover='action-hover',
                  slate='text-secondary', muted='text-muted', paper='surface-card',
                  fog='surface-page', line='border-default')

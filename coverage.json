@@ -1,0 +1,75 @@
+{
+ "measured": "2026-12-27",
+ "tools": [
+  {
+   "id": "woodblock",
+   "name": "WoodBlock",
+   "pages": 2,
+   "controls": 0,
+   "look": 22
+  },
+  {
+   "id": "bigboard",
+   "name": "Bigboard",
+   "pages": 1,
+   "controls": 2,
+   "look": 21
+  },
+  {
+   "id": "data-catalog",
+   "name": "Data Catalog",
+   "pages": 5,
+   "controls": 100,
+   "look": 33
+  },
+  {
+   "id": "agents",
+   "name": "Agents",
+   "pages": 1,
+   "controls": 92,
+   "look": 76
+  },
+  {
+   "id": "lex",
+   "name": "Lex",
+   "pages": 4,
+   "controls": 11,
+   "look": 0
+  },
+  {
+   "id": "bid-manager",
+   "name": "Bid Manager",
+   "pages": 1,
+   "controls": 0,
+   "look": 0
+  },
+  {
+   "id": "weather-station",
+   "name": "Weather Station",
+   "pages": 3,
+   "controls": 94,
+   "look": 34
+  },
+  {
+   "id": "water-level",
+   "name": "Water Level",
+   "pages": 1,
+   "controls": 100,
+   "look": 54
+  },
+  {
+   "id": "macmillan",
+   "name": "MacMillan Pier",
+   "pages": 1,
+   "controls": 0,
+   "look": 0
+  },
+  {
+   "id": "design-system",
+   "name": "Design System",
+   "pages": 4,
+   "controls": 76,
+   "look": 64
+  }
+ ]
+}
