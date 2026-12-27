@@ -52,7 +52,7 @@ MEASURE = r"""shared => {
     !e.closest('svg,canvas,img,iframe,script,style,template,noscript') && seen(e))
   const styled = e => matches(e) || [...e.style].some(p => LOOK.test(p))
   const controls = all.filter(e => e.matches('button,select,input,textarea,table,summary,dialog,[role=button],[role=tab]'))
-  const part = e => !!e.closest('[data-wb-browse],.wb-choices,.wb-field,.wb-toolbar,.wb-popover') ||
+  const part = e => !!e.closest('[data-wb-browse],.wb-choices,.wb-field,.wb-toolbar,.wb-popover,.wb-trail,.wb-search,.wb-disclosure') ||
     [...e.classList].some(c => c.startsWith('wb-')) || !!e.parentElement?.matches('[data-wb-slide]')
   return {controls:[controls.filter(part).length, controls.length], look:[all.filter(e => !styled(e)).length, all.length]}
 }"""

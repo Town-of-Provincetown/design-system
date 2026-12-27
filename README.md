@@ -42,6 +42,10 @@ Start a part from the need: name the page and the task it serves in the pull req
 
 tool.js connects any tool to WoodBlock and does nothing elsewhere. Its opening comment lists the options. Published tools depend on kit/v1, so keep its class names, attributes and messages compatible. Put a breaking change in a new folder. Primary actions use the shared palette and its matching foreground.
 
+## The WoodBlock shell
+
+WoodBlock loads one stylesheet, [shell.css](kit/v1/shell.css), and ships none of its own. It holds the header, the page box and the frame that a tool runs in. [page-change.css](kit/v1/page-change.css) holds the motion when a person opens another page. **Header transition** in Templates sets its time. [content.css](kit/v1/content.css) holds the words, pictures, news, steps and questions of a page, and any tool can use it.
+
 ## Shared settings
 
 [design-system.json](design-system.json) holds the published settings. [foundations.js](foundations.js) defines the palettes and the motion families. [rules.js](rules.js) sets the range of each setting.

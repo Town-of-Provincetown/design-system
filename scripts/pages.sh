@@ -10,7 +10,7 @@ verify() {
   local files=(index.html system.js tokens.css shared.css design-system.json woodblock.json)
   for f in page.js page.css live.json coverage.json fonts.css assets/inter.woff2 workshop.js styles.css \
     identity.js motion.js embed.js embed.css kit/index.html kit/state/v1.js \
-    kit/v1/{browse,motion,tool}.js kit/v1/{browse,controls,directory,kit,motion}.css \
+    kit/v1/{browse,motion,tool}.js kit/v1/{browse,content,controls,directory,kit,motion,page-change,shell}.css \
     kit/starter/{index.html,app.js,woodblock.json} templates/{index.html,editor.js,editor.css,home.css}; do
     if [[ -f "$dir/$f" ]]; then files+=("$f"); fi
   done

@@ -1,0 +1,28 @@
+/* What moves when a person opens another page. The header holds still: the old
+   page name fades out, the new one fades in after it, and the search box slides
+   to make room. One setting, Header transition, sets the time for all of it.
+   A page opts in by giving its header parts these view-transition names. */
+@media(prefers-reduced-motion:no-preference){
+  ::view-transition-group(*){animation-duration:var(--wb-speed,340ms);animation-timing-function:cubic-bezier(.32,0,.18,1)}
+  ::view-transition-old(root){animation:wb-leave calc(var(--wb-speed,340ms) * 0.529) ease-out both}
+  ::view-transition-new(root){animation:wb-arrive calc(var(--wb-speed,340ms) * 0.676) ease-out both}
+  ::view-transition-old(bar),::view-transition-old(search),::view-transition-old(brand){display:none}
+  ::view-transition-new(bar),::view-transition-new(search),::view-transition-new(brand){animation:none}
+  ::view-transition-group(brand),::view-transition-group(search){overflow:hidden;border-radius:var(--wb-round);background:white}
+  ::view-transition-old(*),::view-transition-new(*){height:100%;object-fit:none;object-position:left center}
+  ::view-transition-old(root),::view-transition-new(root){object-fit:fill}
+  ::view-transition-new(search){outline:1px solid var(--wb-line);outline-offset:-1px;border-radius:var(--wb-round)}
+  ::view-transition-group(tool),::view-transition-group(section){overflow:clip}
+  ::view-transition-group(brand){z-index:2}
+  ::view-transition-group(brand),::view-transition-group(search){outline:1px solid var(--wb-line);outline-offset:-1px}
+  ::view-transition-old(tool),::view-transition-old(section),::view-transition-old(subdivider){animation:wb-leave calc(var(--wb-speed,340ms) * 0.309) linear both}
+  ::view-transition-new(tool),::view-transition-new(section),::view-transition-new(subdivider){animation:wb-arrive calc(var(--wb-speed,340ms) * 0.485) calc(var(--wb-speed,340ms) * 0.368) linear both}
+  .wb-section-change::view-transition-old(tool){display:none}
+  .wb-section-change::view-transition-new(tool){animation:none}
+  ::view-transition-group(shortcut){z-index:2}
+}
+@keyframes wb-arrive{from{opacity:0}}
+@keyframes wb-leave{to{opacity:0}}
+@media(prefers-reduced-motion:reduce){
+  ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}
+}
