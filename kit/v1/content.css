@@ -52,12 +52,35 @@
 /* An example or aside set apart from the text around it. */
 .wb-panel{margin-bottom:28px;padding:21px 24px;background:var(--wb-soft);border-radius:var(--wb-round)}
 .wb-panel .wb-steps{margin:16px 0 0}
+/* Two or more ways to do one thing. Their texts and buttons line up. */
+.wb-panels{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px}
+.wb-panels > .wb-panel{display:grid;grid-template-rows:auto 1fr auto auto;gap:12px;justify-items:start;margin:0;padding:20px}
+
+/* Text to copy exactly: an address, or a pre block of commands. */
+.wb-code{font:500 15px/1.45 ui-monospace,monospace;letter-spacing:-.02em;overflow-wrap:anywhere}
+pre.wb-code{margin:0;padding:12px 14px;white-space:pre-wrap;font-size:13px;line-height:1.5;letter-spacing:-.01em;
+  background:var(--wb-soft);border:1px solid var(--wb-line);border-radius:var(--wb-round)}
+
+/* Numbered steps to follow in order. */
+.wb-instructions{display:grid;gap:8px;margin:0;padding-left:22px;font-size:15px}
+.wb-instructions li::marker{color:var(--wb-muted);font-variant-numeric:tabular-nums}
+
+/* What a row of choices shows, one at a time. On a wide page the space fits
+   the tallest one, so the rest of the page stays still. */
+.wb-panes{display:grid;grid-template-columns:minmax(0,1fr)}
+.wb-panes > *{display:grid;gap:16px;justify-items:start;align-content:start}
+@media(min-width:900px){
+  .wb-panes > *{grid-area:1/1}
+  .wb-panes > [hidden]{display:grid!important;visibility:hidden}
+}
 
 /* A question that opens to its answer. */
 .wb-disclosure{border-bottom:1px solid var(--wb-line)}
 .wb-disclosure:first-of-type{margin-top:24px;border-top:1px solid var(--wb-line)}
+.wb-page > .wb-disclosure{margin-top:0}
 .wb-disclosure summary{display:grid;grid-template-columns:31% 1fr auto;gap:8px;align-items:center;padding:15px 0;list-style:none;cursor:pointer}
 .wb-disclosure summary::-webkit-details-marker{display:none}
+.wb-disclosure summary b:only-child{grid-column:1/3}
 .wb-disclosure summary::after{content:'+';font-size:18px;color:var(--wb-action)}
 .wb-disclosure[open] summary::after{content:'−'}
 .wb-disclosure summary span{font-size:13px;color:var(--wb-muted)}
@@ -66,6 +89,7 @@
 .wb-disclosure > div p{margin-top:0}
 @media(max-width:560px){
   .wb-disclosure summary{grid-template-columns:1fr auto}
+  .wb-disclosure summary b:only-child{grid-column:1}
   .wb-disclosure summary span{grid-row:2}
   .wb-disclosure summary::after{grid-column:2;grid-row:1/3}
 }
