@@ -4,16 +4,9 @@
   {
    "id": "woodblock",
    "name": "WoodBlock",
-   "pages": 2,
-   "controls": 0,
-   "look": 22
-  },
-  {
-   "id": "bigboard",
-   "name": "Bigboard",
-   "pages": 1,
-   "controls": 1,
-   "look": 21
+   "pages": 3,
+   "controls": 100,
+   "look": 100
   },
   {
    "id": "data-catalog",
@@ -46,7 +39,7 @@
   {
    "id": "weather-station",
    "name": "Weather Station",
-   "pages": 3,
+   "pages": 1,
    "controls": 33,
    "look": 29
   },
@@ -68,8 +61,8 @@
    "id": "design-system",
    "name": "Design System",
    "pages": 4,
-   "controls": 76,
-   "look": 64
+   "controls": 78,
+   "look": 65
   }
  ]
 }

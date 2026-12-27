@@ -107,6 +107,8 @@ with sync_playwright() as pw:
     check_directory(browser, origin)
     from state import check_state
     check_state(browser, origin)
+    from tool_page import check_tool_page
+    check_tool_page(browser, origin)
     browser.close()
 server.shutdown()
 print('Tool Kit checks passed')
