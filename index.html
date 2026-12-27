@@ -6,6 +6,7 @@
 <title>Design System · Town of Provincetown</title>
 <link rel="stylesheet" href="kit/v1/kit.css">
 <link rel="stylesheet" href="kit/v1/motion.css">
+<link rel="stylesheet" href="kit/v1/page-change.css">
 <link rel="stylesheet" href="page.css">
 <script defer src="kit/v1/motion.js"></script>
 <script src="system.js"></script>
@@ -45,7 +46,9 @@
       <div class="wb-card wb-stack"><h3>A choice changes</h3><p>A highlight slides to the new choice.</p>
         <div><div class="wb-choices" data-wb-slide role="group" aria-label="Example period"><button aria-pressed="true">Today</button><button aria-pressed="false">Week</button><button aria-pressed="false">Month</button></div></div>
         <p class="wb-muted">280 ms. Used by <span data-used="[data-wb-slide]"></span>.</p></div>
-      <div class="wb-card wb-stack"><h3>The page changes</h3><p>In the header, the old page name fades out and the new one fades in. The search box slides to make room. Everything else stays still.</p>
+      <div class="wb-card wb-stack"><h3>The page changes</h3><p>The old page name fades out, then the new one fades in. The search box slides to make room. Everything else in the header stays still.</p>
+        <div class="crumbs"><strong>Lex</strong><span class="wb-muted">/</span><span class="name" id="crumb" aria-live="polite">Home</span><span class="box">Search</span></div>
+        <div><button class="wb-button" id="turn">Change page</button></div>
         <p class="wb-muted"><span id="speed"></span> ms. Used by WoodBlock.</p></div>
     </div>
     <p class="wb-muted">Motion is off for anyone who asks their device to reduce it.</p></section>

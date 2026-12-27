@@ -1,0 +1,77 @@
+/* Words, pictures and lists on a page. */
+:root{--wb-body:#414b59}
+/* The opening of a home page: one short statement and a paragraph. */
+.wb-lead h1{font-size:clamp(36px,4vw,54px);line-height:1.04}
+.wb-lead p{margin-top:16px;font-size:16px;line-height:1.6;color:var(--wb-body)}
+@media(max-width:560px){.wb-lead p{font-size:14px}}
+
+/* Reading text. */
+.wb-prose p{margin:10px 0;line-height:1.62;color:var(--wb-body)}
+.wb-prose [id]{scroll-margin-top:86px}
+.wb-prose section + section{margin-top:24px;padding-top:24px;border-top:1px solid var(--wb-line)}
+.wb-eyebrow{display:block;margin-bottom:6px;font-size:12px;font-weight:600;color:var(--wb-action)}
+
+/* A picture beside its text. */
+.wb-picture{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:22px;align-items:start}
+.wb-picture img{display:block;width:100%;height:auto}
+.wb-picture p{line-height:1.6;color:var(--wb-body)}
+.wb-picture p + p{margin-top:12px}
+@media(max-width:560px){.wb-picture{grid-template-columns:minmax(0,1fr);gap:16px}}
+
+/* News, newest first. Each row is a link: name, date, then one sentence. */
+.wb-news{margin-top:12px}
+.wb-news > a{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:13px 0;border-top:1px solid var(--wb-line);
+  font-size:13px;color:inherit;text-decoration:none;overflow-wrap:anywhere}
+.wb-news span{grid-row:2;grid-column:1/-1}
+.wb-news time{font-size:12px;color:var(--wb-muted)}
+.wb-news > a:hover{color:var(--wb-action)}
+.wb-news > a:is(:hover,:focus-visible) strong{text-decoration:underline}
+
+/* Links to the parts of a long page. They become chips on a phone. */
+.wb-article{display:grid;grid-template-columns:clamp(160px,16vw,198px) minmax(0,1fr);gap:clamp(24px,3.4vw,44px);align-items:start}
+.wb-contents{position:sticky;top:90px;display:grid;gap:2px;border-left:1px solid var(--wb-line)}
+.wb-contents strong{padding:4px 14px 9px;font-size:12px}
+.wb-contents a{margin-left:-1px;padding:7px 14px;font-size:13px;color:var(--wb-muted);text-decoration:none;border-left:2px solid transparent}
+.wb-contents a:is(:hover,:focus){color:var(--wb-action);border-color:var(--wb-action);background:var(--wb-tint)}
+@media(max-width:840px){
+  .wb-article{display:block}
+  .wb-contents{position:static;display:flex;flex-wrap:wrap;margin-bottom:16px;border:0}
+  .wb-contents strong{display:none}
+  .wb-contents a{border:0;border-radius:var(--wb-inner);background:var(--wb-tint)}
+  .wb-prose [id]{scroll-margin-top:110px}
+}
+
+/* Three ideas or stages side by side. A family colors the line above each. */
+.wb-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:22px;margin:22px 0 26px}
+.wb-steps > *{padding-top:12px;border-top:2px solid var(--wb-line)}
+.wb-steps > [data-family=water]{border-color:var(--ppc-water-action)}
+.wb-steps > [data-family=land]{border-color:var(--ppc-land-action)}
+.wb-steps > [data-family=services]{border-color:var(--ppc-services-action)}
+.wb-steps p{margin:6px 0 0;font-size:13px}
+
+/* An example or aside set apart from the text around it. */
+.wb-panel{margin-bottom:28px;padding:21px 24px;background:var(--wb-soft);border-radius:var(--wb-round)}
+.wb-panel .wb-steps{margin:16px 0 0}
+
+/* A question that opens to its answer. */
+.wb-disclosure{border-bottom:1px solid var(--wb-line)}
+.wb-disclosure:first-of-type{margin-top:24px;border-top:1px solid var(--wb-line)}
+.wb-disclosure summary{display:grid;grid-template-columns:31% 1fr auto;gap:8px;align-items:center;padding:15px 0;list-style:none;cursor:pointer}
+.wb-disclosure summary::-webkit-details-marker{display:none}
+.wb-disclosure summary::after{content:'+';font-size:18px;color:var(--wb-action)}
+.wb-disclosure[open] summary::after{content:'−'}
+.wb-disclosure summary span{font-size:13px;color:var(--wb-muted)}
+.wb-disclosure:is([open],:hover) summary b{color:var(--wb-action)}
+.wb-disclosure > div{padding-bottom:16px}
+.wb-disclosure > div p{margin-top:0}
+@media(max-width:560px){
+  .wb-disclosure summary{grid-template-columns:1fr auto}
+  .wb-disclosure summary span{grid-row:2}
+  .wb-disclosure summary::after{grid-column:2;grid-row:1/3}
+}
+
+.wb-footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;margin-inline:clamp(16px,var(--wb-sides,4vw),96px);
+  padding:18px 0 24px;font-size:12px;color:var(--wb-muted);border-top:1px solid var(--wb-line)}
+.wb-footer a{color:inherit;text-decoration:none}
+.wb-footer a:hover{color:var(--wb-action)}
+.wb-footer[hidden]{display:none}

@@ -2,6 +2,9 @@
 .wb-card h2{font-size:18px}
 .wb-card p{margin-top:4px}
 .reading{font-size:24px;font-variant-numeric:tabular-nums}
+.crumbs{display:flex;align-items:center;gap:8px;font-size:16px;white-space:nowrap}
+.crumbs .name{view-transition-name:section;font-weight:550;letter-spacing:-.035em}
+.crumbs .box{view-transition-name:search;flex:1;margin-left:8px;padding:5px 10px;font-size:13px;color:var(--wb-body);border:1px solid var(--wb-line);border-radius:var(--wb-round)}
 .meter{display:flex;align-items:center;gap:10px}
 .meter i{flex:none;width:min(120px,30vw);height:8px;border-radius:8px;background:linear-gradient(90deg,var(--wb-action) var(--share),var(--wb-line) var(--share))}
 .meter b{font-variant-numeric:tabular-nums}

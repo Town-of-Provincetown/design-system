@@ -1,0 +1,203 @@
+/* The WoodBlock shell: its header, the page box, and the frame a tool runs in.
+   Only WoodBlock loads this file. Tools get their header from WoodBlock. */
+@import url("kit.css");
+@import url("page-change.css");
+@import url("../../templates/home.css");
+:root{
+  --page-x:clamp(16px,var(--wb-sides,4vw),96px);
+  --page-y:clamp(16px,min(var(--wb-vertical,3vw),8dvh),80px);
+}
+body{--gutter:16px}
+@media(max-width:540px){body{--gutter:10px}}
+.wb-skip{position:absolute;left:10px;top:-100px;background:white;padding:10px;z-index:5}
+.wb-skip:focus{top:8px}
+
+/* Page box. A template name on main selects the layout. */
+body > main[data-template]{width:100%;padding:var(--page-y) var(--page-x);background:white}
+body > main[data-template=full]{padding:0}
+[data-template] iframe{display:block;width:100%;height:100%}
+[data-template=full] .wb-fallback{padding:var(--page-y) var(--page-x)}
+
+/* A page of WoodBlock's own scrolls with the window. */
+.wb-embedded.wb-native{height:auto;min-height:100dvh}
+body > main .wb-page{padding:0}
+[data-slot=home] > .wb-strip{grid-column:1/-1}
+@media(max-width:950px){[data-slot=home] > .wb-strip{order:2}}
+
+/* Header */
+.wb-bar{display:flex;align-items:center;justify-content:space-between;margin-inline:var(--gutter)}
+.wb-brand{display:flex;align-items:center}
+#search:not([hidden]){display:flex;align-items:center}
+.wb-menu a:hover{color:var(--wb-action)}
+header{position:sticky;top:0;z-index:3;border-bottom:1px solid var(--wb-line);background:white}
+/* The WoodBlock logo and name look the same on Home and inside every tool. */
+.wb-brand{font-size:20px;font-weight:730;line-height:1;letter-spacing:-.035em;gap:7px}
+.wb-brand span{text-box:trim-both cap alphabetic}
+.wb-brand img{flex:none;width:28px;height:28px;transform:scale(1.2)}
+:is(#tools,#sections){position:relative;min-width:0}
+header{--control-height:46px}
+header details summary{
+ display:flex;align-items:center;height:var(--control-height);padding-inline:10px;
+ background:white;border:1px solid var(--wb-line);border-radius:var(--wb-round);
+}
+header details:is([open],:hover) summary{background:#f6f9ff;border-color:#aebed8;color:var(--wb-action)}
+header details[open] summary{background:var(--wb-tint)}
+@media(prefers-reduced-motion:no-preference){
+ header details summary{transition:background-color var(--wb-interaction,150ms),border-color var(--wb-interaction,150ms),color var(--wb-interaction,150ms)}
+}
+@media(min-width:841px){header details .wb-menu{top:calc(100% + 6px);left:0}}
+:is(#tools,#sections)[open] summary:after{transform:rotate(225deg);margin-bottom:-4px}
+:is(#tools,#sections) .wb-menu{white-space:normal;font-size:14px}
+.wb-menu a:first-child{border-bottom:1px solid var(--wb-line)}
+:is(#tools,#sections) summary{list-style:none}
+:is(#tools,#sections) summary::-webkit-details-marker{display:none}
+:is(#tools,#sections) summary:after{content:'';box-sizing:content-box;display:inline-block;flex:none;width:.32em;height:.32em;margin:0 3px .12em .32em;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+.wb-menu{position:absolute;top:100%;left:-20px;width:255px;max-height:70vh;overflow:auto}
+header .wb-bar{gap:50px;min-height:56px}
+#search{position:relative;font-size:13px;color:var(--wb-body);flex:1 0 82px;container-type:inline-size}
+header summary{cursor:pointer}
+#query{font:inherit;background:white;border:1px solid var(--wb-line);width:100%;min-width:0;height:var(--control-height);border-radius:var(--wb-round);padding:5px 58px 5px 35px;color:var(--wb-ink)}
+#query::placeholder{color:var(--wb-body)}
+#search svg,#search kbd{position:absolute;pointer-events:none}
+#search svg{left:10px}
+#search kbd{right:9px;font-size:11px}
+#results{position:absolute;top:calc(100% + 6px);right:0;width:100%;min-width:min(260px,92vw);max-height:60dvh;overflow:auto;color:var(--wb-ink)}
+#results p{padding:11px}
+@container (width < 190px){#search kbd{display:none}#query{padding-right:5px}}
+@container (width < 112px){#search svg{display:none}#query{padding-left:7px}}
+@media(max-width:600px){#query{font-size:16px}#query::placeholder{font-size:13px}}
+
+.wb-trail{display:flex;align-items:center;gap:.38em;font-size:24px;white-space:nowrap;min-width:0}
+.wb-slash{color:var(--wb-muted);font-weight:300}
+@media(max-width:840px){
+ .wb-trail{font-size:clamp(16px,4.5vw,20px);gap:.32em}
+ header .wb-bar{gap:clamp(10px,calc(10vw - 28px),50px);min-height:54px}
+ header{--control-height:40px}
+ header details summary{padding-inline:6px}
+ :is(#tools,#sections){position:static}
+ .wb-menu{left:auto;right:4%;max-height:65dvh;max-width:92%}
+}
+@media(max-width:359px){header .wb-bar{gap:5px}.wb-trail{font-size:15px}}
+
+.wb-embedded{display:flex;flex-direction:column;height:100dvh}
+.wb-embedded main{flex:1;min-height:0;margin-block:0}
+.wb-embedded > main{width:100%;margin:0;position:relative}
+.wb-embedded iframe{background:white;color-scheme:only light;border:0}
+.wb-embedded footer[hidden]{display:none}
+.wb-fallback{color:var(--wb-muted)}
+.wb-fallback a{display:block;margin-top:12px;color:var(--wb-action)}
+.wb-direct{display:block;padding:10px;font-size:14px}
+#sections summary{font-weight:550;letter-spacing:-.035em}
+#sections .wb-menu a:first-child{border:0}
+#sections .wb-menu [aria-current]{color:var(--wb-action);font-weight:650}
+@media(max-width:970px){
+ .wb-embedded .wb-trail{font-size:20px}
+ .wb-embedded header .wb-bar{gap:14px}
+}
+@media(max-width:840px){
+ /* Small screens keep the logo and give the space to the tool name. */
+ .wb-embedded .wb-word{display:none}
+ .wb-embedded .wb-brand img{width:25px;height:25px}
+ .wb-embedded .wb-trail{font-size:17px}
+ .wb-embedded #search{flex-basis:70px}
+}
+@media(max-width:565px){
+ .wb-embedded .wb-trail{font-size:clamp(13px,3.7vw,17px);gap:.24em}
+ .wb-embedded header .wb-bar{gap:7px}
+ header details summary{padding-inline:4px}
+ .wb-embedded #search{flex-basis:36px}
+ .wb-embedded #search:not(:focus-within) svg{display:block;left:50%;transform:translateX(-50%)}
+ .wb-embedded #search:not(:focus-within) input{color:transparent;padding:0}
+ .wb-embedded #search:not(:focus-within) input::placeholder{color:transparent}
+ .wb-embedded header .wb-bar:has(#search:focus-within) .wb-trail{display:none}
+}
+
+.wb-logo{flex:none;width:2.12em;height:1em;object-fit:contain;margin-right:.24em}
+.wb-embedded .wb-logo{font-size:1em;margin-inline:0 .2em}
+/* For a picture with wide blank margins. */
+.wb-embedded .wb-logo[data-trim]{font-size:1.28em;margin-inline:-.36em -.18em}
+@media(max-width:620px){
+ .wb-logo{font-size:.8em}
+}
+@media(max-width:350px){
+ .wb-embedded .wb-trail{font-size:12px}
+}
+@media(max-width:620px){
+ .wb-embedded .wb-logo[data-trim]{font-size:1em}
+}
+.wb-short-name{display:none}
+@media(max-width:840px){
+ .wb-short-name{display:inline}
+ .wb-short-name+.wb-full-name{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+}
+/* Keep the moving groups on a common horizontal axis. */
+.wb-trail>.wb-slash,.wb-tool-name,.wb-screen-name{height:var(--control-height);display:flex;align-items:center}
+@media (prefers-reduced-motion:no-preference){
+  header{view-transition-name:bar}
+  #tools summary{view-transition-name:brand}
+  .wb-trail>.wb-slash:first-of-type{view-transition-name:divider}
+  .wb-tool-name,#sections summary{view-transition-name:tool}
+  .wb-trail>.wb-slash:nth-of-type(2){view-transition-name:subdivider}
+  .wb-screen-name{view-transition-name:section}
+  #search{view-transition-name:search}
+  #search kbd{view-transition-name:shortcut}
+  header summary:after{transition:transform 200ms ease,margin-bottom 200ms ease}
+  #query{transition:background-color var(--wb-interaction,150ms),color var(--wb-interaction,150ms),border-color var(--wb-interaction,150ms)}
+  @supports selector(details::details-content) and (transition-behavior:allow-discrete){
+    @media(min-width:841px){header details::details-content{transition:content-visibility 105ms allow-discrete}}
+    header details .wb-menu,#results{
+      animation:none;
+      transition:opacity var(--wb-interaction,150ms) ease-out,display 105ms allow-discrete;
+    }
+    header details:not([open]) .wb-menu,#results[hidden]{
+      opacity:0;pointer-events:none;transition-duration:105ms;
+    }
+    @starting-style{
+      header details[open] .wb-menu,#results:not([hidden]){opacity:0}
+    }
+  }
+}
+@media(max-width:365px){
+ .wb-embedded .wb-trail{gap:.14em;font-size:12px}
+ header details summary{padding-inline:2px}
+ .wb-embedded header .wb-bar{gap:4px}
+}
+@media(max-width:565px){
+ .wb-embedded.wb-long .wb-trail{font-size:clamp(11px,3.3vw,17px);gap:.17em}
+ .wb-embedded.wb-long header .wb-bar{gap:4px}
+}
+
+.wb-tool-name,.wb-screen-name{min-width:0}
+#tools{flex:none}
+#tools .wb-menu{left:0;right:auto;width:272px}
+#tools .wb-menu a{display:flex;align-items:center;gap:10px}
+#tools .wb-menu img{flex:none;width:40px;height:21px;object-fit:contain}
+#tools .wb-menu a:first-child img{transform:scale(1.2)}
+@media(max-width:840px){
+ #tools .wb-menu{left:var(--gutter)}
+ #sections .wb-menu{left:min(18vw,calc(100% - 255px - var(--gutter)));right:auto}
+}
+@media(max-width:430px){
+ .wb-embedded .wb-trail{font-size:3.3vw;gap:.17em}
+ .wb-embedded header .wb-bar{gap:4px}
+ .wb-embedded .wb-trail summary:after{margin-inline:3px 2px}
+}
+@media(max-width:350px){
+ .wb-embedded .wb-trail,.wb-embedded.wb-long .wb-trail{font-size:10.7px}
+ .wb-embedded .wb-trail .wb-logo{font-size:.86em}
+ .wb-embedded header .wb-bar{gap:3px}
+ .wb-embedded #search{flex-basis:32px}
+}
+.wb-progress{position:absolute;inset:0;display:grid;align-content:center;justify-items:center;gap:10px;background:white}
+.wb-progress a{color:var(--wb-action)}
+.wb-embedded main:focus{outline:none}
+@media print{
+  body.wb-embedded{height:auto;display:block}
+  .wb-embedded header{display:none}
+  .wb-embedded main iframe{height:95vh}
+}
+
+html[data-still] header *,html[data-still] header *::after{transition:none!important;animation:none!important}
+@media(prefers-reduced-motion:reduce){
+  header *,header *::after{transition:none!important;animation:none!important}
+}

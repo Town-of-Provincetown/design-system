@@ -12,7 +12,7 @@
    "id": "bigboard",
    "name": "Bigboard",
    "pages": 1,
-   "controls": 2,
+   "controls": 1,
    "look": 21
   },
   {
@@ -47,8 +47,8 @@
    "id": "weather-station",
    "name": "Weather Station",
    "pages": 3,
-   "controls": 94,
-   "look": 34
+   "controls": 33,
+   "look": 29
   },
   {
    "id": "water-level",

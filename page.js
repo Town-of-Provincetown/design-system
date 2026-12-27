@@ -11,6 +11,12 @@
 
   const level = $('#level')
   if (level) $('#update').onclick = () => { level.textContent = level.textContent === '8.42' ? '8.47' : '8.42' }
+  const crumb = $('#crumb')
+  if (crumb) $('#turn').onclick = () => {
+    const change = () => { crumb.textContent = crumb.textContent === 'Home' ? 'Rule Lab' : 'Home' }
+    if (document.startViewTransition) document.startViewTransition(change)
+    else change()
+  }
   for (const group of document.querySelectorAll('[data-wb-slide]')) group.onclick = e => {
     if (e.target.tagName !== 'BUTTON') return
     for (const b of group.children) b.setAttribute('aria-pressed', b === e.target)
