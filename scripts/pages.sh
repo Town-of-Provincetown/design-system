@@ -6,24 +6,14 @@ remote_hold() { git ls-remote origin refs/tags/production-hold | cut -f1; }
 read_live() { curl -fsS --max-time 20 "$url/$1?check=$GITHUB_RUN_ID-$RANDOM"; }
 verify() {
   local dir=$1 prefix=$2 f
-  local files=(index.html workshop.js styles.css tokens.css identity.js motion.js assets/archivo.woff2)
-  if [[ -f "$dir/fonts.css" ]]; then files+=(fonts.css); fi
-  if [[ -f "$dir/system.js" ]]; then
-    files+=(system.js design-system.json shared.css templates/index.html templates/editor.js templates/editor.css)
-  fi
-  if [[ -f "$dir/woodblock.json" ]]; then files+=(woodblock.json embed.js embed.css); fi
-  if grep -qs 'templates/home.css' "$dir/shared.css"; then
-    files+=(templates/home.css kit/v1/directory.css)
-  fi
-  if grep -qs 'controls.css' "$dir/shared.css"; then files+=(kit/v1/controls.css); fi
-  if [[ -f "$dir/kit/v1/browse.js" ]]; then
-    files+=(kit/v1/browse.js kit/v1/browse.css templates/browse/index.html templates/browse/demo.js)
-  fi
-  if [[ -f "$dir/kit/v1/motion.js" ]]; then files+=(kit/v1/motion.js kit/v1/motion.css); fi
-  if [[ -f "$dir/kit/state/v1.js" ]]; then files+=(kit/state/v1.js); fi
-  if [[ -f "$dir/kit/index.html" ]]; then
-    files+=(kit/index.html kit/page.css kit/v1/tool.js kit/v1/kit.css kit/starter/index.html kit/starter/app.js kit/starter/woodblock.json)
-  fi
+  # A prior release can hold files that this one retired, and the reverse.
+  local files=(index.html system.js tokens.css shared.css design-system.json woodblock.json)
+  for f in page.js page.css live.json coverage.json fonts.css assets/inter.woff2 workshop.js styles.css \
+    identity.js motion.js embed.js embed.css kit/index.html kit/state/v1.js \
+    kit/v1/{browse,motion,tool}.js kit/v1/{browse,controls,directory,kit,motion}.css \
+    kit/starter/{index.html,app.js,woodblock.json} templates/{index.html,editor.js,editor.css,home.css}; do
+    if [[ -f "$dir/$f" ]]; then files+=("$f"); fi
+  done
   for f in "${files[@]}"; do
     read_live "$prefix$f" | cmp - "$dir/$f" || return 1
   done

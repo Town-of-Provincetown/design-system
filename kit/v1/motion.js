@@ -2,12 +2,6 @@
 // Motion never determines a value, handles a click, or delays an update.
 (() => {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)')
-  // Initial checks and restored form state should be immediately legible.
-  document.addEventListener('change', event => {
-    const box = event.target
-    if (box.matches('input[data-wb-check]'))
-      box.toggleAttribute('data-wb-draw', box.checked && !reduced.matches)
-  }, true)
   for (const value of document.querySelectorAll('[data-wb-reading]')) {
     let previous = value.textContent
     new MutationObserver(() => {

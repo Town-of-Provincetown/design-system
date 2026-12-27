@@ -1,49 +1,54 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Design System · Provincetown Public Code</title>
-    <link rel="stylesheet" href="styles.css" />
-  <script src="system.js"></script>
-<script src="kit/v1/tool.js"></script>
-<script src="embed.js" data-page="workshop"></script>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Design System · Town of Provincetown</title>
+<link rel="stylesheet" href="kit/v1/kit.css">
+<link rel="stylesheet" href="kit/v1/motion.css">
+<link rel="stylesheet" href="page.css">
+<script defer src="kit/v1/motion.js"></script>
+<script src="system.js"></script>
+<!-- Old links to retired sections open Home. -->
+<script src="kit/v1/tool.js" data-tool="design-system" data-views="motion directions studies mix saved"></script>
+<script defer src="page.js"></script>
 </head>
-  <body>
-    <header>
-      <div class="wrap mast">
-        <a
-          class="brand"
-          href="#home"
-          aria-label="Design System home"
-        >
-          <svg viewBox="0 0 48 44" width="44" aria-hidden="true">
-            <path
-              fill="currentColor"
-              d="M8 18a16 16 0 0 1 32 0Q33 21 24 17T8 18"
-            />
-            <path
-              d="M2 24q10-5 22 0t22 0M2 32q10-5 22 0t22 0M2 40q10-5 22 0t22 0"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="4.6"
-            />
-          </svg>
-          <span>Provincetown <b>Public Code</b></span></a
-        >
-        <nav aria-label="Design workshop">
-          <a href="#motion">Color &amp; motion</a
-          ><a href="#directions">Directions</a><a href="#studies">App studies</a
-          ><a href="#mix">Mix &amp; match</a>
-        </nav>
-        <button id="saved"></button>
-      </div>
-    </header>
-    <main class="wrap" id="main"></main>
-    <dialog id="modal" aria-labelledby="modal-title"></dialog>
-    <div id="notice" role="status"></div>
-    <script src="identity.js"></script>
-    <script src="motion.js"></script>
-    <script src="workshop.js"></script>
-  </body>
+<body class="wb">
+<header class="wb-standalone" data-standalone><strong>Design System</strong>
+  <nav class="wb-row"><a href="#home">Home</a><a href="#motion">Color and Motion</a><a href="kit/">Tool Kit</a><a href="templates/">Templates</a></nav></header>
+
+<main class="wb-page" id="home">
+  <div class="wb-heading"><div><h1>Design System</h1>
+    <p>The shared look of WoodBlock and its tools, and where each part is used.</p></div></div>
+  <div class="wb-grid">
+    <a class="wb-card" href="#motion" data-section="motion"><h2>Color and Motion</h2><p>The three color families, and what moves when something changes.</p></a>
+    <a class="wb-card" href="kit/" data-section="kit"><h2>Tool Kit</h2><p>Buttons, fields, tables and layouts, and the tools that use each one.</p></a>
+    <a class="wb-card" href="templates/" data-section="templates"><h2>Templates</h2><p>Try a typeface, color or spacing on the real pages before proposing it.</p></a>
+  </div>
+  <section class="wb-stack"><h2>How much of each tool comes from here</h2>
+    <p class="wb-muted">The goal is 100% for every tool. A weekly check reports any tool that slips.</p>
+    <table class="wb-table"><thead><tr><th scope="col">Tool</th><th scope="col">Buttons, fields and tables</th><th scope="col">Everything on the page</th></tr></thead><tbody id="coverage"></tbody></table>
+    <p class="wb-muted" id="measured"></p>
+  </section>
+</main>
+
+<main class="wb-page" id="motion" hidden>
+  <div class="wb-heading"><div><h1>Color and Motion</h1><p>Each tool belongs to a color family. Motion marks one change and then stops.</p></div></div>
+  <section class="wb-stack"><h2>Color families</h2>
+    <p class="wb-muted">The darkest color is for text and buttons. The brighter ones tint tiles and artwork.</p>
+    <div class="wb-grid" id="families"></div></section>
+  <section class="wb-stack"><h2>Motion</h2>
+    <div class="wb-grid">
+      <div class="wb-card wb-stack"><h3>A reading changes</h3><p>The old value fades into the new one. The unit stays still.</p>
+        <div class="wb-row"><strong class="reading"><span data-wb-reading id="level" aria-live="polite">8.42</span> ft</strong><button class="wb-button" id="update">Update</button></div>
+        <p class="wb-muted">180 ms. Used by <span data-used="[data-wb-reading]"></span>.</p></div>
+      <div class="wb-card wb-stack"><h3>A choice changes</h3><p>A highlight slides to the new choice.</p>
+        <div><div class="wb-choices" data-wb-slide role="group" aria-label="Example period"><button aria-pressed="true">Today</button><button aria-pressed="false">Week</button><button aria-pressed="false">Month</button></div></div>
+        <p class="wb-muted">280 ms. Used by <span data-used="[data-wb-slide]"></span>.</p></div>
+      <div class="wb-card wb-stack"><h3>The page changes</h3><p>In the header, the old page name fades out and the new one fades in. The search box slides to make room. Everything else stays still.</p>
+        <p class="wb-muted"><span id="speed"></span> ms. Used by WoodBlock.</p></div>
+    </div>
+    <p class="wb-muted">Motion is off for anyone who asks their device to reduce it.</p></section>
+</main>
+</body>
 </html>

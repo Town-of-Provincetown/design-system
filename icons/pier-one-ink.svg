@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 224 224" role="img" aria-label="Pier map"><defs></defs><g><path d="M81 52L144 78V203L81 177Z" fill="#202220"/>
-  <path d="M81 52L31 72Q17 77 17 94V187Q17 204 34 197L81 177Z" fill="#202220" stroke="white" stroke-width="5" stroke-linejoin="round"/>
-  <path d="M144 78L190 59Q207 52 207 72V162Q207 177 193 183L144 203Z" fill="#202220" stroke="white" stroke-width="5" stroke-linejoin="round"/>
-  <path d="M17 126L81 91L144 128L207 106V128L144 154L81 119L17 154Z" fill="white" opacity="1"/>
-  <path d="M42 163L81 143L112 158" stroke="white" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="1 14"/></g>
-  <g><path fill="#202220" stroke="white" stroke-width="5" stroke-linejoin="round" d="M113 15C81 15 58 38 58 68C58 98 88 126 106 147Q113 155 120 147C139 125 168 99 168 68C168 38 145 15 113 15Z"/>
-  <path d="M65 94Q112 60 161 94C151 115 133 132 120 147Q113 155 106 147C88 127 75 115 65 94Z" fill="#202220"/>
-  <circle cx="113" cy="68" r="22" fill="white"/></g></svg>

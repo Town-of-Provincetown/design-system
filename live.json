@@ -1,0 +1,149 @@
+{
+ "families": {
+  "services": [
+   "Bigboard",
+   "Lex",
+   "Bid Manager"
+  ],
+  "land": [
+   "Data Catalog",
+   "Agents",
+   "MacMillan Pier"
+  ],
+  "water": [
+   "Weather Station",
+   "Water Level"
+  ]
+ },
+ "parts": {
+  ".home-links": [
+   "Lex"
+  ],
+  ".project": [
+   "Bid Manager",
+   "Bigboard",
+   "Data Catalog",
+   "Lex",
+   "MacMillan Pier",
+   "WoodBlock"
+  ],
+  ".sheet": [
+   "Lex"
+  ],
+  ".wb-button": [
+   "Agents",
+   "Lex",
+   "Weather Station"
+  ],
+  ".wb-card": [
+   "Lex"
+  ],
+  ".wb-choices": [
+   "Agents",
+   "Bigboard",
+   "Data Catalog",
+   "Lex",
+   "Water Level",
+   "Weather Station"
+  ],
+  ".wb-dialog": [
+   "Lex"
+  ],
+  ".wb-facts": [
+   "Agents"
+  ],
+  ".wb-feedback": [
+   "Lex"
+  ],
+  ".wb-field": [
+   "Lex"
+  ],
+  ".wb-grid": [
+   "Lex"
+  ],
+  ".wb-heading": [
+   "Agents",
+   "Lex",
+   "Weather Station"
+  ],
+  ".wb-key": [
+   "WoodBlock"
+  ],
+  ".wb-link": [
+   "Agents",
+   "Lex"
+  ],
+  ".wb-muted": [
+   "Agents"
+  ],
+  ".wb-notice": [
+   "Lex"
+  ],
+  ".wb-page": [
+   "Agents"
+  ],
+  ".wb-page-title": [
+   "WoodBlock"
+  ],
+  ".wb-popover": [
+   "WoodBlock"
+  ],
+  ".wb-result": [
+   "Lex"
+  ],
+  ".wb-row": [
+   "Agents"
+  ],
+  ".wb-split": [
+   "Agents"
+  ],
+  ".wb-stack": [
+   "Agents"
+  ],
+  ".wb-standalone": [
+   "Agents"
+  ],
+  ".wb-status": [
+   "Lex"
+  ],
+  ".wb-table": [
+   "Agents",
+   "Lex Lean"
+  ],
+  ".wb-tool-grid": [
+   "WoodBlock"
+  ],
+  ".wb-toolbar": [
+   "Lex"
+  ],
+  ".wrap": [
+   "Bigboard",
+   "Data Catalog",
+   "Lex",
+   "MacMillan Pier",
+   "Water Level",
+   "Weather Station",
+   "WoodBlock"
+  ],
+  "[data-slot=heading]": [
+   "Lex"
+  ],
+  "[data-slot=home]": [
+   "WoodBlock"
+  ],
+  "[data-slot=tools]": [
+   "WoodBlock"
+  ],
+  "[data-slot=why]": [
+   "WoodBlock"
+  ],
+  "[data-wb-reading]": [
+   "Bigboard"
+  ],
+  "[data-wb-slide]": [
+   "Agents",
+   "Bigboard",
+   "Weather Station"
+  ]
+ }
+}

@@ -1,4 +1,4 @@
-  const {themes, families, palettes, accentOf} = require('./foundations.js')
+  const {families, palettes} = require('./foundations.js')
   const rules = {
     sides: ['Side padding',2,7,.5,'vw'],
     vertical: ['Top and bottom padding',1,6,.5,'vw'],
@@ -9,9 +9,9 @@
     columns: ['Feature columns',2,4,1,''],
     measure: ['Reading width',52,96,2,'ch'],
     rail: ['Sidebar width',192,288,8,'px'],
-    font: ['Typeface',[...themes.map(t=>t.head),'System','Georgia']],
+    font: ['Typeface',['Inter','System','Georgia']],
     motion: ['Interaction',families.map(t=>t.id)],
-    accent: ['Palette',[...palettes.map(accentOf),'#08716c','#864020','#633795']]
+    accent: ['Palette',palettes.map(t=>t.action.toLowerCase())]
   }
   const valid = v => v && typeof v==='object' && Object.keys(v).length===Object.keys(rules).length && Object.entries(rules).every(([k,[,min,max,step]])=>
     Array.isArray(min) ? min.includes(v[k]) :

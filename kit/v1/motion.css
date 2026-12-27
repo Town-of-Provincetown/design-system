@@ -1,35 +1,10 @@
-/* Attach to the value, the exclusive button group, or the native checkbox. */
+/* Attach to a changing value or a group of buttons with one choice. */
 @import url("../../tokens.css");
 
 [data-wb-reading] {
   position: relative;
   font-variant-numeric: tabular-nums;
   color: var(--ppc-water-action);
-}
-@media (forced-colors: none) {
-  input[type=checkbox][data-wb-check]:not(:indeterminate) {
-    appearance: none;
-    display: inline-grid;
-    place-items: center;
-    width: 18px;
-    height: 18px;
-    min-height: 0;
-    padding: 0;
-    border: 1px solid currentColor;
-    border-radius: 4px;
-    cursor: pointer;
-    color: var(--ppc-services-action,#b2174b);
-    background: white;
-  }
-  input[type=checkbox][data-wb-check]:checked:not(:indeterminate) { background: var(--ppc-services-action,#b2174b); }
-  input[data-wb-check]:checked::before {
-    content: "";
-    width: 14px;
-    height: 14px;
-    background: white;
-    clip-path: polygon(3% 51%,17% 37%,39% 60%,82% 13%,96% 27%,39% 88%);
-  }
-  input[data-wb-check]:disabled { opacity: .5; cursor: default; }
 }
 @media (prefers-reduced-motion: no-preference) {
   [data-wb-reading][data-wb-before]::before {
@@ -48,9 +23,6 @@
   [data-wb-slide] > button[data-wb-from=right] {
     animation-direction: reverse;
   }
-  input[data-wb-check][data-wb-draw]:checked::before {
-    animation: wb-draw var(--ppc-services-duration) var(--ppc-ease);
-  }
 }
 @keyframes wb-out { to { opacity: 0 } }
 @keyframes wb-in { from { color: transparent } }
@@ -61,8 +33,4 @@
   }
   from { background-position: 100% 0; }
   to { background-position: 0 0; }
-}
-@keyframes wb-draw {
-  from { clip-path: polygon(3% 51%,17% 37%,17% 37%,17% 37%,3% 51%,3% 51%) }
-  40% { clip-path: polygon(3% 51%,17% 37%,39% 60%,39% 60%,39% 88%,39% 88%) }
 }

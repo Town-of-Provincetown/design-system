@@ -38,28 +38,21 @@ with sync_playwright() as pw:
     # Text and control colors meet 4.5:1 and 3:1 against their backgrounds.
     p = browser.new_page()
     p.goto(origin)
-    # Exercise actual changes, including the pseudo-elements on native controls.
-    p.evaluate("""() => {
-      window.effects = {}
-      document.addEventListener('animationstart', e => effects[e.animationName] = e.elapsedTime)
-    }""")
+    p.goto(origin + '../#motion')
+    # Exercise actual changes, including the pseudo-element on the old value.
+    p.evaluate("""() => document.addEventListener('animationstart', e => effects[e.animationName] = e.elapsedTime)""")
     for preference in ('no-preference', 'reduce'):
         p.emulate_media(reduced_motion=preference)
         p.evaluate('window.effects = {}')
-        p.locator('#update-level').click()
-        p.locator('.family-examples [aria-pressed=false]').first.click()
-        selected = p.locator('.family-examples [aria-pressed=true]')
-        assert selected.evaluate("e=>getComputedStyle(e,'::after').content") == 'none'
-        box = p.locator('.family-examples input')
-        box.uncheck()
-        box.check()
-        assert box.is_checked()
+        p.locator('#update').click()
+        p.locator('.wb-choices [aria-pressed=false]').first.click()
         if preference == 'reduce':
             p.wait_for_timeout(100)
             assert p.evaluate('Object.keys(effects)') == []
         else:
-            p.wait_for_function("['wb-out','wb-in','wb-slide','wb-draw'].every(k=>k in effects)", timeout=4000)
+            p.wait_for_function("['wb-out','wb-in','wb-slide'].every(k=>k in effects)", timeout=4000)
             assert p.locator('#level').inner_text() == '8.47'
+    p.goto(origin)
     contrast = """() => {
       const rgb = c => { const x = document.createElement('canvas').getContext('2d', {willReadFrequently:true})
         x.fillStyle = c; x.fillRect(0,0,1,1); return [...x.getImageData(0,0,1,1).data].slice(0,3) }
@@ -75,11 +68,6 @@ with sync_playwright() as pw:
     disabled = p.locator('.wb-button:disabled').first
     assert disabled.is_disabled()
     assert disabled.evaluate('el=>getComputedStyle(el).cursor') == 'not-allowed'
-    overlay = p.locator('.wb-overlay a')
-    p.keyboard.press('Tab')
-    overlay.focus()
-    assert overlay.evaluate('el=>getComputedStyle(el).outlineColor') == 'rgb(253, 230, 138)'
-    assert overlay.evaluate('el=>getComputedStyle(el).transitionDuration') == '0s'
     for accent in p.evaluate('designSystem.schema.accent[2]'):
         p.evaluate('accent=>designSystem.save({...designSystem.defaults,accent})', accent)
         low = p.evaluate(contrast)
@@ -95,13 +83,13 @@ with sync_playwright() as pw:
         else:
             sample.goto(origin)
             surface = sample
-        group = surface.locator('.family-examples .wb-choices')
+        group = surface.locator('.wb-choices').first
         for radius in (0, 8, 18):
             group.evaluate('(el,r)=>el.ownerDocument.defaultView.designSystem.save({...el.ownerDocument.defaultView.designSystem.defaults,radius:r})',radius)
             assert group.evaluate('el=>getComputedStyle(el).borderRadius') == f'{radius}px'
             assert group.evaluate('el=>getComputedStyle(el.firstElementChild).borderRadius') == f'{max(0,radius-2)}px'
         sample.close()
-    for path, selector in (('../', '.btn'), ('../templates/', '#export'), ('../templates/browse/', '.intro input')):
+    for path, selector in (('../', '.wb-card'), ('../templates/', '#export'), ('../tests/browse/', '.intro input')):
         sample = browser.new_page()
         sample.goto(origin + path)
         for r in (0, 8, 18):

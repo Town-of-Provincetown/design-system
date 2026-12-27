@@ -12,9 +12,9 @@ EMBEDDED = [
     ('bigboard', '#refresh', 0),
     ('data-catalog', '.intro .finder input', 0),
     ('lex/catalog', '.catalog .book', 0),
-    ('design-system/kit', '.family-examples .wb-choices button', 2),
+    ('design-system/kit', '.wb-choices button', 2),
     ('design-system/templates', '#export', 0),
-    ('design-system', '.btn', 0),
+    ('design-system', '.wb-card', 0),
 ]
 
 
@@ -39,8 +39,8 @@ def check_frames(context):
             if tool=='bigboard':
                 expect(frame.locator('#views button').first).to_have_css('border-top-left-radius', f'{max(0,r-2)}px')
         editor.evaluate('''() => designSystem.save({...designSystem.defaults,
-            gap:40,accent:'#08716c',font:'Georgia',motion:'land'})''')
-        for role,value in [('gap','40px'),('accent','#08716c'),('interaction','280ms'),('font','Georgia,serif')]:
+            gap:40,accent:'#007351',font:'Georgia',motion:'land'})''')
+        for role,value in [('gap','40px'),('accent','#007351'),('interaction','280ms'),('font','Georgia,serif')]:
             expect(frame.locator('html')).to_have_css('--wb-'+role,value)
         print('Draft propagation passed',tool,flush=True)
         page.close()
@@ -61,13 +61,13 @@ def water_fixture(route):
 
 def check_standalone(context):
     page = context.new_page()
-    for path,selector in [('tools/harbor-tools.html', '.wb-launcher #launch-links a'),
+    for path,selector in [('tools/harbor-tools.html', '#launch-links a'),
                           ('tools/lex-lean/', 'td[data-label]'),
                           ('tools/bid-manager/', 'button'),
                           ('tools/bigboard/', '#refresh'),
                           ('data-catalog/', 'input'),
-                          ('design-system/', '.wb-button'),
-                          ('design-system/templates/browse/', '.intro input'),
+                          ('design-system/', '#coverage tr'),
+                          ('design-system/tests/browse/', '.intro input'),
                           ('woodblock/', '.wb-tool-grid > a'),
                           ('macmillan/', '#public-modes')]:
         if FIXTURES and path in ('tools/harbor-tools.html', 'tools/bid-manager/', 'macmillan/', 'data-catalog/'):
