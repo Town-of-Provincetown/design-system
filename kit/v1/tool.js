@@ -7,19 +7,25 @@
 // data-section  The section this document shows. Defaults to home.
 // data-views    Other sections shown by this same document, chosen by #hash.
 //
+// data-opens-in="woodblock"  Opens WoodBlock at the same section when a person
+//               opens this page by itself. Leave it out to keep the page.
+//
 // Links to another section keep a normal href for standalone use and add
-// data-section="map" for use inside the shell. Outside the shell this script
-// changes nothing.
+// data-section="map" for use inside the shell.
+//
+// ?embed=woodblock is for the shell only. Another site, such as Notion, frames
+// the page with ?embed=page: the same look, with no messages to the shell.
 (() => {
   const script = document.currentScript
   const params = new URLSearchParams(location.search)
-  const embedded = params.get('embed') === 'woodblock'
+  const embed = params.get('embed')
+  const embedded = embed === 'woodblock'
   const valid = path => typeof path === 'string' && path.length <= 160 &&
     /^[a-z0-9-]+(?:\/[a-z0-9-]+){0,2}$/i.test(path)
 
-  if (embedded) {
+  if (embedded || embed === 'page') {
     const root = document.documentElement
-    root.dataset.embed = 'woodblock'
+    root.dataset.embed = embed
     root.style.colorScheme = 'only light'
     const hide = document.createElement('style')
     hide.textContent = 'html[data-embed] [data-standalone]{display:none!important}'
@@ -111,6 +117,15 @@
     if (first !== section && !views.includes(first)) return false
     if (path !== route()) replaceHash(first === section ? detail.join('/') : path)
     return true
+  }
+  // Only a published page that a person opened by itself moves. A framed page,
+  // a preview copy, a downloaded file and a local server all stay.
+  if (script.dataset.opensIn === 'woodblock' && !embed && window.top === window &&
+      location.hostname === 'town-of-provincetown.github.io' &&
+      !/\/(?:staging|development)\//.test(location.pathname)) {
+    const path = route()
+    location.replace('/woodblock/#/' + id + (path === 'home' ? '' : '/' + path))
+    return
   }
   // Let an in-page link such as #map work without extra markup.
   const follow = url => {

@@ -61,7 +61,7 @@ MEASURE = r"""shared => {
 def pages(checkouts):
     listed = json.loads((checkouts/'woodblock/tools.json').read_text())
     listed = listed if isinstance(listed, list) else listed['tools']
-    yield 'woodblock', 'WoodBlock', ['/woodblock/', '/woodblock/about.html']
+    yield 'woodblock', 'WoodBlock', ['/woodblock/', '/woodblock/about.html', '/woodblock/#/bigboard']
     for tool in listed:
         if tool['id'] == 'pierkeeper':
             continue
@@ -81,7 +81,8 @@ async def measure(browser, path):
     page = await browser.new_page(viewport={'width': 1440, 'height': 900}, reduced_motion='reduce')
     await page.goto(BASE+path, wait_until='domcontentloaded', timeout=45000)
     frame = page.main_frame
-    if '#/' in path:
+    # BigBoard is WoodBlock's own page. Tools open in a frame.
+    if '#/' in path and path != '/woodblock/#/bigboard':
         await page.locator('main iframe').wait_for(timeout=20000)
         frame = await (await page.locator('main iframe').element_handle()).content_frame()
         await frame.wait_for_load_state('load')

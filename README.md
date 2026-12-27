@@ -68,6 +68,12 @@ The publisher archives the prior verified site before upload and checks the new 
 
 WoodBlock opens each section with `?embed=woodblock`. See the [manifest](woodblock.json). Run `python3 tests/embedded.py` and `python3 tests/kit.py` before a pull request.
 
+People open a tool inside WoodBlock. Three rules in [tool.js](kit/v1/tool.js) cover the other ways to reach it:
+
+- Another site, such as Notion, frames the tool with `?embed=page`. It looks the same as inside WoodBlock and hides parts marked `data-standalone`. Keep `?embed=woodblock` for the shell.
+- Add `data-opens-in="woodblock"` to the script tag when the tool no longer needs a standalone version. A person who opens the page by itself then goes to the same section in WoodBlock.
+- Framed pages, staging and development copies, downloaded files and local servers never move. Change any site that frames the tool to `?embed=page` first.
+
 ## Templates
 
 ### Browse
