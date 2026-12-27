@@ -39,7 +39,6 @@ jobs:
           path: fixtures/tools
           sparse-checkout: |
             bigboard
-            harbormaster-forecast
             lex-lean
       - uses: actions/checkout@v4
         with:
@@ -54,7 +53,7 @@ jobs:
           mkdir "$root/tools"
           ln -s "$PWD" "$root/design-system"
           ln -s "$PWD/fixtures/shell/site" "$root/woodblock"
-          ln -s "$PWD/fixtures/tools/"{bigboard,harbormaster-forecast,lex-lean} "$root/tools/"
+          ln -s "$PWD/fixtures/tools/"{bigboard,lex-lean} "$root/tools/"
           ln -s "$PWD/fixtures/gauge/water-level" "$root/tools/"
           python3 -m http.server 8792 --bind 127.0.0.1 --directory "$root" &
           server=$!

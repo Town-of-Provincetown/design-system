@@ -12,7 +12,6 @@ EMBEDDED = [
     ('bigboard', '#refresh', 0),
     ('data-catalog', '.intro .finder input', 0),
     ('lex/catalog', '.catalog .book', 0),
-    ('harbormaster-forecast', '#share-view', 0),
     ('design-system/kit', '.family-examples .wb-choices button', 2),
     ('design-system/templates', '#export', 0),
     ('design-system', '.btn', 0),
@@ -66,7 +65,6 @@ def check_standalone(context):
                           ('tools/lex-lean/', 'td[data-label]'),
                           ('tools/bid-manager/', 'button'),
                           ('tools/bigboard/', '#refresh'),
-                          ('tools/harbormaster-forecast/', '#share-view'),
                           ('data-catalog/', 'input'),
                           ('design-system/', '.wb-button'),
                           ('design-system/templates/browse/', '.intro input'),
@@ -123,7 +121,6 @@ if __name__ == '__main__':
                 page = ctx.new_page()
                 page.goto(BASE+'/tools/harbor-tools.html')
                 expect(page.locator('#launch-links a[href="water-level/"]')).to_be_visible()
-                expect(page.locator('#launch-links a[href="harbormaster-forecast/"]')).to_be_visible()
                 expect(page.locator('#saved-views a')).to_have_count(3)
                 ctx.close()
         browser.close()
