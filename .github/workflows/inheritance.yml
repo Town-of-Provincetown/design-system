@@ -20,7 +20,7 @@ jobs:
       - name: Exercise deployed tools at desktop and phone widths
         if: always()
         run: CHROMIUM_EXECUTABLE="$(which google-chrome)" python3 tests/consumers.py
-      - name: Report orphans and any tool that lost coverage
+      - name: Report where parts are used and any tool that lost coverage
         if: always()
         run: |
           checkouts=$(bash scripts/consumers.sh)

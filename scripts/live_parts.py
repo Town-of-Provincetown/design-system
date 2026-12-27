@@ -1,9 +1,9 @@
-"""Fail when a shared part has no live page using it.
+"""List which tools use each shared part.
 
 Usage: python3 scripts/live_parts.py CHECKOUTS [--write]
 CHECKOUTS holds production checkouts of woodblock, tools, lex, data-catalog and
 macmillan. --write refreshes the "Used by" list that the Design System shows.
-Parts named under "waiting" in live.json may stay until the reason ends.
+This is a report. An unused part is fine: a design can come before its first page.
 """
 import json
 import re
@@ -80,7 +80,6 @@ def parts():
 
 def main():
     checkouts = Path(sys.argv[1]).resolve()
-    record = json.loads((ROOT/'live.json').read_text())
     found, css = parts()
     text, copies, families = {}, {}, {}
     for name, folder, family in sources(checkouts):
@@ -103,20 +102,12 @@ def main():
                       and re.search(rf'/vendor/{short}', t) and n not in users]
         if users or inside:
             used[part] = sorted(users)
-    waiting = record['waiting']
-    orphans = sorted(set(found)-set(used)-set(waiting))
-    done = sorted(k for k in waiting if k in used or k not in found)
     if '--write' in sys.argv:
         shown = {k: v for k, v in sorted(used.items()) if v and k[0] in '.['}
-        (ROOT/'live.json').write_text(json.dumps(
-            {'families': families, 'parts': shown, 'waiting': waiting}, indent=1)+'\n')
-    for part in orphans:
-        print(f'No live page uses {part}. Remove it, or ship it with its first tool.')
-    for part in done:
-        print(f'{part} no longer needs its waiting entry in live.json.')
-    if orphans or done:
-        raise SystemExit(1)
-    print(f'{len(used)} shared parts are in use. {len(waiting)} wait for a tool to release its copy.')
+        (ROOT/'live.json').write_text(json.dumps({'families': families, 'parts': shown}, indent=1)+'\n')
+    print(f'{len(used)} shared parts are in use.')
+    for part in sorted(set(found)-set(used)):
+        print(f'Not used yet: {part}')
 
 
 if __name__ == '__main__':

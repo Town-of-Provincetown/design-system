@@ -2,7 +2,7 @@
 
 The shared look and controls of the Town of Provincetown's tools. [Open it in WoodBlock](https://town-of-provincetown.github.io/woodblock/#/design-system).
 
-**The rule:** the Design System holds only what drives real pages. Every component on every page of every tool in WoodBlock comes from here. PierKeeper keeps its own design system and takes only the shared controls.
+**The rule:** design follows need. When a page needs something, its design goes here and the page uses it. Every component on every page of every tool in WoodBlock comes from here. PierKeeper keeps its own design system and takes only the shared controls.
 
 | Section | What it holds |
 | --- | --- |
@@ -13,9 +13,9 @@ The shared look and controls of the Town of Provincetown's tools. [Open it in Wo
 
 To work on it, serve the parent folder with `python3 -m http.server 4173 --bind 127.0.0.1` and open this folder. There is no build step.
 
-## The two checks
+## The two reports
 
-Both checks take a folder that holds the released source of each tool. `bash scripts/consumers.sh` makes one and prints its path.
+Both take a folder that holds the released source of each tool. `bash scripts/consumers.sh` makes one and prints its path.
 
 ```sh
 checkouts=$(bash scripts/consumers.sh)
@@ -23,10 +23,10 @@ python3 scripts/live_parts.py "$checkouts" --write
 python3 scripts/coverage.py "$checkouts" --write
 ```
 
-- [live_parts.py](scripts/live_parts.py) finds orphans. It fails when a shared part has no user in any tool. A part that waits for a tool to release its copy is named in the script with the reason. Every pull request runs this check. It writes [live.json](live.json), which fills in the "Used by" lines.
+- [live_parts.py](scripts/live_parts.py) lists which tools use each shared part. It writes [live.json](live.json), which fills in the "Used by" lines. It never blocks a change. A design can come before its first page.
 - [coverage.py](scripts/coverage.py) opens the live pages and measures two shares for each tool: the controls that use a shared style, and the parts of the look that shared styles set. It writes [coverage.json](coverage.json), which fills in the table on Home. The weekly check fails when a tool falls below its recorded share. Write a new record after a release that raises one.
 
-**Add a part with its first user.** Do not add a part as an idea. Put a mock-up in the pull request of the tool that needs it. When the last user goes, remove the part.
+Start a part from the need: name the page and the task it serves in the pull request.
 
 ## Tool Kit
 

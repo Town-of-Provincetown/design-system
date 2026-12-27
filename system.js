@@ -4,7 +4,7 @@
 (() => {
   const stage = location.pathname.match(/^\/[a-z0-9-]+\/(development|staging)\//)?.[1] || 'production'
   const key = 'woodblock.design.v1.' + stage
-  // The colors, type and timing behind every live page. Everything here is in use.
+  // The colors, type and timing behind every live page.
 const base = {ink:'#14181F', surface:'#FFFFFF', 'on-action':'#FFFFFF', weight:650, tracking:'-.035em'}
 // Color roles are hand-picked. Only "action" carries small text on white.
 const families = [

@@ -145,21 +145,5 @@
    "Bigboard",
    "Weather Station"
   ]
- },
- "waiting": {
-  "--ppc-ident": "Bid Manager holds a full copy of tokens.css. It goes when Bid Manager loads the shared file.",
-  "--ppc-on-town": "Bid Manager holds a full copy of tokens.css. It goes when Bid Manager loads the shared file.",
-  "--ppc-services-duration": "Bid Manager holds a full copy of tokens.css. It goes when Bid Manager loads the shared file.",
-  "--ppc-text-muted": "Bid Manager holds a full copy of tokens.css. It goes when Bid Manager loads the shared file.",
-  "--ppc-water-spark": "Bid Manager holds a full copy of tokens.css. It goes when Bid Manager loads the shared file.",
-  "--ppc-pier-action": "Bid Manager holds a full copy of tokens.css. It goes when Bid Manager loads the shared file.",
-  "--ppc-pier-core": "Bid Manager holds a full copy of tokens.css. It goes when Bid Manager loads the shared file.",
-  "--ppc-pier-light": "Bid Manager holds a full copy of tokens.css. It goes when Bid Manager loads the shared file.",
-  "--ppc-pier-spark": "Bid Manager holds a full copy of tokens.css. It goes when Bid Manager loads the shared file.",
-  "--ppc-parking-action": "Bid Manager holds a full copy of tokens.css. It goes when Bid Manager loads the shared file.",
-  "--ppc-parking-core": "Bid Manager holds a full copy of tokens.css. It goes when Bid Manager loads the shared file.",
-  "--ppc-parking-light": "Bid Manager holds a full copy of tokens.css. It goes when Bid Manager loads the shared file.",
-  "--ppc-parking-spark": "Bid Manager holds a full copy of tokens.css. It goes when Bid Manager loads the shared file.",
-  ".wb-number": "Lex Lean holds a copy of the table styles. It goes when Lex Lean copies them again."
  }
 }

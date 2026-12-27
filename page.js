@@ -1,4 +1,4 @@
-// Fill the Design System's own pages from the two recorded checks.
+// Fill the Design System's own pages from the two records.
 (async () => {
   const root = new URL('.', document.currentScript.src)
   const $ = s => document.querySelector(s)
@@ -29,7 +29,7 @@
   }
 
   const [live, coverage] = await Promise.all(['live.json', 'coverage.json'].map(async name => (await fetch(new URL(name, root))).json()))
-  for (const el of document.querySelectorAll('[data-used]')) el.textContent = list(live.parts[el.dataset.used])
+  for (const el of document.querySelectorAll('[data-used]')) el.textContent = list(live.parts[el.dataset.used] ?? ['no tool yet'])
   if (!$('#motion')) return
   $('#families').append(...designSystem.families.map(f => {
     const ramp = make('div', {className:'ramp', ariaHidden:'true'}, ...['action','core','light'].map(k => {
@@ -38,7 +38,7 @@
       return color
     }))
     return make('div', {className:'wb-card'}, ramp, make('h3', {textContent:f.name}), make('p', {textContent:f.use}),
-      make('p', {className:'wb-muted', textContent:list(live.families[f.id])}))
+      make('p', {className:'wb-muted', textContent:list(live.families[f.id] ?? ['No tool yet'])}))
   }))
   const meter = (label, share) => {
     const bar = make('i', {ariaHidden:'true'})

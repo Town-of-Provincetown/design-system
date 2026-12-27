@@ -9,7 +9,7 @@ if (!validFile(config) || Object.keys(config).length !== 2) throw Error('Invalid
 const {families, ease} = require('../foundations.js')
 const roles = ['action','core','light','spark']
 // Portable copies in other repositories match this file byte for byte. Names
-// listed as waiting in live.json leave together with the last copy.
+// with no user in live.json can leave once those copies are regenerated.
 const old = {land:'pier', services:'parking'}
 const tokens = [
   ':root {',
