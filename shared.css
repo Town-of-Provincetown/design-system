@@ -16,10 +16,8 @@ html[data-embed] main.wrap {
 }
 html[data-embed] [data-slot=heading] {margin:0 0 var(--page-gap)}
 /* The unused id keeps this rule stronger than a tool's own corner rules. */
-html[data-embed] :is(.sheet,button,input,select,textarea):not(.wb-choices > *, .wb-button, .wb-field *, .home-links>*, #wb-none) {border-radius:var(--page-radius)}
+html[data-embed] :is(.sheet,button,input,select,textarea):not(.wb-choices > *, .wb-button, .wb-field *, #wb-none) {border-radius:var(--page-radius)}
 html[data-embed] :focus-visible {outline-color:var(--wb-navigation)}
-html[data-embed] .home-links {margin-top:var(--page-gap)}
-html[data-embed] .home-links>*:hover {color:var(--wb-navigation)}
 html[data-embed] [data-slot=heading] p {max-width:var(--wb-measure,82ch)}
 
 body:not(.wb) main[data-template] :is(h1,h2,h3) {
