@@ -104,6 +104,36 @@
 get harbor --tomorrow</pre></div>
   </section>
 
+  <section class="specimen"><h2>Home banner</h2><p>One statement, one action and a drawing. Used by <span data-used=".wb-banner"></span>.</p>
+    <div class="wb-stack" data-gap="section"><div class="wb-banner"><div><h1 role="presentation">Find a local rule</h1><p>Search the bylaws and follow the sections they cite.</p><a class="wb-button" data-kind="primary" href="starter/">Open the example</a></div>
+      <svg aria-hidden="true" viewBox="0 0 200 80" fill="none" stroke="#3256b3"><path fill="#dce6ff" d="M20 60h60l-10 14H30ZM48 56V10l28 46Z"/><path d="M0 76q25-6 50 0t50 0t50 0t50 0"/></svg></div>
+    <div class="wb-equal"><a class="wb-card" href="starter/"><h3>Library <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></h3><p>Equal cards lead to each part of the tool.</p></a>
+      <a class="wb-card" href="starter/"><h3>Review <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></h3><p>They stack when they no longer fit.</p></a></div></div>
+  </section>
+
+  <section class="specimen"><h2>Search a library</h2><p>A search field, the places it looked with a count for each, and what it found. Used by <span data-used=".wb-find"></span>.</p>
+    <div class="wb-stack"><form class="wb-find"><input type="search" value="mooring" aria-label="Search the example"><button type="button" class="wb-button" data-kind="primary">Search</button></form>
+      <div class="wb-links"><b>Quick links</b><a class="wb-link" href="starter/">Resident parking</a><a class="wb-link" href="starter/">Wetlands</a></div>
+      <div class="wb-reader"><nav class="wb-list" aria-label="Collections"><h2>Collection</h2><a href="starter/" aria-current="true">All collections <b>2</b></a><a href="starter/">Harbor <b>2</b></a><a href="starter/">Zoning <b>0</b></a></nav>
+        <div class="wb-results"><a class="wb-result" href="starter/"><small>Harbor <strong>§ 4-1</strong></small><h3>Permits</h3><p>Each <mark>mooring</mark> needs a permit.</p></a><a class="wb-result" href="starter/"><small>Harbor <strong>§ 4-2</strong></small><h3>Equipment</h3><p>Inspect the <mark>mooring</mark> each spring.</p></a></div></div>
+      <div class="wb-collections"><section class="wb-collection"><a href="starter/"><svg aria-hidden="true" viewBox="0 0 180 88" style="background:#eaf4f9"><path fill="#22605a" d="M50 60h80l-14 16H64ZM88 54V12l34 42Z"/></svg><span><h2>Harbor</h2><small>May 9, 2022</small></span></a><a href="starter/">Permits</a><a href="starter/">Equipment</a></section></div></div>
+  </section>
+
+  <section class="specimen"><h2>Read a long text</h2><p>Contents on the left, references on the right. The passage being read is marked, and each has its own link. Used by <span data-used=".wb-reader"></span>.</p>
+    <div class="wb-reader"><nav class="wb-rail" aria-label="Contents"><div class="wb-rail-head"><h2>Contents</h2></div><div class="wb-branch"><button aria-expanded="true"><b>Harbor</b></button><div class="wb-scroll"><a href="starter/" aria-current="true">Permits</a><a href="starter/">Equipment</a></div></div></nav>
+      <div><div class="wb-path"><div><a class="wb-link" href="starter/">Harbor</a> › <b>§ 4-1</b></div><button class="wb-button">Copy citation</button></div>
+        <div class="wb-text"><h2>Permits</h2><div class="wb-passage" data-reading><strong>4-1</strong> Each mooring needs a permit.</div><div class="wb-passage">The permit names the vessel.</div><div class="wb-passage" data-kind="note">Amended in 2022.</div></div></div>
+      <aside class="wb-rail" data-side aria-label="References"><div class="wb-rail-head"><h2>Referenced by</h2><b class="wb-muted">1</b></div><div class="wb-results wb-scroll"><a class="wb-result" href="starter/"><small>Zoning</small><h3>§ 210</h3><p>See <mark>4-1</mark> for permits.</p></a></div></aside></div>
+  </section>
+
+  <section class="specimen"><h2>Compare and count</h2><p>Changed words, a number on a line, and one mark for each thing. Used by <span data-used=".wb-tally"></span>.</p>
+    <div class="wb-equal"><div class="wb-card wb-stack"><h3>Changed wording</h3><p class="wb-quote">A <del>fifteen (15)</del> <ins>thirty (30)</ins> minute grace period.</p>
+        <div class="wb-range"><div><label for="example-minutes">Minutes</label><output for="example-minutes">20 min</output></div><input id="example-minutes" type="range" max="60" value="20"><div aria-hidden="true"><span>0</span><span>30</span><span>60</span></div></div></div>
+      <div class="wb-card wb-stack"><h3>1 of 5 undersized</h3><div class="wb-pair"><label class="wb-field">Total<input type="number" value="5"></label><label class="wb-field">Undersized<input type="number" value="1"></label></div>
+        <div class="wb-tally" aria-hidden="true"><span data-kind="warn"><svg viewBox="0 0 24 24" stroke="currentColor"><circle cx="12" cy="12" r="9"/></svg></span><span><svg viewBox="0 0 24 24" stroke="currentColor"><circle cx="12" cy="12" r="9"/></svg></span><span><svg viewBox="0 0 24 24" stroke="currentColor"><circle cx="12" cy="12" r="9"/></svg></span><span><svg viewBox="0 0 24 24" stroke="currentColor"><circle cx="12" cy="12" r="9"/></svg></span><span><svg viewBox="0 0 24 24" stroke="currentColor"><circle cx="12" cy="12" r="9"/></svg></span></div>
+        <div class="wb-rows"><div class="wb-row wb-between"><b>Strict reading</b><span class="wb-status" data-kind="warn">Fail</span></div><div class="wb-row wb-between"><b>Tolerance</b><span class="wb-status">Not checked</span></div></div></div></div>
+  </section>
+
   <section class="specimen"><h2>Dark viewer</h2><p>Colors for controls over a 3D scene. Used by MacMillan Pier.</p>
     <div class="dark"><b>Harbor view</b> <span>Low tide at 6:12 AM</span></div>
   </section>

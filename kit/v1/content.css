@@ -5,8 +5,21 @@
 .wb-lead p{margin-top:16px;font-size:16px;line-height:1.6;color:var(--wb-body)}
 @media(max-width:560px){.wb-lead p{font-size:14px}}
 
+/* The opening of a tool's home page, with a drawing at the end. */
+.wb-banner{position:relative;isolation:isolate;overflow:hidden;padding:clamp(24px,3vw,48px);background:var(--wb-tint);border-radius:var(--wb-round)}
+.wb-banner > div{width:57%}
+.wb-banner h1{font-size:clamp(28px,3.2vw,46px);line-height:1.1;letter-spacing:-.045em}
+.wb-banner p{max-width:56ch;margin:14px 0 22px;font-size:clamp(16px,1.3vw,19px);line-height:1.55}
+.wb-banner > svg{position:absolute;z-index:-1;right:0;bottom:-4%;width:46%}
+@media(max-width:800px){
+  .wb-banner{padding:22px 20px clamp(130px,32vw,195px)}
+  .wb-banner > div{width:100%}
+  .wb-banner > svg{width:min(100%,500px)}
+}
+
 /* Reading text. */
 .wb-prose p{margin:10px 0;line-height:1.62;color:var(--wb-body)}
+.wb-prose p + h3{margin-top:22px}
 .wb-prose [id]{scroll-margin-top:86px}
 .wb-prose section + section{margin-top:24px;padding-top:24px;border-top:1px solid var(--wb-line)}
 .wb-eyebrow{display:block;margin-bottom:6px;font-size:12px;font-weight:600;color:var(--wb-action)}
@@ -56,10 +69,19 @@
 .wb-panels{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px}
 .wb-panels > .wb-panel{display:grid;grid-template-rows:auto 1fr auto auto;gap:12px;justify-items:start;margin:0;padding:20px}
 
+/* A count that people can see: one mark for each thing, and the exceptions in another color. */
+.wb-tally{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:clamp(3px,1vw,10px);margin:12px 0;color:var(--wb-action);fill:var(--wb-tint)}
+.wb-tally svg{display:block;width:100%;max-width:36px;height:auto;margin:auto;fill:inherit}
+.wb-tally [data-kind=warn]{color:var(--wb-warn);fill:var(--wb-warn-soft)}
+
 /* Text to copy exactly: an address, or a pre block of commands. */
 .wb-code{font:500 15px/1.45 ui-monospace,monospace;letter-spacing:-.02em;overflow-wrap:anywhere}
 pre.wb-code{margin:0;padding:12px 14px;white-space:pre-wrap;font-size:13px;line-height:1.5;letter-spacing:-.01em;
   background:var(--wb-soft);border:1px solid var(--wb-line);border-radius:var(--wb-round)}
+/* Spaces that line up columns stay as they are. */
+pre.wb-code[data-columns]{overflow:auto;white-space:pre;overflow-wrap:normal}
+/* The exact words of a source. */
+.wb-quote{font-size:16px;line-height:1.8}
 
 /* Numbered steps to follow in order. */
 .wb-instructions{display:grid;gap:8px;margin:0;padding-left:22px;font-size:15px}

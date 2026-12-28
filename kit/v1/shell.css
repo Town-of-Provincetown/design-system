@@ -85,7 +85,7 @@ header summary{cursor:pointer}
 .wb-embedded iframe{background:white;color-scheme:only light;border:0}
 .wb-embedded footer[hidden]{display:none}
 .wb-fallback{color:var(--wb-muted)}
-.wb-fallback a{display:block;margin-top:12px;color:var(--wb-action)}
+.wb-fallback > :is(a,button){display:block;margin-top:12px;color:var(--wb-action)}
 .wb-direct{display:block;padding:10px;font-size:14px}
 #sections summary{font-weight:550;letter-spacing:-.035em}
 #sections .wb-menu a:first-child{border:0}

@@ -1,5 +1,5 @@
 {
- "measured": "2026-12-27",
+ "measured": "2026-12-28",
  "tools": [
   {
    "id": "woodblock",
@@ -19,15 +19,15 @@
    "id": "agents",
    "name": "Agents",
    "pages": 1,
-   "controls": 92,
-   "look": 76
+   "controls": 100,
+   "look": 100
   },
   {
    "id": "lex",
    "name": "Lex",
    "pages": 4,
-   "controls": 11,
-   "look": 0
+   "controls": 100,
+   "look": 100
   },
   {
    "id": "bid-manager",
