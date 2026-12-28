@@ -35,6 +35,7 @@
    "WoodBlock"
   ],
   ".wb-between": [
+   "Bid Manager",
    "Lex"
   ],
   ".wb-branch": [
@@ -45,15 +46,21 @@
   ],
   ".wb-button": [
    "Agents",
+   "Bid Manager",
    "Lex",
    "Weather Station",
    "WoodBlock"
   ],
   ".wb-card": [
+   "Bid Manager",
    "Lex"
+  ],
+  ".wb-check": [
+   "Bid Manager"
   ],
   ".wb-choices": [
    "Agents",
+   "Bid Manager",
    "Data Catalog",
    "Lex",
    "Water Level",
@@ -62,6 +69,7 @@
   ],
   ".wb-code": [
    "Agents",
+   "Bid Manager",
    "Lex"
   ],
   ".wb-collection": [
@@ -77,6 +85,7 @@
    "WoodBlock"
   ],
   ".wb-dialog": [
+   "Bid Manager",
    "Lex"
   ],
   ".wb-direct": [
@@ -93,9 +102,11 @@
    "WoodBlock"
   ],
   ".wb-empty": [
+   "Bid Manager",
    "WoodBlock"
   ],
   ".wb-equal": [
+   "Bid Manager",
    "Lex"
   ],
   ".wb-eyebrow": [
@@ -103,15 +114,18 @@
   ],
   ".wb-facts": [
    "Agents",
+   "Bid Manager",
    "WoodBlock"
   ],
   ".wb-fallback": [
    "WoodBlock"
   ],
   ".wb-feedback": [
+   "Bid Manager",
    "Lex"
   ],
   ".wb-field": [
+   "Bid Manager",
    "Lex",
    "WoodBlock"
   ],
@@ -129,6 +143,7 @@
   ],
   ".wb-heading": [
    "Agents",
+   "Bid Manager",
    "Lex",
    "Weather Station",
    "WoodBlock"
@@ -144,10 +159,12 @@
   ],
   ".wb-link": [
    "Agents",
+   "Bid Manager",
    "Lex",
    "WoodBlock"
   ],
   ".wb-links": [
+   "Bid Manager",
    "Lex"
   ],
   ".wb-list": [
@@ -162,8 +179,12 @@
   ".wb-menu": [
    "WoodBlock"
   ],
+  ".wb-messages": [
+   "Bid Manager"
+  ],
   ".wb-muted": [
    "Agents",
+   "Bid Manager",
    "Lex",
    "WoodBlock"
   ],
@@ -177,6 +198,7 @@
    "WoodBlock"
   ],
   ".wb-notice": [
+   "Bid Manager",
    "Lex",
    "WoodBlock"
   ],
@@ -185,6 +207,7 @@
   ],
   ".wb-page": [
    "Agents",
+   "Bid Manager",
    "Lex",
    "WoodBlock"
   ],
@@ -192,6 +215,7 @@
    "WoodBlock"
   ],
   ".wb-pair": [
+   "Bid Manager",
    "Lex"
   ],
   ".wb-panel": [
@@ -227,6 +251,7 @@
    "WoodBlock"
   ],
   ".wb-prose": [
+   "Bid Manager",
    "Lex",
    "WoodBlock"
   ],
@@ -253,16 +278,19 @@
   ],
   ".wb-row": [
    "Agents",
+   "Bid Manager",
    "Lex",
    "WoodBlock"
   ],
   ".wb-rows": [
+   "Bid Manager",
    "Lex"
   ],
   ".wb-screen-name": [
    "WoodBlock"
   ],
   ".wb-scroll": [
+   "Bid Manager",
    "Lex"
   ],
   ".wb-section-change": [
@@ -278,6 +306,7 @@
    "WoodBlock"
   ],
   ".wb-small": [
+   "Bid Manager",
    "Lex",
    "WoodBlock"
   ],
@@ -286,6 +315,7 @@
   ],
   ".wb-stack": [
    "Agents",
+   "Bid Manager",
    "Lex",
    "WoodBlock"
   ],
@@ -294,6 +324,7 @@
    "Lex"
   ],
   ".wb-status": [
+   "Bid Manager",
    "Lex",
    "WoodBlock"
   ],
@@ -301,11 +332,13 @@
    "WoodBlock"
   ],
   ".wb-strip": [
+   "Bid Manager",
    "Lex",
    "WoodBlock"
   ],
   ".wb-table": [
    "Agents",
+   "Bid Manager",
    "Lex",
    "Lex Lean",
    "WoodBlock"
@@ -323,6 +356,7 @@
    "WoodBlock"
   ],
   ".wb-toolbar": [
+   "Bid Manager",
    "Lex"
   ],
   ".wb-trail": [

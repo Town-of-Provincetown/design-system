@@ -77,6 +77,8 @@ html[data-embed] .wb-page{padding:0}
 
 /* Nothing to show, and why. */
 .wb-empty{padding:36px 20px;text-align:center;color:var(--wb-muted);border:1px dashed var(--wb-edge);border-radius:var(--wb-round)}
+.wb-empty :is(h2,h3){color:var(--wb-ink)}
+.wb-empty.wb-stack{justify-items:center}
 /* A tool's logo beside its name. */
 .wb-named{display:inline-flex;align-items:center;gap:10px;vertical-align:middle}
 .wb-named img{flex:none;width:40px;height:24px;object-fit:contain}
@@ -96,13 +98,20 @@ a.wb-card:hover{border-color:var(--wb-action);background:var(--wb-tint)}
 .wb-facts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 18px}
 .wb-facts dt{color:var(--wb-muted)}
 .wb-facts dd{overflow-wrap:anywhere}
+/* A few facts side by side, each under its name. */
+.wb-facts[data-kind=row]{grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px 18px}
+.wb-facts[data-kind=row] dt{font-size:12px}
+.wb-facts[data-kind=row] dd{font-weight:600}
 .wb-dialog{width:min(520px,calc(100vw - 24px));padding:22px;color:var(--wb-ink);background:var(--wb-surface);
   border:1px solid var(--wb-line);border-radius:calc(var(--wb-round) + 4px);box-shadow:0 16px 48px #0a253640}
 /* A long text in a dialog scrolls between its title and its actions. */
 .wb-dialog:has(> .wb-scroll){padding:0;width:min(630px,94vw);overflow:hidden}
 .wb-dialog[open]:has(> .wb-scroll){display:flex;flex-direction:column;max-height:80dvh}
 .wb-dialog > :is(header,footer){display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:16px 22px;background:var(--wb-soft)}
+.wb-dialog > header > :first-child{flex:1 1 0;min-width:0}
 .wb-dialog > .wb-scroll{padding:clamp(12px,2vw,24px);border-block:1px solid var(--wb-line)}
 .wb-dialog small{font-size:12px;color:var(--wb-muted)}
+/* A form beside a preview of its result. */
+.wb-dialog[data-size=wide]:has(> .wb-scroll){width:min(960px,94vw)}
 .wb-dialog::backdrop{background:#0d1b2a80}
 @media print{.wb-toolbar,.wb-button{display:none}}

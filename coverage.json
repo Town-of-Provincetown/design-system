@@ -32,9 +32,9 @@
   {
    "id": "bid-manager",
    "name": "Bid Manager",
-   "pages": 1,
-   "controls": 0,
-   "look": 0
+   "pages": 3,
+   "controls": 100,
+   "look": 100
   },
   {
    "id": "weather-station",
