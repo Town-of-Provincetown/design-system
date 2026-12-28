@@ -15,9 +15,6 @@
   ]
  },
  "parts": {
-  ".home-links": [
-   "Lex"
-  ],
   ".project": [
    "Bid Manager",
    "Data Catalog",
@@ -31,8 +28,17 @@
   ".wb-article": [
    "WoodBlock"
   ],
+  ".wb-banner": [
+   "Lex"
+  ],
   ".wb-bar": [
    "WoodBlock"
+  ],
+  ".wb-between": [
+   "Lex"
+  ],
+  ".wb-branch": [
+   "Lex"
   ],
   ".wb-brand": [
    "WoodBlock"
@@ -54,6 +60,16 @@
    "Weather Station",
    "WoodBlock"
   ],
+  ".wb-code": [
+   "Agents",
+   "Lex"
+  ],
+  ".wb-collection": [
+   "Lex"
+  ],
+  ".wb-collections": [
+   "Lex"
+  ],
   ".wb-contents": [
    "WoodBlock"
   ],
@@ -67,13 +83,20 @@
    "WoodBlock"
   ],
   ".wb-disclosure": [
+   "Agents",
    "WoodBlock"
+  ],
+  ".wb-drawer": [
+   "Lex"
   ],
   ".wb-embedded": [
    "WoodBlock"
   ],
   ".wb-empty": [
    "WoodBlock"
+  ],
+  ".wb-equal": [
+   "Lex"
   ],
   ".wb-eyebrow": [
    "WoodBlock"
@@ -92,20 +115,26 @@
    "Lex",
    "WoodBlock"
   ],
+  ".wb-find": [
+   "Lex"
+  ],
+  ".wb-findbar": [
+   "Lex"
+  ],
   ".wb-footer": [
    "WoodBlock"
   ],
   ".wb-full-name": [
    "WoodBlock"
   ],
-  ".wb-grid": [
-   "Lex"
-  ],
   ".wb-heading": [
    "Agents",
    "Lex",
    "Weather Station",
    "WoodBlock"
+  ],
+  ".wb-instructions": [
+   "Agents"
   ],
   ".wb-key": [
    "WoodBlock"
@@ -118,6 +147,12 @@
    "Lex",
    "WoodBlock"
   ],
+  ".wb-links": [
+   "Lex"
+  ],
+  ".wb-list": [
+   "Lex"
+  ],
   ".wb-logo": [
    "WoodBlock"
   ],
@@ -129,6 +164,7 @@
   ],
   ".wb-muted": [
    "Agents",
+   "Lex",
    "WoodBlock"
   ],
   ".wb-named": [
@@ -144,15 +180,42 @@
    "Lex",
    "WoodBlock"
   ],
+  ".wb-number": [
+   "Agents"
+  ],
   ".wb-page": [
    "Agents",
+   "Lex",
    "WoodBlock"
   ],
   ".wb-page-title": [
    "WoodBlock"
   ],
+  ".wb-pair": [
+   "Lex"
+  ],
   ".wb-panel": [
+   "Agents",
+   "Lex",
    "WoodBlock"
+  ],
+  ".wb-panels": [
+   "Agents"
+  ],
+  ".wb-panes": [
+   "Agents"
+  ],
+  ".wb-passage": [
+   "Lex"
+  ],
+  ".wb-path": [
+   "Lex"
+  ],
+  ".wb-permalink": [
+   "Lex"
+  ],
+  ".wb-phone": [
+   "Lex"
   ],
   ".wb-picture": [
    "WoodBlock"
@@ -164,17 +227,43 @@
    "WoodBlock"
   ],
   ".wb-prose": [
+   "Lex",
    "WoodBlock"
+  ],
+  ".wb-quote": [
+   "Lex"
+  ],
+  ".wb-rail": [
+   "Lex"
+  ],
+  ".wb-rail-head": [
+   "Lex"
+  ],
+  ".wb-range": [
+   "Lex"
+  ],
+  ".wb-reader": [
+   "Lex"
   ],
   ".wb-result": [
    "Lex"
   ],
+  ".wb-results": [
+   "Lex"
+  ],
   ".wb-row": [
    "Agents",
+   "Lex",
    "WoodBlock"
+  ],
+  ".wb-rows": [
+   "Lex"
   ],
   ".wb-screen-name": [
    "WoodBlock"
+  ],
+  ".wb-scroll": [
+   "Lex"
   ],
   ".wb-section-change": [
    "WoodBlock"
@@ -189,6 +278,7 @@
    "WoodBlock"
   ],
   ".wb-small": [
+   "Lex",
    "WoodBlock"
   ],
   ".wb-split": [
@@ -196,10 +286,12 @@
   ],
   ".wb-stack": [
    "Agents",
+   "Lex",
    "WoodBlock"
   ],
   ".wb-standalone": [
-   "Agents"
+   "Agents",
+   "Lex"
   ],
   ".wb-status": [
    "Lex",
@@ -209,12 +301,20 @@
    "WoodBlock"
   ],
   ".wb-strip": [
+   "Lex",
    "WoodBlock"
   ],
   ".wb-table": [
    "Agents",
+   "Lex",
    "Lex Lean",
    "WoodBlock"
+  ],
+  ".wb-tally": [
+   "Lex"
+  ],
+  ".wb-text": [
+   "Lex"
   ],
   ".wb-tool-grid": [
    "WoodBlock"
@@ -228,7 +328,11 @@
   ".wb-trail": [
    "WoodBlock"
   ],
+  ".wb-unseen": [
+   "Lex"
+  ],
   ".wb-word": [
+   "Lex",
    "WoodBlock"
   ],
   ".wrap": [
@@ -237,9 +341,6 @@
    "MacMillan Pier",
    "Water Level",
    "Weather Station"
-  ],
-  "[data-slot=heading]": [
-   "Lex"
   ],
   "[data-slot=home]": [
    "WoodBlock"

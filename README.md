@@ -44,7 +44,7 @@ tool.js connects any tool to WoodBlock and does nothing elsewhere. Its opening c
 
 ## The WoodBlock shell
 
-WoodBlock loads one stylesheet, [shell.css](kit/v1/shell.css), and ships none of its own. It holds the header, the page box and the frame that a tool runs in. [page-change.css](kit/v1/page-change.css) holds the motion when a person opens another page. **Header transition** in Templates sets its time. [content.css](kit/v1/content.css) holds the words, pictures, news, steps and questions of a page, and any tool can use it.
+WoodBlock loads one stylesheet, [shell.css](kit/v1/shell.css), and ships none of its own. It holds the header, the page box and the frame that a tool runs in. [page-change.css](kit/v1/page-change.css) holds the motion when a person opens another page. **Header transition** in Templates sets its time. [content.css](kit/v1/content.css) holds the words, pictures, news, steps and questions of a page, and any tool can use it. [reading.css](kit/v1/reading.css) holds the parts for a library of long texts: the search bar, results, contents rail, passages and references. Lex uses it.
 
 ## Shared settings
 

@@ -1,0 +1,173 @@
+/* Find a text, open it, and read it with its references beside it. */
+
+/* A large search field with its button. */
+.wb-find{display:flex;align-items:center;gap:10px;padding:4px 4px 4px 14px;color:var(--wb-muted);background:var(--wb-surface);
+  border:1px solid var(--wb-edge);border-radius:var(--wb-round)}
+.wb-find input{flex:1;min-width:0;padding:0;font:inherit;font-size:16px;color:var(--wb-ink);background:none;border:0}
+.wb-find input:focus-visible{outline:0}
+.wb-find input::placeholder{text-overflow:ellipsis}
+.wb-find:focus-within{outline:2px solid var(--wb-action)}
+@media(max-width:680px){.wb-find{gap:6px;padding-left:10px}.wb-find > svg{display:none}}
+/* Keeps the search in reach while a long page scrolls under it. */
+.wb-findbar[data-sticky]{position:sticky;top:0;z-index:3;padding-bottom:12px;background:var(--wb-surface);
+  border-bottom:1px solid var(--wb-line);box-shadow:0 -50px 0 var(--wb-surface)}
+
+/* Collections as cards: a picture, a name, then a link to each part. */
+.wb-collections{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:calc(var(--wb-space) / 2);align-items:start}
+.wb-collection{padding-bottom:10px;overflow:hidden;background:var(--wb-surface);border:1px solid var(--wb-line);border-radius:var(--wb-round)}
+.wb-collection > a{display:flex;align-items:center;gap:8px;padding:9px 16px;line-height:1.42;color:inherit;text-decoration:none}
+.wb-collection > a:hover{background:var(--wb-tint)}
+.wb-collection > a + a{border-top:1px solid var(--wb-soft)}
+.wb-collection > a:first-child{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 6px;margin-bottom:6px;padding:0 16px 14px;
+  border-bottom:1px solid var(--wb-line)}
+.wb-collection > a:first-child > svg:first-child{grid-column:1/-1;width:calc(100% + 32px);height:108px;margin-inline:-16px;padding:12px}
+.wb-collection > a:first-child > svg:last-child{color:var(--wb-action)}
+.wb-collection h2{font-size:16px}
+.wb-collection small{font-size:12px;color:var(--wb-muted)}
+.wb-collection a:focus-visible{outline-offset:-3px}
+@media(max-width:1100px){.wb-collections{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){.wb-collections{grid-template-columns:minmax(0,1fr)}.wb-collection > a{padding-block:12px}}
+@media(min-width:681px){.wb-phone{display:none!important}}
+
+/* One of a few places to look, with a count for each. */
+.wb-list{display:grid;overflow:hidden;background:var(--wb-surface);border:1px solid var(--wb-line);border-radius:var(--wb-round)}
+.wb-list > h2{padding:15px 16px;font-size:16px}
+.wb-list > a{display:flex;align-items:center;gap:9px;padding:13px 14px;font-weight:500;line-height:1.4;color:inherit;text-decoration:none;
+  border-top:1px solid var(--wb-line)}
+.wb-list > a > svg{color:var(--wb-action)}
+.wb-list > a > b{margin-left:auto;font-size:12px;font-weight:600;color:var(--wb-muted);font-variant-numeric:tabular-nums}
+.wb-list > a:hover{background:var(--wb-soft)}
+.wb-list > a[aria-current]{font-weight:650;color:var(--wb-action);background:var(--wb-tint);box-shadow:inset 3px 0 var(--wb-action)}
+.wb-list > a[aria-current] > b{color:inherit}
+.wb-list > a:focus-visible{outline-offset:-3px}
+@media(max-width:900px){
+  .wb-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .wb-list > h2{display:none}
+  .wb-list > a{min-height:44px;padding:9px 10px;font-size:13px}
+  .wb-list > a:nth-of-type(odd):not(:first-of-type){border-left:1px solid var(--wb-line)}
+  .wb-list > a:first-of-type{grid-column:1/-1;border-top:0}
+}
+@media(max-width:520px){.wb-list > a > svg{display:none}}
+
+/* What a search found. Each result is a link: where it is, its name, then the words around the match. */
+.wb-results{overflow:hidden;background:var(--wb-surface);border:1px solid var(--wb-line);border-radius:var(--wb-round)}
+.wb-results > .wb-result{position:relative;display:grid;gap:8px;padding:clamp(16px,2vw,24px);color:inherit;text-decoration:none;overflow-wrap:anywhere}
+.wb-results > .wb-result + .wb-result{border-top:1px solid var(--wb-line)}
+.wb-results small{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding-right:24px;font-size:13px;color:var(--wb-muted)}
+.wb-results small strong{font-weight:600;color:var(--wb-ink)}
+.wb-results :is(small,.wb-result > svg){color:var(--wb-muted)}
+.wb-results > .wb-result > svg,.wb-results small svg{color:var(--wb-action)}
+.wb-results > .wb-result > svg{position:absolute;top:clamp(16px,2vw,24px);right:clamp(16px,2vw,24px)}
+.wb-results h3{font-size:18px;color:var(--wb-action)}
+.wb-results > .wb-result:hover h3{text-decoration:underline}
+.wb-results p{font-size:15px;line-height:1.65}
+.wb-results > .wb-result:focus-visible{outline-offset:-3px}
+
+/* A long text with its contents on one side and its references on the other. */
+.wb-reader{--wb-under:calc(var(--wb-top,0px) + 12px);display:grid;grid-template-columns:var(--wb-rail,280px) minmax(0,1fr);
+  gap:calc(var(--wb-space) * .65);align-items:start}
+.wb-reader > *{min-width:0}
+.wb-reader > .wb-path{grid-column:1/-1}
+.wb-rail{position:sticky;top:var(--wb-under);display:flex;flex-direction:column;max-height:calc(100dvh - var(--wb-under) - 12px);
+  overflow:hidden;background:var(--wb-surface);border:1px solid var(--wb-line);border-radius:var(--wb-round)}
+.wb-rail[data-fill]{height:calc(100dvh - var(--wb-under) - 12px)}
+.wb-rail-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px}
+.wb-rail-head h2{font-size:16px}
+.wb-rail > p{padding:0 16px 14px;font-size:12px;color:var(--wb-muted)}
+.wb-rail > .wb-choices{display:flex;flex-wrap:nowrap;justify-content:space-around;border-width:0 0 1px;border-radius:0}
+.wb-rail > .wb-choices > *{flex:1;justify-content:center;min-height:42px;padding:7px 5px;font-size:13px}
+.wb-rail > footer{padding:12px 16px;font-size:12px;line-height:1.55;color:var(--wb-muted);background:var(--wb-soft);border-top:1px solid var(--wb-line)}
+.wb-scroll{overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.wb-rail > .wb-scroll{padding:0 16px;border-top:1px solid var(--wb-line)}
+.wb-rail > .wb-results{padding:0;border-width:1px 0 0;border-radius:0;font-size:13px}
+.wb-rail > .wb-results > .wb-result{gap:4px;padding:14px 16px}
+.wb-rail > .wb-results > .wb-result > svg{top:14px;right:16px}
+.wb-rail > .wb-results h3{font-size:14px}
+.wb-rail > .wb-results :is(p,small){font-size:13px;line-height:1.55}
+.wb-rail > .wb-results > .wb-rows{padding-inline:16px}
+/* The contents of several texts. One opens to its parts, and a part to its sections. */
+.wb-branch{display:flex;flex-direction:column;flex:none;border-top:1px solid var(--wb-line)}
+.wb-branch > button{display:flex;flex:none;align-items:center;gap:10px;width:100%;padding:14px 15px;font:inherit;font-size:13.5px;text-align:left;
+  color:inherit;background:none;border:0;cursor:pointer}
+.wb-branch > button svg:first-child{color:var(--wb-action)}
+.wb-branch > button svg:last-child{width:14px;margin-left:auto}
+.wb-branch > button:focus-visible,.wb-branch a:focus-visible{outline-offset:-3px}
+.wb-branch > div{position:relative;display:none}
+.wb-branch:has(> button[aria-expanded=true]){flex:1;min-height:48px}
+.wb-branch > button[aria-expanded=true]{color:var(--wb-action);background:var(--wb-soft)}
+.wb-branch > button[aria-expanded=true] svg:last-child{transform:rotate(90deg)}
+.wb-branch > button[aria-expanded=true] + div{display:block}
+.wb-branch a{display:block;padding:10px 14px 10px 22px;line-height:1.42;color:inherit;text-decoration:none;overflow-wrap:anywhere}
+.wb-branch :is(a,button):hover{color:var(--wb-action);background:var(--wb-tint)}
+.wb-branch a[aria-current]{color:var(--wb-action);background:var(--wb-tint);box-shadow:inset 3px 0 var(--wb-action)}
+.wb-branch > div > div{padding:3px 0 6px;background:var(--wb-soft)}
+.wb-branch > div > div a{padding-left:31px;font-size:12px;line-height:1.55;color:var(--wb-muted)}
+.wb-branch > div > div :is(b,a:hover,a[aria-current]){color:var(--wb-action)}
+
+/* Where the reader is, and what can be done there. */
+.wb-path{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 0;font-size:13px;color:var(--wb-muted);
+  background:var(--wb-surface);border-bottom:1px solid var(--wb-line)}
+.wb-path[data-sticky]{position:sticky;top:var(--wb-top,0px);z-index:2}
+.wb-path > :first-child{display:flex;flex:1 1 220px;flex-wrap:wrap;align-items:center;gap:3px 6px;overflow-wrap:anywhere}
+.wb-path > :first-child > b{color:var(--wb-ink);font-variant-numeric:tabular-nums}
+.wb-path .wb-link{display:inline-flex;align-items:center;gap:4px}
+.wb-path .wb-button{min-height:38px;padding:7px 10px;font-size:13px;color:var(--wb-action);border-color:var(--wb-line)}
+.wb-path .wb-button:is(:hover,[aria-expanded=true]){background:var(--wb-tint);border-color:var(--wb-action)}
+.wb-drawer{display:none!important}
+
+/* Numbered passages. The one being read is marked, and each has its own link. */
+.wb-text{max-width:var(--wb-measure,78ch);margin-inline:auto;padding:16px 10px;font-size:clamp(16px,1.25vw,18px);line-height:1.72;overflow-wrap:anywhere}
+.wb-text h2{margin-top:30px;padding:28px 0 12px;font-size:clamp(22px,2vw,28px);line-height:1.25;border-top:1px solid var(--wb-line)}
+.wb-text h2:first-child{margin-top:0;border-top:0;padding-top:12px}
+/* The passage under it repeats this name. The heading only marks the place. */
+.wb-text h2[data-repeated]{height:0;margin:0;padding:0;overflow:hidden;border:0}
+.wb-passage{position:relative;padding:9px 36px 9px 12px;border-radius:var(--wb-round);line-height:1.72;list-style-position:inside}
+.wb-passage strong{margin-right:6px;font-weight:650;color:var(--wb-action);font-variant-numeric:tabular-nums}
+.wb-passage[data-kind=heading]{margin-top:16px;font-size:18px;font-weight:650;line-height:1.45;letter-spacing:-.015em}
+.wb-text h2[data-repeated] + .wb-passage[data-kind=heading]{font-size:clamp(19px,1.5vw,24px)}
+.wb-passage[data-kind=note]{font-size:14px;color:var(--wb-muted);background:var(--wb-soft)}
+.wb-passage:hover{background:var(--wb-soft)}
+.wb-passage[data-reading]{background:var(--wb-tint);box-shadow:inset 3px 0 var(--wb-action)}
+.wb-passage .wb-link{font-weight:550}
+a.wb-permalink{position:absolute;top:6px;right:1px;display:flex;padding:8px;font-size:14px;color:var(--wb-muted);text-decoration:none;border-radius:var(--wb-round)}
+.wb-permalink:is(:hover,:focus-visible){color:var(--wb-action);background:var(--wb-tint)}
+.wb-text mark,.wb-dialog mark{background:var(--wb-warn-soft);color:var(--wb-warn);font-weight:600;border-radius:3px}
+/* Passages an editor put together: a list, a quotation, or a group. */
+.wb-text :is(ol,ul){margin:0;padding:0 0 0 18px;list-style:none}
+.wb-text ul{list-style:disc}
+.wb-text :is(blockquote,[role=group],aside){margin:12px 0;padding:10px 16px;background:var(--wb-soft);border-left:3px solid var(--wb-action);border-radius:var(--wb-round)}
+.wb-text details{margin:8px 0;overflow:auto;font-size:14px}
+.wb-text summary{font-weight:600;color:var(--wb-action);cursor:pointer}
+.wb-text details img{display:block;width:100%;min-width:620px;height:auto}
+/* Room to bring the last passage to the top of the page. */
+.wb-text[data-long]{padding-bottom:65vh}
+
+@media(min-width:1141px){.wb-reader:has(> [data-side]){grid-template-columns:var(--wb-rail,280px) minmax(0,1fr) clamp(260px,21vw,320px)}}
+@media(max-width:1140px){
+  .wb-rail[data-side]:not([data-open]){display:none}
+  .wb-rail[data-side]{position:fixed;z-index:9;top:calc(var(--wb-under) + 42px);right:2%;width:min(360px,96%);
+    max-height:calc(100dvh - var(--wb-under) - 60px);box-shadow:0 12px 40px #15234f35}
+  .wb-drawer[data-for=side]{display:inline-flex!important}
+}
+@media(max-width:900px){
+  .wb-reader{display:grid;grid-template-columns:minmax(0,1fr)}
+  .wb-rail[data-fill]:not([data-open]){display:none}
+  .wb-rail[data-fill]{position:fixed;z-index:6;left:3%;width:94%;box-shadow:0 12px 32px #172a5d26}
+  .wb-drawer{display:inline-flex!important}
+  .wb-path{gap:6px;font-size:12px}
+  .wb-path > :first-child{flex-basis:65%}
+  .wb-path > .wb-toolbar{width:100%;gap:5px}
+  .wb-path > .wb-toolbar > *{flex:1 0 auto}
+  .wb-text{padding-inline:0}
+  .wb-passage{padding-inline:9px 32px}
+}
+@media(max-width:520px){.wb-path .wb-button{padding:7px;font-size:12px;gap:4px}}
+/* A word on a button that leaves its icon alone on a phone. */
+@media(max-width:520px){.wb-word:not(.wb-feedback){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .wb-button:has(> .wb-word){position:relative;flex:0 0 auto!important;min-width:40px}
+  .wb-button > .wb-word.wb-feedback{position:absolute;top:100%;right:0;white-space:nowrap}}
+
+/* Changed wording. The line and the color both show the change. */
+.wb :is(del,ins){padding:2px 4px;font-weight:650;white-space:nowrap;border-radius:4px}
+.wb del{color:var(--wb-stop);background:var(--wb-stop-soft)}
+.wb ins{color:var(--wb-ok);background:var(--wb-ok-soft);text-decoration:underline;text-underline-offset:3px}
