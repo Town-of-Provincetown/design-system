@@ -20,7 +20,7 @@
   const params = new URLSearchParams(location.search)
   const embed = params.get('embed')
   const embedded = embed === 'woodblock'
-  const valid = path => typeof path === 'string' && path.length <= 160 &&
+  const valid = path => typeof path === 'string' && path.length <= 2000 &&
     /^[a-z0-9-]+(?:\/[a-z0-9-]+){0,2}$/i.test(path)
 
   if (embedded || embed === 'page') {
